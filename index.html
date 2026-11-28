@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DL KIDS · Misiones y Premios</title>
+<meta name="description" content="DL KIDS convierte las tareas y deberes de tus hijos en un juego: misiones, estrellas y premios, sin peleas ni gritos. Una app de DL COMPANY -TECHNOLOGY-.">
+<meta name="theme-color" content="#0b0a1f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL KIDS">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a1f;--bg2:#141235;--card:#1a1842;--card2:#221f55;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --ink:#f4f2ff;--mid:#c3bfe6;--low:#8f8ab8;
+  --pur:#8b5cf6;--blue:#38bdf8;--grn:#10b981;--gold:#fbbf24;--pink:#f472b6;--red:#f87171;
+  --grad:linear-gradient(135deg,#8b5cf6,#38bdf8);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+  background-image:radial-gradient(80% 50% at 10% 0%,rgba(139,92,246,.22),transparent 60%),radial-gradient(70% 45% at 100% 20%,rgba(56,189,248,.14),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#fff,transparent),radial-gradient(1.2px 1.2px at 160px 60px,#c4b5fd,transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1.3px 1.3px at 300px 90px,#bae6fd,transparent);
+  background-size:340px 220px}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.f{font-family:Fredoka,Nunito,sans-serif}
+.hidden{display:none!important}
+#appRoot,header,main,footer{position:relative;z-index:1}
+
+/* ===== Encabezado ===== */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
+  background:rgba(11,10,31,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand img{width:40px;height:40px;border-radius:12px;flex:none}
+.brand .bt{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1;letter-spacing:.5px;white-space:nowrap}
+.brand .bt em{font-style:normal;background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .bs{font-size:11px;color:var(--low);font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{flex:none;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);font-weight:900;font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hpill:active{transform:scale(.95)}
+.hpill.guia{color:#7dd3fc;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1)}
+.hpill.papas{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1)}
+@media(max-width:370px){.brand .bs{display:none}.hpill{padding:0 10px;font-size:12px}}
+
+main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
+
+/* ===== Selector de hijos ===== */
+.kids{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.kids::-webkit-scrollbar{display:none}
+.kchip{flex:none;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--mid);font-weight:900;font-size:14px}
+.kchip .av{width:30px;height:30px;font-size:19px}
+.kchip.on{border-color:var(--pur);color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(56,189,248,.2))}
+
+/* ===== Tarjeta del niño ===== */
+.av{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b2f8f,#1b1650);border:2px solid rgba(255,255,255,.18)}
+.hero{position:relative;border-radius:26px;padding:18px;background:linear-gradient(145deg,#2a1f6e,#16134a 60%,#0f2a4d);border:1px solid var(--line2);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.25),transparent 70%)}
+.hrow{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hero .av{width:78px;height:78px;font-size:46px;flex:none;box-shadow:0 0 0 4px rgba(139,92,246,.35)}
+.hname{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1.1}
+.hlvl{font-size:12.5px;font-weight:900;color:#c4b5fd;margin-top:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#38bdf8);transition:width .6s}
+.bank{position:relative;z-index:1;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(251,191,36,.35)}
+.bank b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:36px;line-height:1;color:var(--gold);text-shadow:0 0 18px rgba(251,191,36,.45)}
+.bank span{font-size:12px;font-weight:900;color:var(--mid);text-transform:uppercase;letter-spacing:1px}
+.bank .today{font-size:12.5px;font-weight:900;color:#a7f3d0;text-align:right}
+.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+
+/* ===== Pestañas ===== */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 12px;padding:5px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--low);font-weight:900;font-size:15px;padding:11px;border-radius:14px}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(139,92,246,.35)}
+
+.sect{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--mid);margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
+.sect small{font-family:Nunito;font-size:12px;color:var(--low);font-weight:800}
+
+/* ===== Misiones ===== */
+.mis{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:9px;transition:.2s}
+.mis .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--card2)}
+.mis .tx{flex:1;min-width:0}
+.mis .tx b{display:block;font-size:16px;line-height:1.2}
+.mis .tx small{font-size:13px;font-weight:900;color:var(--gold)}
+.mis .go{flex:none;border:0;border-radius:14px;padding:11px 14px;font-weight:900;font-size:14px;color:#062b1f;background:linear-gradient(135deg,#34d399,#10b981);box-shadow:0 6px 14px rgba(16,185,129,.35)}
+.mis .go:active{transform:scale(.94)}
+.mis.wait{border-color:rgba(251,191,36,.4)}
+.mis.wait .st{font-size:12.5px;font-weight:900;color:#fde68a;text-align:right;flex:none;max-width:110px}
+.mis.ok{background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(16,185,129,.06));border-color:rgba(16,185,129,.4)}
+.mis.ok .st{font-size:26px;flex:none}
+.mis.ok .tx b{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.empty{text-align:center;color:var(--low);font-weight:800;padding:18px;border:1.5px dashed var(--line2);border-radius:var(--r)}
+
+/* ===== Premios ===== */
+.rew{padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.rew .top{display:flex;align-items:center;gap:12px}
+.rew .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--card2)}
+.rew .tx{flex:1;min-width:0}
+.rew .tx b{display:block;font-size:16px}
+.rew .tx small{font-size:13px;font-weight:900;color:var(--gold)}
+.rew .falta{font-size:12.5px;font-weight:800;color:var(--mid);margin-top:8px}
+.rew .bar i{background:linear-gradient(90deg,#fbbf24,#f472b6)}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:900;font-size:14px;color:#fff;background:var(--grad);box-shadow:0 6px 16px rgba(139,92,246,.3)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3b2500;box-shadow:0 6px 16px rgba(251,191,36,.3)}
+.btn.grn{background:linear-gradient(135deg,#34d399,#10b981);color:#062b1f}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line2);box-shadow:none;color:var(--ink)}
+.btn.red{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#fca5a5;box-shadow:none}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.3)}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;font-size:12.5px;border-radius:11px}
+.pend{padding:10px 12px;border-radius:14px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-weight:800;font-size:13px;margin-bottom:10px}
+
+.planbar{margin-top:18px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(244,114,182,.1));border:1px solid rgba(251,191,36,.35)}
+.planbar div{flex:1;font-size:13px;font-weight:800;color:var(--mid)}
+.planbar div b{color:#fde68a;display:block;font-size:14.5px}
+
+/* ===== Hojas (modales) ===== */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(5,4,18,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.scrim.on .sheet{transform:none}
+@media(min-width:640px){.scrim{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line2)}}
+.sheet h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:21px;margin:0 0 6px}
+.sheet p.hint{color:var(--mid);font-size:14px;margin:0 0 14px;line-height:1.5}
+.fl{display:block;font-size:12px;font-weight:900;color:var(--low);text-transform:uppercase;letter-spacing:.8px;margin:12px 0 6px}
+.in{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font-size:16px;font-weight:700;outline:none}
+.in:focus{border-color:var(--pur)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.icons{display:flex;flex-wrap:wrap;gap:7px}
+.icons button{width:46px;height:46px;border-radius:13px;border:1.5px solid var(--line2);background:var(--card);font-size:24px;position:relative}
+.icons button.on{border-color:var(--gold);background:rgba(251,191,36,.15)}
+.icons button.lock{opacity:.45}
+.icons button.lock::after{content:"🔒";position:absolute;right:-4px;bottom:-4px;font-size:12px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--mid);font-weight:900;font-size:13px}
+.seg button.on{border-color:var(--pur);color:#fff;background:rgba(139,92,246,.25)}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts>*{flex:1}
+
+/* PIN */
+.pinDots{display:flex;justify-content:center;gap:14px;margin:14px 0 18px}
+.pinDots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mid)}
+.pinDots i.on{background:var(--gold);border-color:var(--gold)}
+.pinDots.err{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
+.pad button{height:62px;border-radius:18px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:26px;font-weight:600}
+.pad button:active{background:var(--card2)}
+.pad button.x{font-size:15px;font-family:Nunito;font-weight:900;color:var(--mid)}
+
+/* ===== Panel de papás ===== */
+.pp{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none}
+.pp.on{display:block}
+.pphead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));background:rgba(11,10,31,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pphead h2{flex:1;margin:0;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px}
+.ppbody{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.box{padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.box h4{margin:0 0 10px;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:17px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.box h4 small{font-family:Nunito;font-size:12px;color:var(--low);font-weight:900}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .ic{font-size:26px;width:36px;text-align:center;flex:none}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:15px;line-height:1.25}
+.li .tx small{color:var(--low);font-weight:800;font-size:12.5px}
+.li .btns{display:flex;gap:6px;flex:none}
+.ib{width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;display:grid;place-items:center}
+.ib.ok{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.5)}
+.ib.no{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw span{font-weight:800;font-size:14.5px}
+.sw span small{display:block;color:var(--low);font-size:12px;font-weight:700}
+.tg{position:relative;width:52px;height:30px;flex:none}
+.tg input{opacity:0;width:0;height:0}
+.tg i{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.15);transition:.2s}
+.tg i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tg input:checked+i{background:var(--grn)}
+.tg input:checked+i::after{transform:translateX(22px)}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.badge.pro{background:linear-gradient(135deg,#fbbf24,#f472b6);color:#2a0b2a}
+.badge.free{background:rgba(255,255,255,.1);color:var(--mid)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Planes */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.plan{padding:14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line2)}
+.plan.pro{border-color:rgba(251,191,36,.6);background:linear-gradient(160deg,rgba(251,191,36,.14),rgba(244,114,182,.08))}
+.plan h5{margin:0;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:18px}
+.plan .pr{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px;font-weight:700;margin:6px 0 2px}
+.plan .pr small{font-family:Nunito;font-size:11px;color:var(--low);font-weight:800;display:block}
+.plan ul{list-style:none;padding:0;margin:10px 0 0;font-size:13px;font-weight:800;color:var(--mid)}
+.plan li{padding:4px 0}
+
+/* Avisos */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);z-index:90;background:#fff;color:#1b1650;font-weight:900;font-size:14px;padding:12px 18px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+.celebrate{position:fixed;inset:0;z-index:94;display:grid;place-items:center;pointer-events:none}
+.celebrate div{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:30px;font-weight:700;text-align:center;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);animation:pop 1.6s forwards}
+.celebrate div b{display:block;font-size:56px;color:var(--gold)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.1);opacity:1}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+
+/* ===== Bienvenida (primer uso) ===== */
+.welcome{max-width:520px;margin:0 auto;padding:22px 18px 30px;text-align:center}
+.welcome .big{width:110px;height:110px;border-radius:28px;margin:10px auto 14px;display:block;box-shadow:0 18px 40px rgba(139,92,246,.45)}
+.welcome h1{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:30px;margin:0 0 8px;line-height:1.1}
+.welcome h1 em{font-style:normal;background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome .lead{color:var(--mid);font-size:15.5px;line-height:1.5;margin:0 0 18px}
+.wsteps{text-align:left;display:grid;gap:8px;margin:0 0 18px}
+.wsteps div{display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mid)}
+.wsteps div span{font-size:24px}
+.wcard{text-align:left;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+.wnum{display:inline-block;font-size:11px;font-weight:900;color:#c4b5fd;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+
+/* ===== Guía ===== */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.on{display:block}
+.tblock{position:absolute;inset:0}
+.tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,4,18,.78);border:2px solid var(--gold);transition:all .3s;pointer-events:none}
+.tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#1b1650;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
+.ttip .tstep{font-size:11px;font-weight:900;color:#7c3aed;letter-spacing:1px;text-transform:uppercase}
+.ttip h5{margin:4px 0 6px;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px}
+.ttip .big{font-size:44px;text-align:center;margin:4px 0}
+.ttip p{margin:0;font-size:14.5px;line-height:1.5;color:#3b3670}
+.ttip p b{color:#1b1650}
+.tacts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tskip{background:none;border:0;color:#6b679a;font-weight:900;font-size:13px;margin-right:auto;padding:8px 2px}
+.tb{border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;background:#efeafd;color:#4c1d95}
+.tb.tn{background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff}
+.tdots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#d8d2f5}
+.tdots i.on{background:#7c3aed;width:16px;border-radius:4px}
+.tvoz{position:absolute;right:12px;top:12px;border:0;background:#efeafd;border-radius:10px;width:34px;height:34px;font-size:16px}
+
+/* ===== Pie de DL COMPANY ===== */
+footer.dlf{background:#0b0d11!important;color:#cbd5e1!important;text-align:center!important;padding:34px 20px calc(30px + env(safe-area-inset-bottom))!important;border-top:1px solid #1f2937!important;margin-top:28px!important;display:block!important}
+footer.dlf .dlf-logo{width:120px;height:120px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid #1f2937;cursor:pointer}
+footer.dlf .dlf-by{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;margin:0 0 10px;line-height:1.6}
+footer.dlf .dlf-by strong{color:#fff;font-weight:900;letter-spacing:1.2px;display:inline-block;white-space:nowrap}
+footer.dlf .dlf-tag{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.3)}
+footer.dlf .dlf-slogan{margin:4px auto 12px;max-width:520px;font-size:17px;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.2px}
+footer.dlf .dlf-slogan span{background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.dlf .dlf-desc{font-size:12.5px;line-height:1.65;color:#94a3b8;max-width:620px;margin:0 auto 16px}
+footer.dlf .dlf-desc b{color:#e2e8f0}
+footer.dlf .dlf-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+footer.dlf .dlf-btns a,footer.dlf .dlf-btns button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.1);color:#38bdf8!important;font:inherit;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;line-height:1;cursor:pointer}
+footer.dlf .dlf-btns a.dlf-site{border-color:#a78bfa;color:#c4b5fd!important;background:rgba(167,139,250,.1)}
+footer.dlf .dlf-social{margin:0 0 18px}
+footer.dlf .dlf-social p,footer.dlf .dlf-apps p{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#64748b}
+footer.dlf .dlf-social div{display:flex;justify-content:center;gap:12px}
+footer.dlf .dlf-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important}
+footer.dlf .dlf-social svg{width:19px;height:19px}
+footer.dlf .dlf-apps{max-width:620px;margin:0 auto 18px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid #1f2937}
+footer.dlf .dlf-apps div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer.dlf .dlf-apps a{padding:7px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none!important}
+footer.dlf .dlf-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+footer.dlf .dlf-legal a{color:#38bdf8!important;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:underline!important;text-underline-offset:3px}
+footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="icon-192.png" alt="DL KIDS">
+    <div style="min-width:0"><div class="bt">DL <em>KIDS</em></div><div class="bs" id="hSub">Misiones y Premios</div></div>
+  </div>
+  <button class="hpill guia" id="guiaBtn" type="button" aria-label="Ver la guía de la app" title="Guía de la app">🧭 Guía</button>
+  <button class="hpill papas hidden" id="papasBtn" type="button" aria-label="Modo papás" title="Modo papás (con PIN)">🔒 Papás</button>
+</header>
+
+<!-- Bienvenida: primer uso en este celular -->
+<section id="welcome" class="welcome hidden">
+  <img class="big" src="icon-512.png" alt="DL KIDS">
+  <h1>Bienvenido a <em>DL KIDS</em></h1>
+  <p class="lead">Convierte las tareas y deberes de tus hijos en un juego: <b>misiones, estrellas y premios</b>, sin peleas ni gritos.</p>
+  <div class="wsteps" id="wSteps">
+    <div><span>🎯</span>Tus hijos cumplen misiones del día</div>
+    <div><span>⭐</span>Ganan estrellas y suben de nivel</div>
+    <div><span>🎁</span>Las cambian por premios que tú eliges</div>
+  </div>
+  <div class="wcard" id="wForm">
+    <span class="wnum">Paso 1 de 2 · Para papá o mamá</span>
+    <h3 class="f" style="margin:0 0 4px;font-size:20px">Crea tu PIN de papás</h3>
+    <p style="margin:0 0 12px;color:var(--mid);font-size:14px">Con este PIN de 4 números solo tú puedes aprobar misiones, crear premios y cambiar la configuración.</p>
+    <button class="btn wide gold" id="wStart" type="button">🔐 Crear mi PIN y empezar</button>
+    <p style="margin:12px 0 0;font-size:12px;color:var(--low);text-align:center">Todo se guarda en este celular. No necesitas correo ni contraseña.</p>
+  </div>
+</section>
+
+<!-- App -->
+<main id="app" class="hidden">
+  <div class="kids" id="kids"></div>
+  <div class="hero" id="hero"></div>
+  <div class="tabs" id="tabs">
+    <button type="button" data-t="mis" class="on">🎯 Misiones</button>
+    <button type="button" data-t="rew">🎁 Premios</button>
+  </div>
+  <div id="tabMis"></div>
+  <div id="tabRew" class="hidden"></div>
+  <div class="planbar" id="planBar">
+    <div><b id="planBarT">Plan Gratis</b><span id="planBarS">1 hijo · 3 misiones · 2 premios</span></div>
+    <button class="btn gold sm" id="plansBtn" type="button">👑 Ver planes</button>
+  </div>
+</main>
+
+<footer class="dlf">
+  <img class="dlf-logo" id="dlfLogo" src="dl-company.png" alt="DL COMPANY -TECHNOLOGY-" onerror="this.style.display='none'">
+  <p class="dlf-by">Desarrollado y administrado por <strong>DL COMPANY -TECHNOLOGY-</strong></p>
+  <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
+  <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
+  <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
+  <p class="dlf-desc"><b>DL KIDS</b> convierte las tareas de tus hijos en <b>misiones</b>: ganan <b>estrellas</b>, suben de <b>nivel</b> y las cambian por <b>premios</b> que tú eliges. Con modo papás protegido con PIN, aprobación de misiones, varios hijos y efectos de celebración que los motivan cada día.</p>
+  <div class="dlf-btns">
+    <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20KIDS.%20Necesito%20ayuda%20con%20DL%20KIDS" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
+    <button type="button" id="fPlans">👑 Planes y precios</button>
+    <button type="button" id="fInstall" class="hidden">📲 Descargar app</button>
+    <a class="dlf-site" href="https://dl-company-technology.github.io/" target="_blank" rel="noopener">🌐 Conoce DL COMPANY</a>
+  </div>
+  <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
+  <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
+  <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
+  <p class="dlf-copy">DL KIDS v1.0 · Misiones y Premios © <span id="year">2026</span></p>
+</footer>
+
+<!-- Panel de papás -->
+<section class="pp" id="pp">
+  <div class="pphead">
+    <h2>👨‍👩‍👧 Modo papás</h2>
+    <button class="hpill guia" id="ppGuia" type="button">🧭 Guía</button>
+    <button class="hpill papas" id="ppClose" type="button">🔓 Salir</button>
+  </div>
+  <div class="ppbody" id="ppBody"></div>
+</section>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<div class="celebrate hidden" id="celebrate"></div>
+<div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
+
+<script>
+"use strict";
+// ================= CONFIGURACIÓN =================
+const CFG = {
+  SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
+  SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
+  WHATSAPP: "573218641539",
+  PRECIO_PRO: 15000,
+  GRATIS: { hijos: 1, misiones: 3, premios: 2, avatares: 2 }
+};
+const AVATARES = [
+  { e: "🚀", n: "Astronauta" }, { e: "🦖", n: "Dinosaurio" }, { e: "👸", n: "Princesa" }, { e: "🦸", n: "Superhéroe" },
+  { e: "🤖", n: "Robot" }, { e: "🦄", n: "Unicornio" }, { e: "⚽", n: "Futbolista" }, { e: "🐱", n: "Gatito" }
+];
+const ICON_MIS = ["🛏️","🪥","📚","🧸","🛁","🍽️","🐶","🌱","👕","🎒","🧹","📖","🥦","💧","🎹","⚽","🧺","🙏"];
+const ICON_REW = ["📺","🎮","🍦","🍕","🏞️","🎁","🎬","🧁","🛝","🎨","📱","🍔","🎡","🧸"];
+const MOMENTOS = { manana: "🌅 Mañana", tarde: "☀️ Tarde", noche: "🌙 Noche" };
+const SUG_MIS = [
+  { icon: "🛏️", title: "Tender la cama", stars: 10, mom: "manana" },
+  { icon: "🪥", title: "Cepillarse los dientes", stars: 5, mom: "manana" },
+  { icon: "📚", title: "Hacer la tarea", stars: 20, mom: "tarde" },
+  { icon: "🧸", title: "Ordenar los juguetes", stars: 10, mom: "tarde" },
+  { icon: "🍽️", title: "Llevar el plato a la cocina", stars: 5, mom: "tarde" },
+  { icon: "📖", title: "Leer 15 minutos", stars: 15, mom: "tarde" },
+  { icon: "🛁", title: "Bañarse y ponerse la pijama", stars: 10, mom: "noche" },
+  { icon: "🎒", title: "Alistar el maletín", stars: 10, mom: "noche" }
+];
+const SUG_REW = [
+  { icon: "📺", title: "30 min de TV o videojuegos", cost: 50 },
+  { icon: "🍕", title: "Elegir la cena", cost: 100 },
+  { icon: "🍦", title: "Salida al parque o por helado", cost: 200 },
+  { icon: "🎬", title: "Noche de película en familia", cost: 150 }
+];
+
+// ================= UTILIDADES =================
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmt = n => Number(n || 0).toLocaleString("es-CO");
+const fecha = ts => new Date(ts).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+// ================= ESTADO (se guarda en este celular) =================
+const KEY = "dlkids_v1";
+let S = null;
+function nuevoEstado() {
+  return {
+    v: 1, setup: false, pin: "", device: "dk-" + uid() + uid(), salt: uid() + uid(),
+    kids: [], activo: null,
+    misiones: [], premios: [],
+    dia: hoy(), marcas: {},            // marcas[kidId][misionId] = "p" (por aprobar) | "ok"
+    canjes: [],                        // premios canjeados {id,kid,title,icon,cost,ts,entregado}
+    hist: [],                          // {ts,kid,txt,d}
+    ajustes: { aprobar: false, sonido: true, voz: true },
+    pro: null                          // {codigo, ts, check}
+  };
+}
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
+  if (!S || typeof S !== "object") S = nuevoEstado();
+  if (S.salt === undefined && S.device) S.salt = S.device;
+  const base = nuevoEstado();
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
+}
+function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); } }
+function esPro() { return !!(S.pro && S.pro.codigo); }
+function limite(tipo) { return esPro() ? Infinity : CFG.GRATIS[tipo]; }
+function kid() { return S.kids.find(k => k.id === S.activo) || S.kids[0] || null; }
+function nivel(k) { const e = k.ganadas || 0; return { n: Math.floor(e / 100) + 1, p: e % 100 }; }
+function revisarDia() {
+  if (S.dia !== hoy()) { S.dia = hoy(); S.marcas = {}; guardar(); }
+}
+function hist(kidId, txt, d) { S.hist.unshift({ ts: Date.now(), kid: kidId, txt, d: d || 0 }); S.hist = S.hist.slice(0, 200); }
+
+// ================= SONIDOS (Web Audio, sin archivos) =================
+let AC = null;
+function tono(notas, tipo, dur) {
+  if (!S.ajustes.sonido) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const t0 = AC.currentTime;
+    notas.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = tipo || "triangle"; o.frequency.value = f;
+      const st = t0 + i * (dur || .09);
+      g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(.22, st + .02); g.gain.exponentialRampToValueAtTime(.001, st + .35);
+      o.connect(g); g.connect(AC.destination); o.start(st); o.stop(st + .4);
+    });
+  } catch (e) {}
+}
+const sonExito = () => tono([523, 659, 784, 1047], "triangle", .09);
+const sonPremio = () => tono([392, 523, 659, 784, 988, 1175], "square", .08);
+const sonNivel = () => tono([523, 784, 659, 1047, 1319], "sawtooth", .12);
+const sonClick = () => tono([880], "sine", .05);
+
+// ================= CONFETI =================
+function confeti(n) {
+  const c = $("#confetti"), x = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#fbbf24", "#f472b6", "#8b5cf6", "#38bdf8", "#34d399", "#fff"];
+  const ps = Array.from({ length: n || 140 }, () => ({
+    x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+    s: 5 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)], r: Math.random() * 6, vr: (Math.random() - .5) * .3, st: Math.random() < .3
+  }));
+  let f = 0;
+  cancelAnimationFrame(confeti._raf);
+  (function paso() {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+      if (p.st) { x.font = (p.s * 2.4) + "px serif"; x.fillText("⭐", -p.s, p.s); } else x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6);
+      x.restore();
+    });
+    if (++f < 150) confeti._raf = requestAnimationFrame(paso); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+function celebrar(titulo, grande) {
+  const el = $("#celebrate");
+  el.innerHTML = `<div>${grande ? `<b>${esc(grande)}</b>` : ""}${esc(titulo)}</div>`;
+  el.classList.remove("hidden");
+  clearTimeout(celebrar._t); celebrar._t = setTimeout(() => el.classList.add("hidden"), 1700);
+}
+
+// ================= HOJAS / DIÁLOGOS =================
+let sheetClose = null;
+function openSheet(html, onMount, onClose) {
+  $("#sheet").innerHTML = html;
+  $("#scrim").classList.add("on");
+  sheetClose = onClose || null;
+  if (onMount) onMount($("#sheet"));
+}
+function closeSheet() {
+  $("#scrim").classList.remove("on");
+  const f = sheetClose; sheetClose = null;
+  if (f) f();
+}
+$("#scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+function preguntar(titulo, msg, ok, peligro) {
+  return new Promise(res => {
+    openSheet(`<h3>${esc(titulo)}</h3><p class="hint">${msg}</p>
+      <div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn ${peligro ? "red" : "grn"}" data-y>${esc(ok || "Aceptar")}</button></div>`,
+      sh => { sh.querySelector("[data-n]").onclick = () => closeSheet(); sh.querySelector("[data-y]").onclick = () => { sheetClose = null; closeSheet(); res(true); }; },
+      () => res(false));
+  });
+}
+function avisar(titulo, msg) {
+  return new Promise(res => openSheet(`<h3>${esc(titulo)}</h3><p class="hint">${msg}</p><button class="btn wide" data-y>Entendido</button>`,
+    sh => sh.querySelector("[data-y]").onclick = () => closeSheet(), () => res()));
+}
+
+// ================= PIN DE PAPÁS =================
+async function hashPin(pin) {
+  const data = "dlkids|" + (S.salt || S.device) + "|" + pin;
+  try {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data));
+    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+  } catch (e) { let h = 0; for (const ch of data) h = (h * 31 + ch.charCodeAt(0)) | 0; return "h" + h; }
+}
+function pedirPin(titulo, sub, olvide) {
+  return new Promise(res => {
+    let v = "", hecho = false;
+    openSheet(`<h3 style="text-align:center">${esc(titulo)}</h3><p class="hint" style="text-align:center;margin:0">${esc(sub || "")}</p>
+      <div class="pinDots" id="pd"><i></i><i></i><i></i><i></i></div>
+      <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join("")}<button class="x" data-k="c">Cancelar</button><button data-k="0">0</button><button class="x" data-k="b">⌫</button></div>${olvide ? `<p style="text-align:center;margin:14px 0 0"><button type="button" data-olvide style="background:none;border:0;color:#7dd3fc;font-weight:900;font-size:13.5px">¿Olvidaste el PIN?</button></p>` : ""}`,
+      sh => {
+        const pint = () => sh.querySelectorAll("#pd i").forEach((d, i) => d.classList.toggle("on", i < v.length));
+        sh.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+          const k = b.dataset.k; sonClick(); vibrar(10);
+          if (k === "c") { closeSheet(); return; }
+          if (k === "b") { v = v.slice(0, -1); pint(); return; }
+          if (v.length < 4) { v += k; pint(); }
+          if (v.length === 4) { hecho = true; setTimeout(() => { sheetClose = null; closeSheet(); res(v); }, 150); }
+        });
+      }, () => { if (!hecho) res(null); });
+  });
+}
+let pinFallos = 0, pinBloqueo = 0;
+async function verificarPin(titulo) {
+  if (Date.now() < pinBloqueo) { await avisar("⏳ Espera un momento", "Se intentó el PIN muchas veces. Intenta de nuevo en 30 segundos."); return false; }
+  const p = await pedirPin(titulo || "🔒 Modo papás", "Escribe tu PIN de 4 números", true);
+  if (p === null) return false;
+  if (await hashPin(p) === S.pin) { pinFallos = 0; return true; }
+  pinFallos++; vibrar([60, 40, 60]);
+  if (pinFallos >= 5) { pinBloqueo = Date.now() + 30000; pinFallos = 0; }
+  await avisar("❌ PIN incorrecto", "Ese no es el PIN de papás. Si lo olvidaste, toca <b>🔒 Papás</b> y luego <b>¿Olvidaste el PIN?</b>.");
+  return false;
+}
+async function crearPin() {
+  while (true) {
+    const a = await pedirPin("🔐 Crea tu PIN de papás", "4 números que tus hijos no sepan");
+    if (a === null) return false;
+    if (/^(\d)\1{3}$/.test(a) || a === "1234") { await avisar("⚠️ PIN muy fácil", "Evita 1234 o números repetidos como 1111. Elige otro."); continue; }
+    const b = await pedirPin("Confirma tu PIN", "Escríbelo otra vez");
+    if (b === null) return false;
+    if (a !== b) { await avisar("⚠️ No coinciden", "Los dos PIN deben ser iguales. Intenta de nuevo."); continue; }
+    S.pin = await hashPin(a); guardar(); return true;
+  }
+}
+
+// ================= SUPABASE: códigos PRO =================
+async function rpc(fn, args) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(args)
+  });
+  const t = await r.text();
+  let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+async function canjearCodigo(codigo) {
+  codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
+  if (!/^KIDS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codigo)) { await avisar("⚠️ Código no válido", "El código tiene este formato: <b>KIDS-XXXX-XXXX</b>. Revísalo e intenta de nuevo."); return false; }
+  if (!navigator.onLine) { await avisar("📶 Sin internet", "Para activar PRO necesitas conexión a internet una sola vez."); return false; }
+  try {
+    const r = await rpc("kids_canjear", { p_codigo: codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardar();
+      confeti(180); sonNivel(); celebrar("¡Ya tienes DL KIDS PRO!", "👑");
+      render(); if (pp.on) renderPP();
+      return true;
+    }
+    await avisar("❌ No se pudo activar", esc((r && r.msg) || "Código no válido."));
+  } catch (e) { await avisar("⚠️ Sin conexión", "No pudimos validar el código. Revisa tu internet e intenta de nuevo."); }
+  return false;
+}
+// Revisa cada 3 días que el código siga activo (si DL COMPANY lo anuló, vuelve a Gratis)
+async function revisarPro() {
+  if (!esPro() || !navigator.onLine) return;
+  if (Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+  try {
+    const ok = await rpc("kids_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (ok === true) { S.pro.check = Date.now(); guardar(); }
+    else if (ok === false) { S.pro = null; guardar(); render(); toast("Tu código PRO ya no está activo en este celular"); }
+  } catch (e) {}
+}
+
+// ================= RENDER: MODO NIÑO =================
+let tab = "mis";
+function render() {
+  revisarDia();
+  const setup = S.setup && S.kids.length;
+  $("#welcome").classList.toggle("hidden", !!setup);
+  $("#app").classList.toggle("hidden", !setup);
+  $("#papasBtn").classList.toggle("hidden", !setup);
+  if (!setup) return;
+  const k = kid(); if (!k) return;
+  S.activo = k.id;
+  $("#hSub").textContent = S.kids.length > 1 ? "Misiones y Premios" : "Misiones de " + k.nombre;
+  // Hijos
+  $("#kids").innerHTML = S.kids.length > 1 ? S.kids.map(x => `<button class="kchip ${x.id === k.id ? "on" : ""}" data-k="${x.id}"><span class="av">${x.avatar}</span>${esc(x.nombre)}</button>`).join("") : "";
+  $("#kids").querySelectorAll("[data-k]").forEach(b => b.onclick = () => { S.activo = b.dataset.k; guardar(); sonClick(); render(); });
+  // Tarjeta
+  const lv = nivel(k), mk = S.marcas[k.id] || {};
+  const hoyGanadas = S.misiones.filter(m => mk[m.id] === "ok").reduce((a, m) => a + m.stars, 0);
+  $("#hero").innerHTML = `<div class="hrow"><div class="av" id="heroAv">${k.avatar}</div><div style="flex:1;min-width:0">
+      <div class="hname">¡Hola, ${esc(k.nombre)}!</div><div class="hlvl">🏆 Nivel ${lv.n} · ${lv.p}/100 para el nivel ${lv.n + 1}</div>
+      <div class="bar"><i style="width:${lv.p}%"></i></div></div></div>
+    <div class="bank" id="bank"><div><span>Mis estrellas</span><br><b id="bankN">⭐ ${fmt(k.stars)}</b></div><div class="today">Hoy ganaste<br>+${fmt(hoyGanadas)} ⭐</div></div>`;
+  renderMisiones(k); renderPremios(k);
+  // Plan
+  const pro = esPro();
+  $("#planBarT").textContent = pro ? "👑 DL KIDS PRO" : "Plan Gratis";
+  $("#planBarS").textContent = pro ? "Hijos, misiones y premios ilimitados" : `${CFG.GRATIS.hijos} hijo · ${CFG.GRATIS.misiones} misiones · ${CFG.GRATIS.premios} premios`;
+  $("#plansBtn").textContent = pro ? "Ver mi plan" : "👑 Ver planes";
+}
+function renderMisiones(k) {
+  const mk = S.marcas[k.id] || {};
+  const lista = S.misiones.filter(m => !m.kids || !m.kids.length || m.kids.includes(k.id));
+  if (!lista.length) { $("#tabMis").innerHTML = `<div class="empty">Aún no hay misiones.<br>Pídele a papá o mamá que las cree en <b>🔒 Papás</b>.</div>`; return; }
+  const hechas = lista.filter(m => mk[m.id] === "ok").length;
+  let h = hechas === lista.length ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">🎉 ¡Cumpliste todas tus misiones de hoy! Eres un campeón.</div>` : "";
+  for (const mom of Object.keys(MOMENTOS)) {
+    const ms = lista.filter(m => (m.mom || "manana") === mom);
+    if (!ms.length) continue;
+    h += `<div class="sect">${MOMENTOS[mom]} <small>${ms.filter(m => mk[m.id] === "ok").length}/${ms.length}</small></div>`;
+    h += ms.map(m => {
+      const st = mk[m.id];
+      const der = st === "ok" ? `<span class="st">✅</span>` : st === "p" ? `<span class="st">⏳ Esperando a papá o mamá</span>` : `<button class="go" data-m="${m.id}">¡Lo hice!</button>`;
+      return `<div class="mis ${st === "ok" ? "ok" : st === "p" ? "wait" : ""}"><div class="ic">${m.icon}</div><div class="tx"><b>${esc(m.title)}</b><small>+${m.stars} ⭐</small></div>${der}</div>`;
+    }).join("");
+  }
+  $("#tabMis").innerHTML = h;
+  $("#tabMis").querySelectorAll("[data-m]").forEach(b => b.onclick = () => cumplir(b.dataset.m));
+}
+function cumplir(mid) {
+  const k = kid(), m = S.misiones.find(x => x.id === mid); if (!k || !m) return;
+  S.marcas[k.id] = S.marcas[k.id] || {};
+  if (S.marcas[k.id][mid]) return;
+  vibrar(25);
+  if (S.ajustes.aprobar) {
+    S.marcas[k.id][mid] = "p"; guardar(); sonClick();
+    toast("⏳ ¡Bien! Papá o mamá la va a revisar");
+    render(); return;
+  }
+  S.marcas[k.id][mid] = "ok";
+  sumar(k, m.stars, `${m.icon} ${m.title}`);
+}
+function sumar(k, n, txt) {
+  const antes = nivel(k).n;
+  k.stars = (k.stars || 0) + n; k.ganadas = (k.ganadas || 0) + n;
+  hist(k.id, txt, n); guardar();
+  render();
+  const b = $("#bankN"); if (b && k.id === kid().id) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+  if (nivel(k).n > antes) { sonNivel(); confeti(220); celebrar(`¡${k.nombre} subió al nivel ${nivel(k).n}!`, "🏆"); }
+  else { sonExito(); confeti(90); celebrar(`+${n} estrellas`, "⭐"); }
+}
+function renderPremios(k) {
+  if (!S.premios.length) { $("#tabRew").innerHTML = `<div class="empty">Aún no hay premios.<br>Papá o mamá los crea en <b>🔒 Papás</b>.</div>`; return; }
+  const pend = S.canjes.filter(c => c.kid === k.id && !c.entregado);
+  let h = pend.length ? `<div class="pend">🎁 Tienes ${pend.length} premio(s) por recibir: ${pend.map(c => esc(c.icon + " " + c.title)).join(", ")}. ¡Pídeselo a papá o mamá!</div>` : "";
+  h += S.premios.slice().sort((a, b) => a.cost - b.cost).map(r => {
+    const p = Math.min(100, Math.round((k.stars || 0) / r.cost * 100)), falta = r.cost - (k.stars || 0);
+    return `<div class="rew"><div class="top"><div class="ic">${r.icon}</div><div class="tx"><b>${esc(r.title)}</b><small>${fmt(r.cost)} ⭐</small></div>
+      <button class="btn gold sm" data-r="${r.id}" ${falta > 0 ? "disabled" : ""}>Canjear</button></div>
+      <div class="bar"><i style="width:${p}%"></i></div><div class="falta">${falta > 0 ? `Te faltan <b>${fmt(falta)} ⭐</b>. ¡Tú puedes!` : "✨ ¡Ya lo puedes canjear!"}</div></div>`;
+  }).join("");
+  $("#tabRew").innerHTML = h;
+  $("#tabRew").querySelectorAll("[data-r]").forEach(b => b.onclick = () => canjear(b.dataset.r));
+}
+async function canjear(rid) {
+  const k = kid(), r = S.premios.find(x => x.id === rid); if (!k || !r || k.stars < r.cost) return;
+  if (!(await preguntar(`${r.icon} ¿Canjear premio?`, `Vas a usar <b>${fmt(r.cost)} ⭐</b> para: <b>${esc(r.title)}</b>. Te quedarán ${fmt(k.stars - r.cost)} ⭐.`, "¡Sí, canjear!"))) return;
+  k.stars -= r.cost;
+  S.canjes.unshift({ id: uid(), kid: k.id, title: r.title, icon: r.icon, cost: r.cost, ts: Date.now(), entregado: false });
+  hist(k.id, `Canjeó ${r.icon} ${r.title}`, -r.cost); guardar();
+  sonPremio(); confeti(200); celebrar("¡Premio canjeado!", r.icon); vibrar([30, 30, 60]);
+  render();
+}
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  tab = b.dataset.t; sonClick();
+  $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("#tabMis").classList.toggle("hidden", tab !== "mis"); $("#tabRew").classList.toggle("hidden", tab !== "rew");
+});
+
+// ================= PRIMER USO =================
+$("#wStart").onclick = async () => {
+  if (!S.pin && !(await crearPin())) return;
+  editarHijo(null, true);
+};
+function editarHijo(id, primero) {
+  const k = id ? S.kids.find(x => x.id === id) : null;
+  if (!k && S.kids.length >= limite("hijos")) { pedirPro(`Con el plan Gratis puedes tener <b>${CFG.GRATIS.hijos} hijo</b>. Con PRO agregas todos los que quieras.`); return; }
+  let av = k ? k.avatar : AVATARES[0].e;
+  openSheet(`${primero ? `<span class="wnum">Paso 2 de 2</span>` : ""}<h3>${k ? "Editar perfil" : primero ? "¿Cómo se llama tu hijo o hija?" : "Agregar hijo"}</h3>
+    <label class="fl">Nombre</label><input class="in" id="kn" maxlength="20" placeholder="Ej: Sofía" value="${esc(k ? k.nombre : "")}">
+    <label class="fl">Elige su avatar</label><div class="icons" id="kav">${AVATARES.map((a, i) => `<button type="button" data-a="${a.e}" title="${a.n}" class="${a.e === av ? "on" : ""} ${!esPro() && i >= CFG.GRATIS.avatares ? "lock" : ""}">${a.e}</button>`).join("")}</div>
+    ${!esPro() ? `<p class="hint" style="margin:8px 0 0;font-size:12.5px">🔒 Los demás avatares se desbloquean con PRO.</p>` : ""}
+    <div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn grn" data-y>${k ? "Guardar" : primero ? "¡Empezar! 🚀" : "Agregar"}</button></div>`,
+    sh => {
+      sh.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+        const i = AVATARES.findIndex(a => a.e === b.dataset.a);
+        if (!esPro() && i >= CFG.GRATIS.avatares) { closeSheet(); pedirPro("Todos los avatares (princesa, superhéroe, robot, unicornio y más) se desbloquean con PRO."); return; }
+        av = b.dataset.a; sh.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("on", x === b));
+      });
+      sh.querySelector("[data-n]").onclick = closeSheet;
+      sh.querySelector("[data-y]").onclick = () => {
+        const n = sh.querySelector("#kn").value.trim().slice(0, 20);
+        if (!n) { toast("Escribe el nombre"); return; }
+        if (k) { k.nombre = n; k.avatar = av; }
+        else { const nk = { id: uid(), nombre: n, avatar: av, stars: 0, ganadas: 0 }; S.kids.push(nk); S.activo = nk.id; }
+        if (primero) {
+          S.setup = true;
+          if (!S.misiones.length) S.misiones = [SUG_MIS[0], SUG_MIS[2], SUG_MIS[6]].map(m => Object.assign({ id: uid() }, m));
+          if (!S.premios.length) S.premios = [SUG_REW[0], SUG_REW[2]].map(r => Object.assign({ id: uid() }, r));
+        }
+        guardar(); closeSheet(); render(); if (pp.on) renderPP();
+        if (primero) { confeti(160); sonExito(); setTimeout(() => startTour("app"), 900); }
+      };
+      setTimeout(() => sh.querySelector("#kn").focus(), 200);
+    });
+}
+
+// ================= MODO PAPÁS =================
+const pp = { on: false };
+$("#papasBtn").onclick = async () => { if (await verificarPin()) abrirPP(); };
+$("#ppClose").onclick = () => cerrarPP();
+function abrirPP() {
+  pp.on = true; $("#pp").classList.add("on"); document.body.style.overflow = "hidden"; renderPP();
+  let visto = null; try { visto = localStorage.getItem("dlkids_tour_papas"); } catch (e) {}
+  if (!visto) setTimeout(() => startTour("papas"), 500);
+}
+function cerrarPP() { pp.on = false; $("#pp").classList.remove("on"); document.body.style.overflow = ""; render(); toast("🔒 Modo papás cerrado"); }
+function renderPP() {
+  revisarDia();
+  const pro = esPro();
+  const porAprobar = [];
+  for (const k of S.kids) { const mk = S.marcas[k.id] || {}; for (const mid in mk) if (mk[mid] === "p") { const m = S.misiones.find(x => x.id === mid); if (m) porAprobar.push({ k, m }); } }
+  const porEntregar = S.canjes.filter(c => !c.entregado);
+  const nom = id => { const k = S.kids.find(x => x.id === id); return k ? k.avatar + " " + esc(k.nombre) : "—"; };
+  $("#ppBody").innerHTML = `
+  <div class="box" id="ppPend"><h4>🔔 Por revisar <small>${porAprobar.length + porEntregar.length}</small></h4>
+    ${!porAprobar.length && !porEntregar.length ? `<p class="hint" style="margin:0">Nada pendiente. ${S.ajustes.aprobar ? "Cuando tus hijos marquen una misión aparecerá aquí." : "Activa <b>Aprobar misiones</b> en Ajustes si quieres revisar cada misión."}</p>` : ""}
+    ${porAprobar.map(x => `<div class="li"><div class="ic">${x.m.icon}</div><div class="tx"><b>${esc(x.m.title)}</b><small>${x.k.avatar} ${esc(x.k.nombre)} · +${x.m.stars} ⭐</small></div><div class="btns"><button class="ib no" data-rej="${x.k.id}|${x.m.id}" title="No la hizo">✖</button><button class="ib ok" data-apr="${x.k.id}|${x.m.id}" title="Aprobar">✔</button></div></div>`).join("")}
+    ${porEntregar.map(c => `<div class="li"><div class="ic">${c.icon}</div><div class="tx"><b>${esc(c.title)}</b><small>🎁 Premio de ${nom(c.kid)} · ${fecha(c.ts)}</small></div><div class="btns"><button class="btn grn sm" data-ent="${c.id}">Entregado</button></div></div>`).join("")}
+  </div>
+  <div class="box" id="ppKids"><h4>👧 Hijos <small>${S.kids.length}/${pro ? "∞" : CFG.GRATIS.hijos}</small></h4>
+    ${S.kids.map(k => `<div class="li"><div class="ic">${k.avatar}</div><div class="tx"><b>${esc(k.nombre)}</b><small>⭐ ${fmt(k.stars)} · Nivel ${nivel(k).n}</small></div><div class="btns"><button class="ib" data-kst="${k.id}" title="Dar o quitar estrellas">⭐</button><button class="ib" data-ked="${k.id}" title="Editar">✏️</button>${S.kids.length > 1 ? `<button class="ib no" data-kdel="${k.id}" title="Eliminar">🗑️</button>` : ""}</div></div>`).join("")}
+    <button class="btn ghost wide" style="margin-top:10px" id="addKid">＋ Agregar hijo ${!pro ? "👑" : ""}</button>
+  </div>
+  <div class="box" id="ppMis"><h4>🎯 Misiones <small>${S.misiones.length}/${pro ? "∞" : CFG.GRATIS.misiones}</small></h4>
+    ${S.misiones.map(m => `<div class="li"><div class="ic">${m.icon}</div><div class="tx"><b>${esc(m.title)}</b><small>+${m.stars} ⭐ · ${MOMENTOS[m.mom || "manana"]}${m.kids && m.kids.length && S.kids.length > 1 ? " · " + m.kids.map(nom).join(", ") : ""}</small></div><div class="btns"><button class="ib" data-med="${m.id}">✏️</button><button class="ib no" data-mdel="${m.id}">🗑️</button></div></div>`).join("") || `<p class="hint" style="margin:0">Aún no hay misiones.</p>`}
+    <div class="grid2" style="margin-top:10px"><button class="btn ghost" id="addMis">＋ Nueva misión</button><button class="btn ghost" id="sugMis">💡 Sugeridas</button></div>
+  </div>
+  <div class="box" id="ppRew"><h4>🎁 Premios <small>${S.premios.length}/${pro ? "∞" : CFG.GRATIS.premios}</small></h4>
+    ${S.premios.map(r => `<div class="li"><div class="ic">${r.icon}</div><div class="tx"><b>${esc(r.title)}</b><small>${fmt(r.cost)} ⭐</small></div><div class="btns"><button class="ib" data-red="${r.id}">✏️</button><button class="ib no" data-rdel="${r.id}">🗑️</button></div></div>`).join("") || `<p class="hint" style="margin:0">Aún no hay premios.</p>`}
+    <div class="grid2" style="margin-top:10px"><button class="btn ghost" id="addRew">＋ Nuevo premio</button><button class="btn ghost" id="sugRew">💡 Sugeridos</button></div>
+  </div>
+  <div class="box" id="ppAjustes"><h4>⚙️ Ajustes</h4>
+    <label class="sw"><span>Aprobar misiones<small>El niño marca "¡Lo hice!" y tú la apruebas antes de sumar estrellas</small></span><span class="tg"><input type="checkbox" id="swApr" ${S.ajustes.aprobar ? "checked" : ""}><i></i></span></label>
+    <label class="sw"><span>Sonidos de celebración</span><span class="tg"><input type="checkbox" id="swSon" ${S.ajustes.sonido ? "checked" : ""}><i></i></span></label>
+    <label class="sw"><span>Voz en la guía</span><span class="tg"><input type="checkbox" id="swVoz" ${S.ajustes.voz ? "checked" : ""}><i></i></span></label>
+    <div class="grid2" style="margin-top:12px">
+      <button class="btn ghost" id="nuevoDia">🌅 Nuevo día</button>
+      <button class="btn ghost" id="cambiarPin">🔐 Cambiar PIN</button>
+      <button class="btn ghost" id="respaldo">💾 Copia de seguridad</button>
+      <button class="btn ghost" id="restaurar">📂 Restaurar copia</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0;font-size:12.5px">Las misiones se reinician solas cada día; las estrellas nunca se borran. Usa la copia de seguridad para pasar todo a otro celular.</p>
+  </div>
+  <div class="box" id="ppPlan"><h4>👑 Mi plan <span class="badge ${pro ? "pro" : "free"}">${pro ? "PRO" : "GRATIS"}</span></h4>
+    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados y todos los avatares. Pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`}</p>
+    <div class="grid2"><button class="btn gold" id="ppPlanes">${pro ? "Ver mi plan" : "👑 Ver planes"}</button><a class="btn wa" style="text-align:center;text-decoration:none" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Necesito ayuda con DL KIDS")}" target="_blank" rel="noopener">💬 Soporte</a></div>
+    <button class="btn ghost wide hidden" style="margin-top:8px" id="ppInstall">📲 Descargar app en este celular</button>
+  </div>
+  <div class="box" id="ppHist"><h4>📜 Historial <small>últimos 30</small></h4>
+    ${S.hist.slice(0, 30).map(x => `<div class="li"><div class="tx"><b style="font-size:14px">${esc(x.txt)}</b><small>${nom(x.kid)} · ${fecha(x.ts)}</small></div><b style="color:${x.d >= 0 ? "#34d399" : "#fca5a5"};flex:none">${x.d >= 0 ? "+" : ""}${fmt(x.d)} ⭐</b></div>`).join("") || `<p class="hint" style="margin:0">Aquí verás las estrellas ganadas y los premios canjeados.</p>`}
+  </div>`;
+  const B = $("#ppBody");
+  B.querySelectorAll("[data-apr]").forEach(b => b.onclick = () => aprobar(b.dataset.apr, true));
+  B.querySelectorAll("[data-rej]").forEach(b => b.onclick = () => aprobar(b.dataset.rej, false));
+  B.querySelectorAll("[data-ent]").forEach(b => b.onclick = () => { const c = S.canjes.find(x => x.id === b.dataset.ent); if (c) { c.entregado = true; guardar(); renderPP(); toast("🎁 Premio entregado"); } });
+  B.querySelectorAll("[data-ked]").forEach(b => b.onclick = () => editarHijo(b.dataset.ked));
+  B.querySelectorAll("[data-kst]").forEach(b => b.onclick = () => ajustarEstrellas(b.dataset.kst));
+  B.querySelectorAll("[data-kdel]").forEach(b => b.onclick = () => borrarHijo(b.dataset.kdel));
+  B.querySelectorAll("[data-med]").forEach(b => b.onclick = () => editarMision(b.dataset.med));
+  B.querySelectorAll("[data-mdel]").forEach(b => b.onclick = () => borrar("misiones", b.dataset.mdel));
+  B.querySelectorAll("[data-red]").forEach(b => b.onclick = () => editarPremio(b.dataset.red));
+  B.querySelectorAll("[data-rdel]").forEach(b => b.onclick = () => borrar("premios", b.dataset.rdel));
+  $("#addKid").onclick = () => editarHijo(null);
+  $("#addMis").onclick = () => editarMision(null);
+  $("#addRew").onclick = () => editarPremio(null);
+  $("#sugMis").onclick = () => sugeridas("misiones");
+  $("#sugRew").onclick = () => sugeridas("premios");
+  $("#swApr").onchange = e => { S.ajustes.aprobar = e.target.checked; guardar(); toast(e.target.checked ? "✔ Ahora apruebas cada misión" : "Las estrellas se suman al instante"); renderPP(); };
+  $("#swSon").onchange = e => { S.ajustes.sonido = e.target.checked; guardar(); if (e.target.checked) sonExito(); };
+  $("#swVoz").onchange = e => { S.ajustes.voz = e.target.checked; guardar(); };
+  $("#nuevoDia").onclick = async () => { if (await preguntar("🌅 Nuevo día", "Las misiones vuelven a quedar sin marcar. Las estrellas acumuladas <b>no se borran</b>.", "Reiniciar misiones")) { S.marcas = {}; S.dia = hoy(); guardar(); renderPP(); toast("🌅 Misiones reiniciadas"); } };
+  $("#cambiarPin").onclick = async () => { if (await crearPin()) toast("🔐 PIN cambiado"); };
+  $("#respaldo").onclick = descargarRespaldo;
+  $("#restaurar").onclick = restaurarRespaldo;
+  $("#ppPlanes").onclick = () => abrirPlanes();
+  const pi = $("#ppInstall"); if (deferredInstall) { pi.classList.remove("hidden"); pi.onclick = instalar; }
+}
+function aprobar(par, ok) {
+  const [kidId, mid] = par.split("|"); const k = S.kids.find(x => x.id === kidId), m = S.misiones.find(x => x.id === mid);
+  if (!k || !m) return;
+  if (ok) { S.marcas[kidId][mid] = "ok"; k.stars += m.stars; k.ganadas = (k.ganadas || 0) + m.stars; hist(kidId, `${m.icon} ${m.title}`, m.stars); sonExito(); confeti(70); toast(`✔ +${m.stars} ⭐ para ${k.nombre}`); }
+  else { delete S.marcas[kidId][mid]; toast("La misión volvió a quedar pendiente"); }
+  guardar(); renderPP();
+}
+function ajustarEstrellas(id) {
+  const k = S.kids.find(x => x.id === id); if (!k) return;
+  openSheet(`<h3>⭐ Estrellas de ${esc(k.nombre)}</h3><p class="hint">Tiene <b>${fmt(k.stars)} ⭐</b>. Dale un bono por portarse bien o quita estrellas si es necesario.</p>
+    <label class="fl">Cantidad</label><input class="in" id="sn" type="number" inputmode="numeric" min="1" max="1000" value="10">
+    <label class="fl">Motivo (opcional)</label><input class="in" id="sm" maxlength="40" placeholder="Ej: Ayudó a su hermanito">
+    <div class="acts"><button class="btn red" data-q>➖ Quitar</button><button class="btn grn" data-a>➕ Dar</button></div>`, sh => {
+      const go = signo => {
+        const n = Math.max(1, Math.min(1000, parseInt(sh.querySelector("#sn").value) || 0)); const mot = sh.querySelector("#sm").value.trim() || (signo > 0 ? "Bono de papá o mamá" : "Ajuste de papá o mamá");
+        if (signo > 0) { k.stars += n; k.ganadas = (k.ganadas || 0) + n; } else k.stars = Math.max(0, k.stars - n);
+        hist(k.id, (signo > 0 ? "🎉 " : "➖ ") + mot, signo * n); guardar(); closeSheet(); renderPP(); toast(signo > 0 ? `+${n} ⭐ para ${k.nombre}` : `Se quitaron ${n} ⭐`);
+      };
+      sh.querySelector("[data-a]").onclick = () => go(1); sh.querySelector("[data-q]").onclick = () => go(-1);
+    });
+}
+async function borrarHijo(id) {
+  const k = S.kids.find(x => x.id === id); if (!k) return;
+  if (!(await preguntar("🗑️ Eliminar perfil", `¿Eliminar a <b>${esc(k.nombre)}</b> con sus ${fmt(k.stars)} ⭐? No se puede deshacer.`, "Eliminar", true))) return;
+  S.kids = S.kids.filter(x => x.id !== id); delete S.marcas[id];
+  S.misiones.forEach(m => { if (m.kids) m.kids = m.kids.filter(x => x !== id); });
+  if (S.activo === id) S.activo = S.kids[0] && S.kids[0].id;
+  guardar(); renderPP();
+}
+function editarMision(id) {
+  const m = id ? S.misiones.find(x => x.id === id) : null;
+  if (!m && S.misiones.length >= limite("misiones")) { pedirPro(`Con el plan Gratis puedes tener <b>${CFG.GRATIS.misiones} misiones</b>. Con PRO creas todas las que quieras.`); return; }
+  let icon = m ? m.icon : ICON_MIS[0], mom = m ? (m.mom || "manana") : "manana", kids = m && m.kids ? m.kids.slice() : [];
+  openSheet(`<h3>${m ? "Editar misión" : "Nueva misión"}</h3>
+    <label class="fl">¿Qué debe hacer?</label><input class="in" id="mt" maxlength="40" placeholder="Ej: Recoger la ropa" value="${esc(m ? m.title : "")}">
+    <label class="fl">Ícono</label><div class="icons" id="mi">${ICON_MIS.map(e => `<button type="button" data-i="${e}" class="${e === icon ? "on" : ""}">${e}</button>`).join("")}</div>
+    <label class="fl">Estrellas que gana</label><div class="seg" id="ms">${[5, 10, 15, 20, 30, 50].map(n => `<button type="button" data-s="${n}" class="${(m ? m.stars : 10) === n ? "on" : ""}">${n}⭐</button>`).join("")}</div>
+    <label class="fl">Momento del día</label><div class="seg" id="mm">${Object.entries(MOMENTOS).map(([k, v]) => `<button type="button" data-mo="${k}" class="${k === mom ? "on" : ""}">${v}</button>`).join("")}</div>
+    ${S.kids.length > 1 ? `<label class="fl">¿Para quién?</label><div class="seg" id="mk" style="flex-wrap:wrap"><button type="button" data-kk="" class="${!kids.length ? "on" : ""}">Todos</button>${S.kids.map(k => `<button type="button" data-kk="${k.id}" class="${kids.includes(k.id) ? "on" : ""}">${k.avatar} ${esc(k.nombre)}</button>`).join("")}</div>` : ""}
+    <div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn grn" data-y>Guardar</button></div>`, sh => {
+      let stars = m ? m.stars : 10;
+      sh.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { icon = b.dataset.i; sh.querySelectorAll("[data-i]").forEach(x => x.classList.toggle("on", x === b)); });
+      sh.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { stars = +b.dataset.s; sh.querySelectorAll("[data-s]").forEach(x => x.classList.toggle("on", x === b)); });
+      sh.querySelectorAll("[data-mo]").forEach(b => b.onclick = () => { mom = b.dataset.mo; sh.querySelectorAll("[data-mo]").forEach(x => x.classList.toggle("on", x === b)); });
+      sh.querySelectorAll("[data-kk]").forEach(b => b.onclick = () => {
+        const v = b.dataset.kk;
+        if (!v) kids = []; else kids = kids.includes(v) ? kids.filter(x => x !== v) : kids.concat(v);
+        sh.querySelectorAll("[data-kk]").forEach(x => x.classList.toggle("on", x.dataset.kk ? kids.includes(x.dataset.kk) : !kids.length));
+      });
+      sh.querySelector("[data-n]").onclick = closeSheet;
+      sh.querySelector("[data-y]").onclick = () => {
+        const t = sh.querySelector("#mt").value.trim().slice(0, 40); if (!t) { toast("Escribe la misión"); return; }
+        if (m) Object.assign(m, { title: t, icon, stars, mom, kids }); else S.misiones.push({ id: uid(), title: t, icon, stars, mom, kids });
+        guardar(); closeSheet(); renderPP(); toast("✅ Misión guardada");
+      };
+    });
+}
+function editarPremio(id) {
+  const r = id ? S.premios.find(x => x.id === id) : null;
+  if (!r && S.premios.length >= limite("premios")) { pedirPro(`Con el plan Gratis puedes tener <b>${CFG.GRATIS.premios} premios</b>. Con PRO creas todos los que quieras.`); return; }
+  let icon = r ? r.icon : ICON_REW[0];
+  openSheet(`<h3>${r ? "Editar premio" : "Nuevo premio"}</h3>
+    <label class="fl">Premio</label><input class="in" id="rt" maxlength="40" placeholder="Ej: Ir a cine" value="${esc(r ? r.title : "")}">
+    <label class="fl">Ícono</label><div class="icons">${ICON_REW.map(e => `<button type="button" data-i="${e}" class="${e === icon ? "on" : ""}">${e}</button>`).join("")}</div>
+    <label class="fl">Cuesta (estrellas)</label><input class="in" id="rc" type="number" inputmode="numeric" min="5" max="5000" value="${r ? r.cost : 50}">
+    <div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn grn" data-y>Guardar</button></div>`, sh => {
+      sh.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { icon = b.dataset.i; sh.querySelectorAll("[data-i]").forEach(x => x.classList.toggle("on", x === b)); });
+      sh.querySelector("[data-n]").onclick = closeSheet;
+      sh.querySelector("[data-y]").onclick = () => {
+        const t = sh.querySelector("#rt").value.trim().slice(0, 40); const c = Math.max(5, Math.min(5000, parseInt(sh.querySelector("#rc").value) || 0));
+        if (!t) { toast("Escribe el premio"); return; }
+        if (r) Object.assign(r, { title: t, icon, cost: c }); else S.premios.push({ id: uid(), title: t, icon, cost: c });
+        guardar(); closeSheet(); renderPP(); toast("✅ Premio guardado");
+      };
+    });
+}
+async function borrar(tipo, id) {
+  const it = S[tipo].find(x => x.id === id); if (!it) return;
+  if (!(await preguntar("🗑️ Eliminar", `¿Eliminar <b>${esc(it.icon + " " + it.title)}</b>?`, "Eliminar", true))) return;
+  S[tipo] = S[tipo].filter(x => x.id !== id); guardar(); renderPP();
+}
+function sugeridas(tipo) {
+  const lista = tipo === "misiones" ? SUG_MIS : SUG_REW;
+  const ya = new Set(S[tipo].map(x => x.title));
+  openSheet(`<h3>💡 ${tipo === "misiones" ? "Misiones sugeridas" : "Premios sugeridos"}</h3><p class="hint">Toca para agregar. Después puedes editarlas.</p>
+    ${lista.map((x, i) => `<div class="li"><div class="ic">${x.icon}</div><div class="tx"><b>${esc(x.title)}</b><small>${tipo === "misiones" ? "+" + x.stars + " ⭐ · " + MOMENTOS[x.mom] : fmt(x.cost) + " ⭐"}</small></div><div class="btns">${ya.has(x.title) ? `<span style="color:#34d399;font-weight:900">✓</span>` : `<button class="btn sm" data-add="${i}">Agregar</button>`}</div></div>`).join("")}
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Listo</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+        if (S[tipo].length >= limite(tipo)) { closeSheet(); pedirPro(`Llegaste al límite del plan Gratis (${CFG.GRATIS[tipo]} ${tipo}). Con PRO son ilimitadas.`); return; }
+        S[tipo].push(Object.assign({ id: uid() }, lista[+b.dataset.add])); guardar();
+        b.outerHTML = `<span style="color:#34d399;font-weight:900">✓</span>`; renderPP(); toast("✅ Agregado");
+      });
+    });
+}
+function descargarRespaldo() {
+  const data = Object.assign({}, S, { pro: null, salt: S.salt || S.device, _app: "DL KIDS", _fecha: new Date().toISOString() });
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `dl-kids-respaldo-${hoy()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("💾 Copia descargada");
+}
+function restaurarRespaldo() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/json,.json";
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d || d._app !== "DL KIDS" || !Array.isArray(d.kids)) throw new Error();
+      if (!(await preguntar("📂 Restaurar copia", `Se reemplazará todo lo de este celular por la copia del <b>${esc((d._fecha || "").slice(0, 10))}</b> (${d.kids.length} hijo(s)). El PIN será el de la copia.`, "Restaurar", true))) return;
+      const pro = S.pro, device = S.device;
+      S = d; S.salt = d.salt || d.device; S.pro = pro; S.device = device; delete S._app; delete S._fecha;
+      cargarDefaults(); guardar(); renderPP(); render(); toast("✅ Copia restaurada");
+    } catch (e) { avisar("❌ Archivo no válido", "Ese archivo no es una copia de seguridad de DL KIDS."); }
+  };
+  inp.click();
+}
+function cargarDefaults() { const base = nuevoEstado(); for (const k in base) if (S[k] === undefined) S[k] = base[k]; }
+// ¿Olvidó el PIN? Solo se recupera escribiendo a DL COMPANY o reiniciando la app
+async function olvidePin() {
+  openSheet(`<h3>🔑 ¿Olvidaste el PIN?</h3><p class="hint">Por seguridad, el PIN solo vive en este celular. Puedes <b>borrar los datos de DL KIDS</b> en este celular y empezar de nuevo, o escribirnos por WhatsApp para ayudarte.</p>
+    <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Olvidé mi PIN de papás")}">💬 Pedir ayuda por WhatsApp</a>
+    <button class="btn red wide" data-r>Borrar datos y empezar de nuevo</button>
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-r]").onclick = async () => {
+        closeSheet();
+        if (!(await preguntar("⚠️ ¿Borrar todo?", "Se borrarán hijos, estrellas, misiones y premios de este celular. Tu código PRO se conserva.", "Sí, borrar todo", true))) return;
+        const pro = S.pro, device = S.device; S = nuevoEstado(); S.pro = pro; S.device = device; guardar(); render(); toast("Datos borrados");
+      };
+    });
+}
+
+// ================= PLANES =================
+function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+function pedirPro(msg) {
+  openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
+    sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
+}
+function abrirPlanes() {
+  const pro = esPro();
+  openSheet(`<h3>👑 Planes de DL KIDS</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👧 1 hijo</li><li>🎯 Hasta 3 misiones</li><li>🎁 Hasta 2 premios</li><li>🦖 2 avatares</li><li>📱 Datos en este celular</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small></div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>📲 Hasta 3 celulares</li></ul></div>
+    </div>
+    ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : `
+    <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} pago único). ¿Cómo pago?`)}">💬 Quiero PRO · Escribir por WhatsApp</a>
+    <p class="hint" style="margin:10px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Escríbenos por WhatsApp, paga por Nequi o transferencia y te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo y listo.</p>
+    <label class="fl">Código de activación</label>
+    <div class="row"><input class="in" id="codIn" placeholder="KIDS-XXXX-XXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:#7dd3fc">política de reembolsos</a>.</p>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      const b = sh.querySelector("#codBtn");
+      if (b) b.onclick = async () => {
+        b.disabled = true; b.textContent = "…";
+        const ok = await canjearCodigo(sh.querySelector("#codIn") ? sh.querySelector("#codIn").value : "");
+        if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; }
+      };
+    });
+}
+$("#plansBtn").onclick = abrirPlanes;
+$("#fPlans").onclick = abrirPlanes;
+
+// ================= PANEL DL COMPANY (oculto: toca 5 veces el logo de DL COMPANY) =================
+let logoTaps = 0, logoT = 0;
+$("#dlfLogo").addEventListener("click", () => {
+  if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now();
+  if (++logoTaps >= 5) { logoTaps = 0; panelDL(); }
+});
+let adminClave = "";
+function panelDL() {
+  openSheet(`<h3>🛠️ Panel DL COMPANY</h3><p class="hint">Genera y administra los códigos PRO de DL KIDS.</p>
+    <label class="fl">Clave de administrador</label><input class="in" id="ak" type="password" autocomplete="off" value="${esc(adminClave)}">
+    <div class="row" style="margin-top:8px"><input class="in" id="an" type="number" min="1" max="50" value="1" style="max-width:90px"><input class="in" id="anota" maxlength="80" placeholder="Nota: cliente / teléfono"></div>
+    <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
+    <div id="aOut" style="margin-top:12px"></div>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      const out = sh.querySelector("#aOut");
+      const clave = () => (adminClave = sh.querySelector("#ak").value.trim());
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("#aGen").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Generando…</p>";
+        try {
+          const r = await rpc("kids_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim() });
+          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
+          const txt = r.codigos.join("\n");
+          out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(`🎉 ¡Gracias por comprar DL KIDS PRO!\n\nTu código de activación es: *${c}*\n\nAbre DL KIDS → 👑 Ver planes → escribe el código y toca Activar.`)}">Enviar</a></div></div>`).join("")}</div>`;
+          try { await navigator.clipboard.writeText(txt); toast("📋 Código(s) copiado(s)"); } catch (e) {}
+        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+      sh.querySelector("#aList").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Cargando…</p>";
+        try {
+          const r = await rpc("kids_codigos_lista", { p_clave: clave() });
+          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
+          out.innerHTML = r.codigos.length ? `<div class="box">${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px;font-size:14px">${esc(c.codigo)}</b><small>${esc(c.nota || "sin nota")} · ${c.usos}/${c.max_dispositivos} celulares · ${c.activo ? "🟢 activo" : "⛔ anulado"}</small></div><div class="btns"><button class="ib" title="Liberar celulares" data-lib="${esc(c.codigo)}">♻️</button><button class="ib ${c.activo ? "no" : "ok"}" title="${c.activo ? "Anular" : "Reactivar"}" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}">${c.activo ? "⛔" : "✔"}</button></div></div>`).join("")}</div>` : "<p class='hint'>Aún no hay códigos.</p>";
+          out.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { const r2 = await rpc("kids_liberar", { p_clave: adminClave, p_codigo: b.dataset.lib }); toast(r2.ok ? "♻️ Celulares liberados" : "No se pudo"); sh.querySelector("#aList").click(); });
+          out.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => { const [c, a] = b.dataset.act.split("|"); const r2 = await rpc("kids_desactivar", { p_clave: adminClave, p_codigo: c, p_activo: a === "1" }); toast(r2.ok ? "Listo" : "No se pudo"); sh.querySelector("#aList").click(); });
+        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+    });
+}
+
+// ================= GUÍA (se activa sola la primera vez) =================
+const VOZ = { ok: "speechSynthesis" in window };
+function hablar(t) {
+  if (!VOZ.ok || !S.ajustes.voz) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g, "").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "")); u.lang = "es-CO"; u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {}
+}
+const GUIAS = {
+  inicio: () => [
+    { t: "¡Bienvenido a DL KIDS! 👋", big: "⭐", p: "Te muestro en un minuto cómo funciona. Tus hijos cumplen <b>misiones</b>, ganan <b>estrellas</b> y las cambian por <b>premios</b>." },
+    { el: "#wSteps", t: "Así funciona", p: "Tú creas las misiones del día y los premios. Ellos marcan lo que hicieron y ven cuánto les falta para su premio." },
+    { el: "#wStart", t: "1. Crea tu PIN de papás", p: "Toca aquí y crea un <b>PIN de 4 números</b>. Con él solo tú apruebas misiones, creas premios y cambias la configuración. No necesitas correo ni contraseña." },
+    { el: "#guiaBtn", t: "🧭 La guía siempre a la mano", p: "Toca <b>🧭 Guía</b> aquí arriba cuando quieras repasar cómo funciona la app." },
+    { t: "¡Empecemos! 🚀", big: "🔐", p: "Ahora crea tu PIN y el perfil de tu hijo o hija.", fin: "Crear mi PIN", finAct: () => $("#wStart").click() }
+  ],
+  app: () => [
+    { t: "¡Todo listo! 🎉", big: "🚀", p: `Este es el tablero de <b>${esc((kid() || {}).nombre || "tu hijo")}</b>. Te muestro cada parte.` },
+    { el: "#hero", t: "Su perfil y nivel", p: "Aquí ve su <b>avatar</b>, su <b>nivel</b> y cuántas <b>estrellas</b> tiene. Cada 100 estrellas ganadas sube de nivel." },
+    { el: "#tabMis", t: "🎯 Misiones de hoy", p: "Sus misiones por <b>mañana, tarde y noche</b>. Cuando cumpla una, toca <b>¡Lo hice!</b> y gana sus estrellas con confeti y sonido.", before: () => $("#tabs [data-t=mis]").click() },
+    { el: "#tabs [data-t=rew]", t: "🎁 Premios", p: "Aquí ve los premios que tú creaste y <b>cuánto le falta</b>. Cuando le alcance, toca <b>Canjear</b>." },
+    { el: "#papasBtn", t: "🔒 Modo papás", p: "Solo con tu PIN: <b>apruebas misiones</b>, entregas premios, creas misiones y premios, agregas hijos y das bonos de estrellas." },
+    { el: "#guiaBtn", t: "🧭 Vuelve a ver la guía", p: "Toca <b>🧭 Guía</b> aquí arriba cuando quieras repasar cómo funciona la app." },
+    { el: "#planBar", t: "👑 Planes", p: `Con el plan <b>Gratis</b> tienes 1 hijo, 3 misiones y 2 premios. Con <b>PRO</b> todo es ilimitado por un pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`, fin: "Ver planes", finAct: () => abrirPlanes() }
+  ],
+  papas: () => [
+    { t: "Modo papás 👨‍👩‍👧", big: "🔓", p: "Aquí controlas todo. Te muestro lo principal." },
+    { el: "#ppPend", t: "🔔 Por revisar", p: "Aquí apruebas las misiones que marcaron tus hijos y marcas los premios que ya les entregaste." },
+    { el: "#ppMis", t: "🎯 Misiones", p: "Crea, edita o borra misiones. Usa <b>💡 Sugeridas</b> para agregarlas en un toque." },
+    { el: "#ppRew", t: "🎁 Premios", p: "Define los premios reales y cuántas estrellas cuestan." },
+    { el: "#ppAjustes", t: "⚙️ Ajustes", p: "Activa <b>Aprobar misiones</b> si quieres revisar antes de sumar estrellas. También cambias el PIN y haces copias de seguridad." },
+    { el: "#ppClose", t: "🔓 Salir", p: "Al terminar, toca <b>Salir</b> para que tus hijos no puedan cambiar nada." },
+    { el: "#ppPlan", t: "👑 Tu plan", p: "Aquí ves tu plan y activas <b>PRO</b> con tu código.", fin: "Entendido" }
+  ]
+};
+let TOUR = null;
+const tourOn = () => !!TOUR;
+function startTour(kind) {
+  const steps = (GUIAS[kind] || (() => []))().filter(s => !s.el || document.querySelector(s.el));
+  if (!steps.length) return;
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  TOUR = { kind, steps, i: 0 };
+  $("#tour").classList.add("on");
+  showStep();
+}
+function endTour() {
+  if (!TOUR) return;
+  try { localStorage.setItem("dlkids_tour_" + TOUR.kind, "1"); } catch (e) {}
+  TOUR = null; $("#tour").classList.remove("on");
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+function showStep() {
+  const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
+  if (s.before) s.before();
+  const spot = $("#tour .tspot"), tip = $("#tour .ttip");
+  const el = s.el && document.querySelector(s.el);
+  const pintar = () => {
+    if (el) {
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      spot.classList.remove("none");
+      const abajo = r.bottom + 14, alto = tip.offsetHeight || 200;
+      tip.style.top = (abajo + alto < innerHeight - 10 ? abajo : Math.max(10, r.top - alto - 14)) + "px";
+    } else { spot.classList.add("none"); spot.removeAttribute("style"); tip.style.top = Math.max(20, (innerHeight - (tip.offsetHeight || 220)) / 2) + "px"; }
+  };
+  tip.innerHTML = `${VOZ.ok ? `<button class="tvoz" type="button" data-tv aria-label="Voz">${S.ajustes.voz ? "🔊" : "🔇"}</button>` : ""}<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+    <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>`;
+  tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
+  const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
+  const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { S.ajustes.voz = !S.ajustes.voz; guardar(); tv.textContent = S.ajustes.voz ? "🔊" : "🔇"; if (S.ajustes.voz) hablar(s.t + ". " + s.p); else try { speechSynthesis.cancel(); } catch (e) {} };
+  if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(pintar, 380); }
+  pintar();
+  hablar(s.t + ". " + s.p);
+}
+addEventListener("resize", () => { if (TOUR) showStep(); });
+function guiaActual() { return pp.on ? "papas" : (S.setup && S.kids.length ? "app" : "inicio"); }
+$("#guiaBtn").onclick = () => { if (!tourOn()) startTour(guiaActual()); };
+$("#ppGuia").onclick = () => { if (!tourOn()) startTour("papas"); };
+
+// ================= INSTALAR APP =================
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("#fInstall").classList.remove("hidden"); });
+async function instalar() { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; $("#fInstall").classList.add("hidden"); }
+$("#fInstall").onclick = instalar;
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// ================= INICIO =================
+cargar();
+$("#year").textContent = new Date().getFullYear();
+render();
+addEventListener("visibilitychange", () => { if (!document.hidden) { revisarDia(); if (!pp.on) render(); } });
+setTimeout(() => {
+  let visto = null; try { visto = localStorage.getItem("dlkids_tour_inicio"); } catch (e) {}
+  if (!S.setup && !visto && !tourOn()) startTour("inicio");
+}, 900);
+setTimeout(revisarPro, 2500);
+// Enlace "¿Olvidaste el PIN?" en el teclado del PIN
+document.addEventListener("click", e => { if (e.target.closest("[data-olvide]")) { closeSheet(); setTimeout(olvidePin, 200); } });
+</script>
+</body>
+</html>
