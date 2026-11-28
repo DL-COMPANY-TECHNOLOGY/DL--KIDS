@@ -223,6 +223,15 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .wcard{text-align:left;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
 .wnum{display:inline-block;font-size:11px;font-weight:900;color:#c4b5fd;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 
+/* ===== Próximo lanzamiento ===== */
+.soon{max-width:520px;margin:0 auto;padding:26px 18px 20px;text-align:center}
+.soon .big{width:min(100%,420px);display:block;margin:6px auto 18px}
+.soon .pill{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4)}
+.soon h1{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:30px;line-height:1.15;margin:14px 0 8px}
+.soon h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soon .lead{color:var(--mid);font-size:15.5px;line-height:1.55;margin:0 0 18px}
+body.is-soon #guiaBtn,body.is-soon #papasBtn,body.is-soon #welcome,body.is-soon #app,body.is-soon #fPlans{display:none!important}
+
 /* ===== Guía ===== */
 .tour{position:fixed;inset:0;z-index:100;display:none}
 .tour.on{display:block}
@@ -280,6 +289,20 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <button class="hpill guia" id="guiaBtn" type="button" aria-label="Ver la guía de la app" title="Guía de la app">🧭 Guía</button>
   <button class="hpill papas hidden" id="papasBtn" type="button" aria-label="Modo papás" title="Modo papás (con PIN)">🔒 Papás</button>
 </header>
+
+<!-- Próximo lanzamiento (se quita cuando CFG.LANZADO = true) -->
+<section id="soon" class="soon hidden">
+  <span class="pill">🚀 Próximo lanzamiento · mediados de diciembre</span>
+  <h1>Muy pronto llega <em>DL KIDS</em></h1>
+  <img class="big" src="logo/dl-kids-logo-oscuro.png" alt="DL KIDS · Misiones y Premios">
+  <p class="lead">Convierte las tareas y deberes de tus hijos en un juego: <b>misiones, estrellas y premios</b>, sin peleas ni gritos.</p>
+  <div class="wsteps">
+    <div><span>🎯</span>Misiones de mañana, tarde y noche</div>
+    <div><span>⭐</span>Estrellas, niveles y celebraciones</div>
+    <div><span>🎁</span>Premios que tú eliges, con modo papás protegido con PIN</div>
+  </div>
+  <a class="btn wa wide" style="display:block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20KIDS.%20Quiero%20que%20me%20avisen%20cuando%20salga%20DL%20KIDS">🔔 Avísame cuando salga</a>
+</section>
 
 <!-- Bienvenida: primer uso en este celular -->
 <section id="welcome" class="welcome hidden">
@@ -359,8 +382,19 @@ const CFG = {
   SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
   WHATSAPP: "573218641539",
   PRECIO_PRO: 15000,
-  GRATIS: { hijos: 1, misiones: 3, premios: 2, avatares: 2 }
+  GRATIS: { hijos: 1, misiones: 3, premios: 2, avatares: 2 },
+  // Mientras sea false, el público ve "Próximo lanzamiento". Para probar la app entra con ?vista=dl (queda guardado en ese celular).
+  LANZADO: false
 };
+const PROXIMO = (() => {
+  if (CFG.LANZADO) return false;
+  try {
+    const q = new URLSearchParams(location.search).get("vista");
+    if (q === "dl") localStorage.setItem("dlkids_vista", "1");
+    if (q === "publico") localStorage.removeItem("dlkids_vista");
+    return localStorage.getItem("dlkids_vista") !== "1";
+  } catch (e) { return true; }
+})();
 const AVATARES = [
   { e: "🚀", n: "Astronauta" }, { e: "🦖", n: "Dinosaurio" }, { e: "👸", n: "Princesa" }, { e: "🦸", n: "Superhéroe" },
   { e: "🤖", n: "Robot" }, { e: "🦄", n: "Unicornio" }, { e: "⚽", n: "Futbolista" }, { e: "🐱", n: "Gatito" }
@@ -596,6 +630,7 @@ async function revisarPro() {
 let tab = "mis";
 function render() {
   revisarDia();
+  if (PROXIMO) return;
   const setup = S.setup && S.kids.length;
   $("#welcome").classList.toggle("hidden", !!setup);
   $("#app").classList.toggle("hidden", !setup);
@@ -1102,13 +1137,14 @@ $("#fInstall").onclick = instalar;
 if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 // ================= INICIO =================
+if (PROXIMO) { document.body.classList.add("is-soon"); $("#soon").classList.remove("hidden"); }
 cargar();
 $("#year").textContent = new Date().getFullYear();
 render();
 addEventListener("visibilitychange", () => { if (!document.hidden) { revisarDia(); if (!pp.on) render(); } });
 setTimeout(() => {
   let visto = null; try { visto = localStorage.getItem("dlkids_tour_inicio"); } catch (e) {}
-  if (!S.setup && !visto && !tourOn()) startTour("inicio");
+  if (!PROXIMO && !S.setup && !visto && !tourOn()) startTour("inicio");
 }, 900);
 setTimeout(revisarPro, 2500);
 // Enlace "¿Olvidaste el PIN?" en el teclado del PIN
