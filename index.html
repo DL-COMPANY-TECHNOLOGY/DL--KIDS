@@ -519,7 +519,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.4.2 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4.3 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
@@ -1754,6 +1754,7 @@ function finJuego() {
 // Videos de los canales infantiles más vistos. ed: [desde, hasta] años (si no tiene, sirve para todos).
 const VCATS = [
   { id: "canciones", e: "🎵", t: "Canciones infantiles" },
+  { id: "dibujos", e: "📺", t: "Dibujos animados" },
   { id: "zenon", e: "🐓", t: "La Granja de Zenón" },
   { id: "plim", e: "🤡", t: "Plim Plim" },
   { id: "bailar", e: "💃", t: "A bailar y moverse" },
@@ -1891,7 +1892,27 @@ const VIDEOS = [
   { cat: "plim", t: "La abejita se equivoca", ch: "Plim Plim", yt: "eWxzt-TmPkk", ed: [2, 7] },
   { cat: "plim", t: "Saco una manito", ch: "Plim Plim", yt: "_4MbJkxsLd4", ed: [2, 6] },
   { cat: "plim", t: "Un piojito y más canciones", ch: "Plim Plim", yt: "kZmhC4AWA0U", ed: [2, 7] },
-  { cat: "plim", t: "¿Qué le pasa al cerdito enojón? (emociones)", ch: "Plim Plim", yt: "-sLvSMKYUWs", ed: [2, 7] }
+  { cat: "plim", t: "¿Qué le pasa al cerdito enojón? (emociones)", ch: "Plim Plim", yt: "-sLvSMKYUWs", ed: [2, 7] },
+  { cat: "canciones", t: "El muñeco Pin Pon", ch: "Toy Cantando", yt: "Va7RKJ4C6xI", ed: [2, 7] },
+  { cat: "canciones", t: "El muñeco Pin Pon va al espacio", ch: "Toy Cantando", yt: "ybP0tZHSKL0", ed: [2, 7] },
+  { cat: "canciones", t: "Las ruedas del autobús con Pin Pon", ch: "Toy Cantando", yt: "UDhUMgKt1Qc", ed: [2, 7] },
+  { cat: "canciones", t: "Hola Don Pepito, hola Don José", ch: "Canciones Infantiles", yt: "tIsSvp1_Vbw", ed: [2, 9] },
+  { cat: "canciones", t: "La vaca de Don José", ch: "Dave y Ava", yt: "NqD_afpkMcs", ed: [2, 6] },
+  { cat: "canciones", t: "¡Cúcara mácara, fue Don José!", ch: "Ring Ring y sus amigos", yt: "E-edqdwjhvo", ed: [3, 8] },
+  { cat: "canciones", t: "Crack el huevo", ch: "Luli Pampín", yt: "LQbSmdKZqws", ed: [2, 7] },
+  { cat: "canciones", t: "Las ruedas del autobús (2 horas)", ch: "CoComelon", yt: "9rBUozGNXXQ", ed: [2, 6] },
+  { cat: "canciones", t: "Las ruedas del autobús", ch: "CoComelon", yt: "VepYEn0iWQc", ed: [2, 6] },
+  { cat: "zenon", t: "El auto bochinchero", ch: "La Granja de Zenón", yt: "TB7J9L4PqQ4", ed: [2, 8] },
+  { cat: "dibujos", t: "Peppa Pig: la familia", ch: "Peppa Pig Español Latino", yt: "WsPpqd9PU44", ed: [2, 7] },
+  { cat: "dibujos", t: "Peppa Pig: los números", ch: "Peppa Pig Español Latino", yt: "oIgkyzDHsRM", ed: [2, 7] },
+  { cat: "dibujos", t: "Peppa Pig: el arcoíris", ch: "Peppa Pig Español Latino", yt: "TZdKOsbTB8Q", ed: [2, 7] },
+  { cat: "dibujos", t: "Masha y el Oso: todos los cortos", ch: "Masha y el Oso", yt: "0XxsPWpX_WI", ed: [3, 10] },
+  { cat: "dibujos", t: "Masha y el Oso: ¡No es digno de una reina!", ch: "Masha y el Oso", yt: "x14iEBnplMc", ed: [3, 10] },
+  { cat: "dibujos", t: "Pocoyó compite con sus amigos", ch: "Pocoyó", yt: "hO4bTsGDsVw", ed: [2, 6] },
+  { cat: "dibujos", t: "Los juegos de Pocoyó", ch: "Pocoyó", yt: "QlYwM32xjQc", ed: [2, 6] },
+  { cat: "dibujos", t: "Bluey: episodios completos temporadas 1 a 3", ch: "Bluey Español", yt: "6sLHsFToPCQ", ed: [3, 10] },
+  { cat: "dibujos", t: "Bluey aprende sobre el mundo", ch: "Bluey Español", yt: "lwS2eVhekz0", ed: [3, 10] },
+  { cat: "dibujos", t: "Bluey: juegos para dormir", ch: "Bluey Español", yt: "O6WdrHnZRiE", ed: [3, 10] }
 ];
 let vCat = "todos", vBuscar = "";
 // Videos que dejaron de funcionar (YouTube los borró o no deja verlos en otras apps): se ocultan solos.
@@ -2065,7 +2086,7 @@ const GUIAS = {
     { el: "#hero", t: "Su perfil y nivel", p: "Aquí ve su <b>avatar</b>, su <b>nivel</b> y cuántas <b>estrellas</b> tiene. Cada 100 estrellas ganadas sube de nivel." },
     { el: "#tabMis", t: "🎯 Misiones de hoy", p: "Sus misiones por <b>mañana, tarde y noche</b>. Cuando cumpla una, toca <b>¡Lo hice!</b> y gana sus estrellas con confeti y sonido.", before: () => $("#tabs [data-t=mis]").click() },
     { el: "#tabs [data-t=jue]", t: "🎮 Juegos para aprender", p: "Juegos <b>según su edad</b>: colores, animales, vocales, números, sílabas, sumas, tablas y más. Ahora con memoria, ¿qué sigue?, inglés, la hora, el dinero, fracciones y capitales de Colombia. Leen las preguntas <b>en voz alta</b> para los que aún no saben leer. No dan estrellas: son para aprender jugando y ganar logros." },
-    { el: "#tabs [data-t=vid]", t: "📺 Videos", p: "Canciones infantiles, cuentos, vocales, abecedario, números, colores, animales, hábitos, ciencia, canciones para dormir e inglés. Son videos de los canales infantiles <b>más vistos de YouTube</b>, elegidos según su edad. Puede guardar sus favoritos con ❤️. En <b>modo seguro</b>: no puede salir a YouTube ni tocar anuncios." },
+    { el: "#tabs [data-t=vid]", t: "📺 Videos", p: "Canciones infantiles, dibujos animados (Peppa Pig, Masha y el Oso, Pocoyó, Bluey), La Granja de Zenón, Plim Plim, cuentos, vocales, abecedario, números, colores, animales, hábitos, ciencia, canciones para dormir e inglés. Son videos de los canales infantiles <b>más vistos de YouTube</b>, elegidos según su edad. Puede guardar sus favoritos con ❤️. En <b>modo seguro</b>: no puede salir a YouTube ni tocar anuncios." },
     { el: "#tabs [data-t=rew]", t: "🎁 Premios y meta", p: "Aquí ve los premios que tú creaste y <b>cuánto le falta</b>. Puede elegir uno como <b>🚩 su meta</b> de ahorro y verla en su tarjeta. Cuando le alcance, toca <b>Canjear</b>." },
     { el: "#heroChips", t: "🔥 Racha y logros", p: "Cada día que cumple al menos una misión suma a su <b>racha</b>. Los días sin misiones programadas no la rompen." },
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
