@@ -519,7 +519,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.4.1 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4.2 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
@@ -1754,6 +1754,8 @@ function finJuego() {
 // Videos de los canales infantiles más vistos. ed: [desde, hasta] años (si no tiene, sirve para todos).
 const VCATS = [
   { id: "canciones", e: "🎵", t: "Canciones infantiles" },
+  { id: "zenon", e: "🐓", t: "La Granja de Zenón" },
+  { id: "plim", e: "🤡", t: "Plim Plim" },
   { id: "bailar", e: "💃", t: "A bailar y moverse" },
   { id: "cuentos", e: "📖", t: "Cuentos infantiles" },
   { id: "vocales", e: "🅰️", t: "Vocales" },
@@ -1783,8 +1785,8 @@ const VIDEOS = [
   { cat: "bailar", t: "Cabeza, hombros, rodillas y pies", ch: "El Reino Infantil", yt: "U84Q4-i0Dcs", ed: [2, 7] },
   { cat: "bailar", t: "A mover el cuerpo con La Vaca Lola", ch: "Toy Cantando", yt: "9_eyK67VUfs", ed: [2, 7] },
   { cat: "bailar", t: "A mover la cola con La Vaca Lola", ch: "Toy Cantando", yt: "BEfuC9mcp4M", ed: [2, 7] },
-  { cat: "bailar", t: "Bartolito Remix", ch: "La Granja de Zenón", yt: "tH5nLQvF0UY", ed: [2, 8] },
-  { cat: "bailar", t: "El baile del sapito", ch: "Plim Plim", yt: "oDTX-yP52rg", ed: [2, 7] },
+  { cat: "zenon", t: "Bartolito Remix", ch: "La Granja de Zenón", yt: "tH5nLQvF0UY", ed: [2, 8] },
+  { cat: "plim", t: "El baile del sapito", ch: "Plim Plim", yt: "oDTX-yP52rg", ed: [2, 7] },
   { cat: "cuentos", t: "Ricitos de Oro y los tres ositos", ch: "Cuentos y Canciones Infantiles", yt: "Ejh0gqh0Rec" },
   { cat: "cuentos", t: "La liebre y la tortuga", ch: "Cuentos y Canciones Infantiles", yt: "KDfI0dnUfjM" },
   { cat: "cuentos", t: "Hansel y Gretel", ch: "Cuentos y Canciones Infantiles", yt: "5_axoE163Fw", ed: [4, 12] },
@@ -1800,7 +1802,7 @@ const VIDEOS = [
   { cat: "vocales", t: "Las vocales en el tren de la alegría", ch: "Bichikids", yt: "FwoulzCrwDM", ed: [2, 7] },
   { cat: "abc", t: "La canción del abecedario de la A a la Z", ch: "Smile and Learn", yt: "KsT289W3ZNc", ed: [3, 8] },
   { cat: "abc", t: "Aprendiendo el abecedario", ch: "EducaBabyTV", yt: "5DEXltZz6tU", ed: [3, 8] },
-  { cat: "abc", t: "Este es el ABC", ch: "Plim Plim", yt: "w8MD_Uto4NQ", ed: [3, 8] },
+  { cat: "plim", t: "Este es el ABC", ch: "Plim Plim", yt: "w8MD_Uto4NQ", ed: [3, 8] },
   { cat: "abc", t: "La canción del abecedario de la A a la Z", ch: "KikaPum", yt: "tgquaVYSHzE", ed: [3, 8] },
   { cat: "numeros", t: "Canción de los números del 1 al 10", ch: "Lot Martín", yt: "B5baBAGAgVw", ed: [2, 7] },
   { cat: "numeros", t: "Los números del 1 al 10 con el Mono Sílabo", ch: "Lunacreciente", yt: "uGgw4yciJMc", ed: [2, 7] },
@@ -1816,9 +1818,9 @@ const VIDEOS = [
   { cat: "colores", t: "Canción de las formas", ch: "Toobys", yt: "bqKDWm7wO3Y", ed: [2, 6] },
   { cat: "animales", t: "Sonidos de animales para niños", ch: "ChiquitinesTV", yt: "XjDK8fYgiLM", ed: [2, 6] },
   { cat: "animales", t: "El sonido de los animales", ch: "ChiquitinesTV", yt: "I2RypJ_PkWU", ed: [2, 6] },
-  { cat: "animales", t: "Bartolito", ch: "La Granja de Zenón", yt: "GCGb2A33F5I", ed: [2, 8] },
-  { cat: "animales", t: "60 minutos de La Granja de Zenón", ch: "La Granja de Zenón", yt: "RnrjlRygTLw", ed: [2, 8] },
-  { cat: "animales", t: "Bartolito y sus amigos", ch: "La Granja de Zenón", yt: "s9fNxSW2kNk", ed: [2, 8] },
+  { cat: "zenon", t: "Bartolito", ch: "La Granja de Zenón", yt: "GCGb2A33F5I", ed: [2, 8] },
+  { cat: "zenon", t: "60 minutos de La Granja de Zenón", ch: "La Granja de Zenón", yt: "RnrjlRygTLw", ed: [2, 8] },
+  { cat: "zenon", t: "Bartolito y sus amigos", ch: "La Granja de Zenón", yt: "s9fNxSW2kNk", ed: [2, 8] },
   { cat: "habitos", t: "La canción del baño", ch: "Plim Plim", yt: "GHO-wSTtzhU", ed: [2, 7] },
   { cat: "habitos", t: "Yo me lavo así (lavarse las manos)", ch: "Plim Plim", yt: "CzI8oxqjRIs", ed: [2, 7] },
   { cat: "habitos", t: "A brillar como el sol", ch: "Plim Plim", yt: "1d8QFWpJbdI", ed: [2, 7] },
@@ -1877,7 +1879,19 @@ const VIDEOS = [
   { cat: "dibujo", t: "Cómo dibujar un conejo kawaii", ch: "Muy Kawaii", yt: "-pfiqtRVA3Y", ed: [4, 12] },
   { cat: "dibujo", t: "Cómo dibujar un pollito kawaii", ch: "Muy Kawaii", yt: "bO8GWVra5U8", ed: [3, 12] },
   { cat: "habitos", t: "Lávate los dientes (para antes de dormir)", ch: "English Tree Español", yt: "Rxq_3l06i_I", ed: [2, 7] },
-  { cat: "dormir", t: "Cuentos para dormir", ch: "Little Baby Bum", yt: "CX92SiJ0KJM", ed: [2, 6] }
+  { cat: "dormir", t: "Cuentos para dormir", ch: "Little Baby Bum", yt: "CX92SiJ0KJM", ed: [2, 6] },
+  { cat: "bailar", t: "¡A bailar Cuidado con la Bomba Chita!", ch: "Canciones del Zoo", yt: "TEtC1ZA2BZ8", ed: [2, 10] },
+  { cat: "zenon", t: "Más de 30 minutos de La Granja de Zenón", ch: "La Granja de Zenón", yt: "92jcjkdDpq4", ed: [2, 8] },
+  { cat: "zenon", t: "1 hora con Zenón y Bartolito", ch: "La Granja de Zenón", yt: "fbGnLpltPNk", ed: [2, 8] },
+  { cat: "zenon", t: "Señora Vaca, El Gran Gallo y más", ch: "La Granja de Zenón", yt: "X_WxDjPO-sI", ed: [2, 8] },
+  { cat: "zenon", t: "Veo Veo y La Vaca Lola va a tener un ternerito", ch: "La Granja de Zenón", yt: "SqP8hRRSk_A", ed: [2, 8] },
+  { cat: "zenon", t: "El Gran Gallo, La Potranca Margarita y más", ch: "La Granja de Zenón", yt: "BLpTzpLtf0o", ed: [2, 8] },
+  { cat: "zenon", t: "El Gallo y la Pata, Bartolito y más clásicos", ch: "El Reino Infantil", yt: "ehGBUfOEyls", ed: [2, 8] },
+  { cat: "plim", t: "Abejita Chiquitita", ch: "Plim Plim", yt: "Bya-v3tww7o", ed: [2, 7] },
+  { cat: "plim", t: "La abejita se equivoca", ch: "Plim Plim", yt: "eWxzt-TmPkk", ed: [2, 7] },
+  { cat: "plim", t: "Saco una manito", ch: "Plim Plim", yt: "_4MbJkxsLd4", ed: [2, 6] },
+  { cat: "plim", t: "Un piojito y más canciones", ch: "Plim Plim", yt: "kZmhC4AWA0U", ed: [2, 7] },
+  { cat: "plim", t: "¿Qué le pasa al cerdito enojón? (emociones)", ch: "Plim Plim", yt: "-sLvSMKYUWs", ed: [2, 7] }
 ];
 let vCat = "todos", vBuscar = "";
 // Videos que dejaron de funcionar (YouTube los borró o no deja verlos en otras apps): se ocultan solos.
