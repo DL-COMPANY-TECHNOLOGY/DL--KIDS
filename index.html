@@ -76,8 +76,9 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 @keyframes bump{30%{transform:scale(1.25)}}
 
 /* ===== Pestañas ===== */
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:16px 0 12px;padding:5px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
-.tabs button{border:0;background:none;color:var(--low);font-weight:900;font-size:14px;padding:11px 4px;border-radius:14px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 12px;padding:5px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--low);font-weight:900;font-size:12.5px;padding:8px 2px;border-radius:14px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.tabs button span{font-size:20px}
 .tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(139,92,246,.35)}
 
 .sect{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--mid);margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
@@ -174,6 +175,56 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .rbars .col i{display:block;width:100%;border-radius:9px;background:linear-gradient(180deg,#38bdf8,#8b5cf6)}
 .rbars .col i.full{background:linear-gradient(180deg,#34d399,#10b981)}
 .rnote{margin:10px 0 0;font-size:12.5px;font-weight:800;color:var(--mid)}
+
+/* ===== Edad ===== */
+.edades{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.edades button{padding:10px 0;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--mid);font-weight:900;font-size:15px}
+.edades button.on{border-color:var(--gold);color:#fff;background:rgba(251,191,36,.22)}
+
+/* ===== Juegos ===== */
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jcard{position:relative;text-align:left;padding:14px 12px;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(160deg,var(--card2),var(--card));color:var(--ink)}
+.jcard:active{transform:scale(.97)}
+.jcard .je{font-size:40px;line-height:1}
+.jcard b{display:block;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:17px;font-weight:600;margin-top:8px}
+.jcard small{display:block;font-size:12px;font-weight:800;color:var(--low);margin-top:3px;line-height:1.3}
+.jcard .jb{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:900;color:#fde68a}
+.jcard.lock{opacity:.6}
+.jcard.lock::after{content:"🔒 PRO";position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:99px;background:linear-gradient(135deg,#fbbf24,#f472b6);color:#2a0b2a}
+.game{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;
+  background-image:radial-gradient(80% 50% at 10% 0%,rgba(139,92,246,.25),transparent 60%),radial-gradient(70% 45% at 100% 30%,rgba(56,189,248,.16),transparent 60%)}
+.game.on{display:flex}
+.ghead{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+.ghead .gt{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;font-size:17px;white-space:nowrap}
+.gprog{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.gprog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f472b6);transition:width .4s}
+.gcount{font-weight:900;font-size:13px;color:var(--mid);flex:none}
+.gbody{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%;margin:0 auto;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
+.gq{text-align:center}
+.gvis{font-size:64px;line-height:1.15;min-height:80px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.gvis.cnt{font-size:42px;max-width:330px;margin:0 auto}
+.gvis .op{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:56px;font-weight:700;color:#fff}
+.gvis .word{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:40px;font-weight:700;letter-spacing:2px;color:#fff;width:100%}
+.gvis .word u{text-decoration:none;color:var(--gold);border-bottom:4px solid var(--gold);padding:0 8px}
+.gtxt{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px;font-weight:600;margin:14px 0 8px;line-height:1.25}
+.gtxt b{color:var(--gold)}
+.gsay{border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--mid);border-radius:99px;padding:7px 14px;font-weight:900;font-size:13px}
+.gops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.gops.c3{grid-template-columns:1fr 1fr 1fr}
+.gops.c5{grid-template-columns:repeat(5,1fr);gap:8px}
+.gop{min-height:92px;border-radius:22px;border:2px solid var(--line2);background:var(--card);color:#fff;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:40px;font-weight:700;display:grid;place-items:center;padding:8px;transition:transform .15s}
+.gop:active{transform:scale(.94)}
+.gop.txt{font-size:22px}
+.gops.c5 .gop{min-height:72px;font-size:32px;border-radius:18px}
+.gop.ok{border-color:#34d399;background:rgba(16,185,129,.3);animation:bump .5s}
+.gop.no{border-color:#f87171;background:rgba(248,113,113,.22);animation:shake .4s}
+.gop .dot{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.35)}
+.gop svg{width:64px;height:64px}
+.gend{text-align:center}
+.gend .big{font-size:84px;line-height:1}
+.gend h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:28px;margin:10px 0 4px}
+.gend .sc{font-size:18px;font-weight:900;color:var(--mid);margin:0 0 6px}
+.gend .tro{font-size:40px;letter-spacing:6px;margin:6px 0 18px}
 
 /* ===== Hojas (modales) ===== */
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(5,4,18,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -380,12 +431,14 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="kids" id="kids"></div>
   <div class="hero" id="hero"></div>
   <div class="tabs" id="tabs">
-    <button type="button" data-t="mis" class="on">🎯 Misiones</button>
-    <button type="button" data-t="rew">🎁 Premios</button>
-    <button type="button" data-t="log">🏅 Logros</button>
+    <button type="button" data-t="mis" class="on"><span>🎯</span>Misiones</button>
+    <button type="button" data-t="jue"><span>🎮</span>Juegos</button>
+    <button type="button" data-t="rew"><span>🎁</span>Premios</button>
+    <button type="button" data-t="log"><span>🏅</span>Logros</button>
   </div>
   <div id="tabMis"></div>
   <div id="tabRew" class="hidden"></div>
+  <div id="tabJue" class="hidden"></div>
   <div id="tabLog" class="hidden"></div>
   <div class="planbar" id="planBar">
     <div><b id="planBarT">Plan Gratis</b><span id="planBarS">1 hijo · 3 misiones · 2 premios</span></div>
@@ -399,7 +452,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
   <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
   <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
-  <p class="dlf-desc"><b>DL KIDS</b> convierte las tareas de tus hijos en <b>misiones</b>: ganan <b>estrellas</b>, suben de <b>nivel</b> y las cambian por <b>premios</b> que tú eliges. Con <b>rachas</b> de días seguidos, <b>logros</b> para desbloquear, <b>meta de ahorro</b>, misiones por día de la semana, <b>reporte semanal</b> para papás, modo papás protegido con PIN, varios hijos y efectos de celebración que los motivan cada día.</p>
+  <p class="dlf-desc"><b>DL KIDS</b> convierte las tareas de tus hijos en <b>misiones</b>: ganan <b>estrellas</b>, suben de <b>nivel</b> y las cambian por <b>premios</b> que tú eliges. Con <b>juegos de aprendizaje según la edad</b> (vocales, números, sílabas, sumas, tablas y más), <b>rachas</b> de días seguidos, <b>logros</b> para desbloquear, <b>meta de ahorro</b>, misiones por día de la semana, <b>reporte semanal</b> para papás, modo papás protegido con PIN, varios hijos y efectos de celebración que los motivan cada día.</p>
   <div class="dlf-btns">
     <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20KIDS.%20Necesito%20ayuda%20con%20DL%20KIDS" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
     <button type="button" id="fPlans">👑 Planes y precios</button>
@@ -409,8 +462,14 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.1 ·Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.2 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
+
+<!-- Juego de aprendizaje -->
+<section class="game" id="game">
+  <div class="ghead"><button class="hpill" id="gClose" type="button" aria-label="Salir del juego">✕</button><div class="gt" id="gTitle"></div><div class="gprog"><i id="gProg"></i></div><span class="gcount" id="gCount"></span></div>
+  <div class="gbody" id="gBody"></div>
+</section>
 
 <!-- Panel de papás -->
 <section class="pp" id="pp">
@@ -453,18 +512,32 @@ const AVATARES = [
   { e: "🚀", n: "Astronauta" }, { e: "🦖", n: "Dinosaurio" }, { e: "👸", n: "Princesa" }, { e: "🦸", n: "Superhéroe" },
   { e: "🤖", n: "Robot" }, { e: "🦄", n: "Unicornio" }, { e: "⚽", n: "Futbolista" }, { e: "🐱", n: "Gatito" }
 ];
-const ICON_MIS = ["🛏️","🪥","📚","🧸","🛁","🍽️","🐶","🌱","👕","🎒","🧹","📖","🥦","💧","🎹","⚽","🧺","🙏"];
+const ICON_MIS = ["🛏️","🪥","📚","🧸","🛁","🍽️","🐶","🌱","👕","🎒","🧹","📖","🥦","💧","🎹","⚽","🧺","🙏","🧼","👟","🚽","🗑️","🎨","🧩"];
 const ICON_REW = ["📺","🎮","🍦","🍕","🏞️","🎁","🎬","🧁","🛝","🎨","📱","🍔","🎡","🧸"];
 const MOMENTOS = { manana: "🌅 Mañana", tarde: "☀️ Tarde", noche: "🌙 Noche" };
+// Misiones sugeridas con la edad para la que sirven (ed: [desde, hasta] años)
 const SUG_MIS = [
-  { icon: "🛏️", title: "Tender la cama", stars: 10, mom: "manana" },
-  { icon: "🪥", title: "Cepillarse los dientes", stars: 5, mom: "manana" },
-  { icon: "📚", title: "Hacer la tarea", stars: 20, mom: "tarde", dias: [1, 2, 3, 4, 5] },
-  { icon: "🧸", title: "Ordenar los juguetes", stars: 10, mom: "tarde" },
-  { icon: "🍽️", title: "Llevar el plato a la cocina", stars: 5, mom: "tarde" },
-  { icon: "📖", title: "Leer 15 minutos", stars: 15, mom: "tarde" },
-  { icon: "🛁", title: "Bañarse y ponerse la pijama", stars: 10, mom: "noche" },
-  { icon: "🎒", title: "Alistar el maletín", stars: 10, mom: "noche", dias: [0, 1, 2, 3, 4] }
+  { icon: "🧸", title: "Guardar los juguetes en su caja", stars: 5, mom: "tarde", ed: [2, 5] },
+  { icon: "🧼", title: "Lavarse las manos antes de comer", stars: 5, mom: "tarde", ed: [2, 6] },
+  { icon: "🪥", title: "Cepillarse los dientes con papá o mamá", stars: 5, mom: "noche", ed: [2, 5] },
+  { icon: "🚽", title: "Avisar para ir al baño", stars: 10, mom: "manana", ed: [2, 4] },
+  { icon: "🙏", title: "Dar las gracias y pedir el favor", stars: 5, mom: "tarde", ed: [2, 7] },
+  { icon: "🥦", title: "Comer todo el plato", stars: 10, mom: "tarde", ed: [2, 8] },
+  { icon: "👟", title: "Ponerse los zapatos", stars: 5, mom: "manana", ed: [3, 6] },
+  { icon: "🧺", title: "Echar la ropa sucia al cesto", stars: 5, mom: "noche", ed: [3, 8] },
+  { icon: "👕", title: "Vestirse solito", stars: 10, mom: "manana", ed: [4, 7] },
+  { icon: "🧸", title: "Ordenar los juguetes", stars: 10, mom: "tarde", ed: [5, 10] },
+  { icon: "🍽️", title: "Llevar el plato a la cocina", stars: 5, mom: "tarde", ed: [5, 12] },
+  { icon: "🛁", title: "Bañarse y ponerse la pijama", stars: 10, mom: "noche", ed: [5, 12] },
+  { icon: "🪥", title: "Cepillarse los dientes", stars: 5, mom: "manana", ed: [6, 12] },
+  { icon: "🛏️", title: "Tender la cama", stars: 10, mom: "manana", ed: [6, 12] },
+  { icon: "📚", title: "Hacer la tarea", stars: 20, mom: "tarde", dias: [1, 2, 3, 4, 5], ed: [6, 12] },
+  { icon: "🎒", title: "Alistar el maletín", stars: 10, mom: "noche", dias: [0, 1, 2, 3, 4], ed: [6, 12] },
+  { icon: "🌱", title: "Regar las plantas", stars: 10, mom: "tarde", ed: [6, 12] },
+  { icon: "📖", title: "Leer 15 minutos", stars: 15, mom: "tarde", ed: [7, 12] },
+  { icon: "🐶", title: "Darle comida a la mascota", stars: 10, mom: "manana", ed: [7, 12] },
+  { icon: "🧹", title: "Ayudar a barrer", stars: 15, mom: "tarde", ed: [8, 12] },
+  { icon: "🗑️", title: "Sacar la basura", stars: 15, mom: "noche", ed: [9, 12] }
 ];
 // Días de la semana (0 = domingo, como getDay). Se muestran de lunes a domingo.
 const DIAS = [{ d: 1, c: "L", n: "Lun" }, { d: 2, c: "M", n: "Mar" }, { d: 3, c: "Mi", n: "Mié" }, { d: 4, c: "J", n: "Jue" }, { d: 5, c: "V", n: "Vie" }, { d: 6, c: "S", n: "Sáb" }, { d: 0, c: "D", n: "Dom" }];
@@ -481,8 +554,21 @@ const LOGROS = [
   { id: "r30", e: "👑", t: "Campeón del mes", d: "30 días seguidos", ok: k => (k.mejorRacha || 0) >= 30 },
   { id: "ah100", e: "🐷", t: "Ahorrador", d: "Junta 100 ⭐ en tu banco", ok: k => (k.stars || 0) >= 100 },
   { id: "meta", e: "🚩", t: "Meta cumplida", d: "Junta las estrellas de tu meta", ok: k => (k.metas || 0) >= 1 },
-  { id: "pr1", e: "🎁", t: "Primer premio", d: "Canjea tu primer premio", ok: k => S.canjes.some(c => c.kid === k.id) }
+  { id: "pr1", e: "🎁", t: "Primer premio", d: "Canjea tu primer premio", ok: k => S.canjes.some(c => c.kid === k.id) },
+  { id: "j1", e: "🎮", t: "Primer juego", d: "Termina tu primer juego", ok: k => (k.juegos || 0) >= 1 },
+  { id: "j10", e: "🧠", t: "Sabio", d: "Termina 10 juegos", ok: k => (k.juegos || 0) >= 10 },
+  { id: "j100", e: "💯", t: "Puntaje perfecto", d: "10 de 10 en un juego", ok: k => (k.perfJuego || 0) >= 1 }
 ];
+// Edad: se guarda la edad y la fecha en que se puso, y sube sola cada año
+const EDADES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+function edadDe(k) {
+  if (!k || !k.edad) return null;
+  const anos = Math.floor((Date.now() - (k.edadTs || Date.now())) / (365.25 * 864e5));
+  return Math.min(12, k.edad + Math.max(0, anos));
+}
+const edadTxt = e => e ? (e >= 12 ? "12+ años" : e + " años") : "";
+const sirveEdad = (x, e) => !e || !x.ed || (e >= x.ed[0] && e <= x.ed[1]);
+const rangoTxt = x => x.ed ? (x.ed[1] >= 12 ? `${x.ed[0]}+ años` : `${x.ed[0]} a ${x.ed[1]} años`) : "";
 const SUG_REW = [
   { icon: "📺", title: "30 min de TV o videojuegos", cost: 50 },
   { icon: "🍕", title: "Elegir la cena", cost: 100 },
@@ -514,7 +600,7 @@ function nuevoEstado() {
     canjes: [],                        // premios canjeados {id,kid,title,icon,cost,ts,entregado}
     hist: [],                          // {ts,kid,txt,d}
     dias: {},                          // dias[kidId]["AAAA-MM-DD"] = {h: hechas, t: total, p: perfecto}
-    ajustes: { aprobar: false, sonido: true, voz: true },
+    ajustes: { aprobar: false, sonido: true, voz: true, vozJuegos: true },
     pro: null                          // {codigo, ts, check}
   };
 }
@@ -809,7 +895,7 @@ function render() {
       <div class="hchips" id="heroChips"><span class="chip ${ra ? "" : "off"}">🔥 ${ra ? `${ra} ${ra === 1 ? "día" : "días"} seguidos` : "Empieza tu racha"}</span><span class="chip off" style="color:#fde68a">🏅 ${nLog}/${LOGROS.length}</span></div></div></div>
     <div class="bank" id="bank"><div><span>Mis estrellas</span><br><b id="bankN">⭐ ${fmt(k.stars)}</b></div><div class="today">Hoy ganaste<br>+${fmt(hoyGanadas)} ⭐</div></div>
     ${meta ? `<div class="metaBox" id="metaBox"><div class="mh">🚩<span>Mi meta: ${esc(meta.icon + " " + meta.title)}</span>${fmt(Math.min(k.stars || 0, meta.cost))}/${fmt(meta.cost)} ⭐</div><div class="bar"><i style="width:${mp}%"></i></div><small>${mf > 0 ? `Te faltan <b>${fmt(mf)} ⭐</b>. ¡Sigue ahorrando!` : "🎉 ¡Ya la lograste! Ve a 🎁 Premios para canjearla."}</small></div>` : ""}`;
-  renderMisiones(k); renderPremios(k); renderLogros(k);
+  renderMisiones(k); renderPremios(k); renderLogros(k); renderJuegos(k);
   // Plan
   const pro = esPro();
   $("#planBarT").textContent = pro ? "👑 DL KIDS PRO" : "Plan Gratis";
@@ -920,7 +1006,7 @@ $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if (!b) return;
   tab = b.dataset.t; sonClick();
   $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-  $("#tabMis").classList.toggle("hidden", tab !== "mis"); $("#tabRew").classList.toggle("hidden", tab !== "rew"); $("#tabLog").classList.toggle("hidden", tab !== "log");
+  [["mis", "#tabMis"], ["jue", "#tabJue"], ["rew", "#tabRew"], ["log", "#tabLog"]].forEach(([t, id]) => $(id).classList.toggle("hidden", tab !== t));
 });
 
 // ================= PRIMER USO =================
@@ -931,9 +1017,11 @@ $("#wStart").onclick = async () => {
 function editarHijo(id, primero) {
   const k = id ? S.kids.find(x => x.id === id) : null;
   if (!k && S.kids.length >= limite("hijos")) { pedirPro(`Con el plan Gratis puedes tener <b>${CFG.GRATIS.hijos} hijo</b>. Con PRO agregas todos los que quieras.`); return; }
-  let av = k ? k.avatar : AVATARES[0].e;
+  let av = k ? k.avatar : AVATARES[0].e, edad = edadDe(k);
   openSheet(`${primero ? `<span class="wnum">Paso 2 de 2</span>` : ""}<h3>${k ? "Editar perfil" : primero ? "¿Cómo se llama tu hijo o hija?" : "Agregar hijo"}</h3>
     <label class="fl">Nombre</label><input class="in" id="kn" maxlength="20" placeholder="Ej: Sofía" value="${esc(k ? k.nombre : "")}">
+    <label class="fl">¿Cuántos años tiene?</label><div class="edades" id="ked">${EDADES.map(e => `<button type="button" data-e="${e}" class="${e === edad ? "on" : ""}">${e === 12 ? "12+" : e}</button>`).join("")}</div>
+    <p class="hint" style="margin:6px 0 0;font-size:12px">Con la edad elegimos los <b>juegos</b> y las <b>misiones sugeridas</b> que sí puede hacer. Sube sola cada año.</p>
     <label class="fl">Elige su avatar</label><div class="icons" id="kav">${AVATARES.map((a, i) => `<button type="button" data-a="${a.e}" title="${a.n}" class="${a.e === av ? "on" : ""} ${!esPro() && i >= CFG.GRATIS.avatares ? "lock" : ""}">${a.e}</button>`).join("")}</div>
     ${!esPro() ? `<p class="hint" style="margin:8px 0 0;font-size:12.5px">🔒 Los demás avatares se desbloquean con PRO.</p>` : ""}
     <div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn grn" data-y>${k ? "Guardar" : primero ? "¡Empezar! 🚀" : "Agregar"}</button></div>`,
@@ -943,15 +1031,19 @@ function editarHijo(id, primero) {
         if (!esPro() && i >= CFG.GRATIS.avatares) { closeSheet(); pedirPro("Todos los avatares (princesa, superhéroe, robot, unicornio y más) se desbloquean con PRO."); return; }
         av = b.dataset.a; sh.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("on", x === b));
       });
+      sh.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { edad = +b.dataset.e; sh.querySelectorAll("[data-e]").forEach(x => x.classList.toggle("on", x === b)); });
       sh.querySelector("[data-n]").onclick = closeSheet;
       sh.querySelector("[data-y]").onclick = () => {
         const n = sh.querySelector("#kn").value.trim().slice(0, 20);
         if (!n) { toast("Escribe el nombre"); return; }
-        if (k) { k.nombre = n; k.avatar = av; }
-        else { const nk = { id: uid(), nombre: n, avatar: av, stars: 0, ganadas: 0, misTotal: 0, logros: {} }; S.kids.push(nk); S.activo = nk.id; }
+        if (!edad) { toast("Elige cuántos años tiene"); return; }
+        const conEdad = x => { if (edadDe(x) !== edad) { x.edad = edad; x.edadTs = Date.now(); } };
+        if (k) { k.nombre = n; k.avatar = av; conEdad(k); }
+        else { const nk = { id: uid(), nombre: n, avatar: av, stars: 0, ganadas: 0, misTotal: 0, logros: {} }; conEdad(nk); S.kids.push(nk); S.activo = nk.id; }
         if (primero) {
           S.setup = true;
-          if (!S.misiones.length) S.misiones = [SUG_MIS[0], SUG_MIS[2], SUG_MIS[6]].map(m => Object.assign({ id: uid() }, m));
+          // Una misión de mañana, tarde y noche que sirva para su edad
+          if (!S.misiones.length) S.misiones = Object.keys(MOMENTOS).map(mo => SUG_MIS.find(m => m.mom === mo && sirveEdad(m, edad))).filter(Boolean).map(m => Object.assign({ id: uid() }, JSON.parse(JSON.stringify(m))));
           if (!S.premios.length) S.premios = [SUG_REW[0], SUG_REW[2]].map(r => Object.assign({ id: uid() }, r));
         }
         guardar(); closeSheet(); render(); if (pp.on) renderPP();
@@ -986,7 +1078,7 @@ function renderPP() {
   </div>
   ${reporteHTML()}
   <div class="box" id="ppKids"><h4>👧 Hijos <small>${S.kids.length}/${pro ? "∞" : CFG.GRATIS.hijos}</small></h4>
-    ${S.kids.map(k => `<div class="li"><div class="ic">${k.avatar}</div><div class="tx"><b>${esc(k.nombre)}</b><small>⭐ ${fmt(k.stars)} · Nivel ${nivel(k).n} · 🔥 ${racha(k)}${(() => { const r = k.meta && S.premios.find(x => x.id === k.meta); return r ? " · 🚩 Meta: " + esc(r.title) : ""; })()}</small></div><div class="btns"><button class="ib" data-kst="${k.id}" title="Dar o quitar estrellas">⭐</button><button class="ib" data-ked="${k.id}" title="Editar">✏️</button>${S.kids.length > 1 ? `<button class="ib no" data-kdel="${k.id}" title="Eliminar">🗑️</button>` : ""}</div></div>`).join("")}
+    ${S.kids.map(k => `<div class="li"><div class="ic">${k.avatar}</div><div class="tx"><b>${esc(k.nombre)}</b><small>${edadDe(k) ? edadTxt(edadDe(k)) : `<span style="color:#fca5a5">⚠️ Falta la edad</span>`} · ⭐ ${fmt(k.stars)} · Nivel ${nivel(k).n} · 🔥 ${racha(k)}${(() => { const r = k.meta && S.premios.find(x => x.id === k.meta); return r ? " · 🚩 Meta: " + esc(r.title) : ""; })()}</small></div><div class="btns"><button class="ib" data-kst="${k.id}" title="Dar o quitar estrellas">⭐</button><button class="ib" data-ked="${k.id}" title="Editar">✏️</button>${S.kids.length > 1 ? `<button class="ib no" data-kdel="${k.id}" title="Eliminar">🗑️</button>` : ""}</div></div>`).join("")}
     <button class="btn ghost wide" style="margin-top:10px" id="addKid">＋ Agregar hijo ${!pro ? "👑" : ""}</button>
   </div>
   <div class="box" id="ppMis"><h4>🎯 Misiones <small>${S.misiones.length}/${pro ? "∞" : CFG.GRATIS.misiones}</small></h4>
@@ -1001,6 +1093,7 @@ function renderPP() {
     <label class="sw"><span>Aprobar misiones<small>El niño marca "¡Lo hice!" y tú la apruebas antes de sumar estrellas</small></span><span class="tg"><input type="checkbox" id="swApr" ${S.ajustes.aprobar ? "checked" : ""}><i></i></span></label>
     <label class="sw"><span>Sonidos de celebración</span><span class="tg"><input type="checkbox" id="swSon" ${S.ajustes.sonido ? "checked" : ""}><i></i></span></label>
     <label class="sw"><span>Voz en la guía</span><span class="tg"><input type="checkbox" id="swVoz" ${S.ajustes.voz ? "checked" : ""}><i></i></span></label>
+    <label class="sw"><span>Voz en los juegos<small>Lee las preguntas en voz alta para los que aún no saben leer</small></span><span class="tg"><input type="checkbox" id="swVozJ" ${S.ajustes.vozJuegos ? "checked" : ""}><i></i></span></label>
     <div class="grid2" style="margin-top:12px">
       <button class="btn ghost" id="nuevoDia">🌅 Nuevo día</button>
       <button class="btn ghost" id="cambiarPin">🔐 Cambiar PIN</button>
@@ -1010,7 +1103,7 @@ function renderPP() {
     <p class="hint" style="margin:10px 0 0;font-size:12.5px">Las misiones se reinician solas cada día; las estrellas nunca se borran. Usa la copia de seguridad para pasar todo a otro celular.</p>
   </div>
   <div class="box" id="ppPlan"><h4>👑 Mi plan <span class="badge ${pro ? "pro" : "free"}">${pro ? "PRO" : "GRATIS"}</span></h4>
-    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados y todos los avatares. Pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`}</p>
+    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados, todos los avatares y todos los juegos. Pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`}</p>
     <div class="grid2"><button class="btn gold" id="ppPlanes">${pro ? "Ver mi plan" : "👑 Ver planes"}</button><a class="btn wa" style="text-align:center;text-decoration:none" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Necesito ayuda con DL KIDS")}" target="_blank" rel="noopener">💬 Soporte</a></div>
     <button class="btn ghost wide hidden" style="margin-top:8px" id="ppInstall">📲 Descargar app en este celular</button>
   </div>
@@ -1036,6 +1129,7 @@ function renderPP() {
   $("#swApr").onchange = e => { S.ajustes.aprobar = e.target.checked; guardar(); toast(e.target.checked ? "✔ Ahora apruebas cada misión" : "Las estrellas se suman al instante"); renderPP(); };
   $("#swSon").onchange = e => { S.ajustes.sonido = e.target.checked; guardar(); if (e.target.checked) sonExito(); };
   $("#swVoz").onchange = e => { S.ajustes.voz = e.target.checked; guardar(); };
+  $("#swVozJ").onchange = e => { S.ajustes.vozJuegos = e.target.checked; guardar(); };
   $("#nuevoDia").onclick = async () => { if (await preguntar("🌅 Nuevo día", "Las misiones vuelven a quedar sin marcar. Las estrellas acumuladas <b>no se borran</b>.", "Reiniciar misiones")) { S.marcas = {}; S.dia = hoy(); guardar(); renderPP(); toast("🌅 Misiones reiniciadas"); } };
   $("#cambiarPin").onclick = async () => { if (await crearPin()) toast("🔐 PIN cambiado"); };
   $("#respaldo").onclick = descargarRespaldo;
@@ -1178,16 +1272,22 @@ async function borrar(tipo, id) {
   if (tipo === "premios") S.kids.forEach(k => { if (k.meta === id) { k.meta = null; k.metaOk = false; } });
   guardar(); renderPP();
 }
-function sugeridas(tipo) {
-  const lista = tipo === "misiones" ? SUG_MIS : SUG_REW;
+function sugeridas(tipo, todas) {
+  const edades = S.kids.map(edadDe).filter(Boolean);
+  const porEdad = tipo === "misiones" && edades.length && !todas;
+  const lista = (tipo === "misiones" ? SUG_MIS : SUG_REW).map((x, i) => ({ x, i })).filter(o => !porEdad || edades.some(e => sirveEdad(o.x, e)));
   const ya = new Set(S[tipo].map(x => x.title));
-  openSheet(`<h3>💡 ${tipo === "misiones" ? "Misiones sugeridas" : "Premios sugeridos"}</h3><p class="hint">Toca para agregar. Después puedes editarlas.</p>
-    ${lista.map((x, i) => `<div class="li"><div class="ic">${x.icon}</div><div class="tx"><b>${esc(x.title)}</b><small>${tipo === "misiones" ? "+" + x.stars + " ⭐ · " + MOMENTOS[x.mom] + " · " + diasTxt(x) : fmt(x.cost) + " ⭐"}</small></div><div class="btns">${ya.has(x.title) ? `<span style="color:#34d399;font-weight:900">✓</span>` : `<button class="btn sm" data-add="${i}">Agregar</button>`}</div></div>`).join("")}
-    <button class="btn ghost wide" style="margin-top:12px" data-x>Listo</button>`, sh => {
+  const quien = S.kids.filter(edadDe).map(k => `${esc(k.nombre)} (${edadTxt(edadDe(k))})`).join(", ");
+  openSheet(`<h3>💡 ${tipo === "misiones" ? "Misiones sugeridas" : "Premios sugeridos"}</h3><p class="hint">${porEdad ? `Elegidas para la edad de <b>${quien}</b>. ` : ""}Toca para agregar. Después puedes editarlas.</p>
+    ${lista.map(({ x, i }) => `<div class="li"><div class="ic">${x.icon}</div><div class="tx"><b>${esc(x.title)}</b><small>${tipo === "misiones" ? "+" + x.stars + " ⭐ · " + MOMENTOS[x.mom] + " · " + diasTxt(x) + (x.ed ? " · 👶 " + rangoTxt(x) : "") : fmt(x.cost) + " ⭐"}</small></div><div class="btns">${ya.has(x.title) ? `<span style="color:#34d399;font-weight:900">✓</span>` : `<button class="btn sm" data-add="${i}">Agregar</button>`}</div></div>`).join("")}
+    ${tipo === "misiones" && edades.length ? `<button class="btn ghost wide" style="margin-top:12px" data-all>${todas ? "👶 Ver solo las de su edad" : "📋 Ver todas las edades"}</button>` : ""}
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Listo</button>`, sh => {
       sh.querySelector("[data-x]").onclick = closeSheet;
+      const all = sh.querySelector("[data-all]"); if (all) all.onclick = () => sugeridas(tipo, !todas);
       sh.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
         if (S[tipo].length >= limite(tipo)) { closeSheet(); pedirPro(`Llegaste al límite del plan Gratis (${CFG.GRATIS[tipo]} ${tipo}). Con PRO son ilimitadas.`); return; }
-        S[tipo].push(Object.assign({ id: uid() }, JSON.parse(JSON.stringify(lista[+b.dataset.add])))); guardar();
+        const src = (tipo === "misiones" ? SUG_MIS : SUG_REW)[+b.dataset.add];
+        S[tipo].push(Object.assign({ id: uid() }, JSON.parse(JSON.stringify(src)))); guardar();
         b.outerHTML = `<span style="color:#34d399;font-weight:900">✓</span>`; renderPP(); toast("✅ Agregado");
       });
     });
@@ -1240,8 +1340,8 @@ function abrirPlanes() {
   const pro = esPro();
   openSheet(`<h3>👑 Planes de DL KIDS</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
     <div class="plans">
-      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👧 1 hijo</li><li>🎯 Hasta 3 misiones</li><li>🎁 Hasta 2 premios</li><li>🦖 2 avatares</li><li>📱 Datos en este celular</li></ul></div>
-      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small></div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>📲 Hasta 3 celulares</li></ul></div>
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👧 1 hijo</li><li>🎯 Hasta 3 misiones</li><li>🎁 Hasta 2 premios</li><li>🦖 2 avatares</li><li>🎮 Juegos básicos</li><li>📱 Datos en este celular</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small></div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
     </div>
     ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : `
     <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} pago único). ¿Cómo pago?`)}">💬 Quiero PRO · Escribir por WhatsApp</a>
@@ -1302,6 +1402,193 @@ function panelDL() {
     });
 }
 
+// ================= JUEGOS DE APRENDIZAJE (por edad, con voz; no dan estrellas) =================
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const mezclar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const entre = (a, b) => a + rnd(b - a + 1);
+// Opciones: la correcta + distractores distintos del grupo
+function opciones(ok, grupo, n) { const igual = x => x === ok || (typeof x !== "object" && String(x) === String(ok)); const o = [ok], g = mezclar(grupo.filter(x => !igual(x))); while (o.length < n && g.length) o.push(g.shift()); return mezclar(o); }
+// Números cercanos a la respuesta, para que el reto sea real
+function cercanos(ok, n, extra) {
+  const s = new Set([ok]), saltos = [1, -1, 2, -2, 10, -10, 3, -3].concat(extra || []);
+  for (const d of mezclar(saltos)) { if (s.size >= n) break; if (ok + d >= 0) s.add(ok + d); }
+  while (s.size < n) s.add(ok + s.size + 1);
+  return mezclar([...s]);
+}
+const NOMBRES_NUM = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte"];
+const COLORES = [{ n: "rojo", c: "#ef4444" }, { n: "azul", c: "#3b82f6" }, { n: "amarillo", c: "#facc15" }, { n: "verde", c: "#22c55e" }, { n: "naranja", c: "#f97316" }, { n: "morado", c: "#a855f7" }, { n: "rosado", c: "#f9a8d4" }, { n: "café", c: "#92400e" }, { n: "blanco", c: "#ffffff" }];
+const ANIMALES = [["el perro", "🐶"], ["el gato", "🐱"], ["la vaca", "🐄"], ["el pollito", "🐤"], ["el cerdito", "🐷"], ["el caballo", "🐴"], ["el león", "🦁"], ["el elefante", "🐘"], ["el mono", "🐒"], ["el pez", "🐟"], ["la rana", "🐸"], ["la oveja", "🐑"], ["el pato", "🦆"], ["el conejo", "🐰"], ["la tortuga", "🐢"], ["la jirafa", "🦒"], ["el oso", "🐻"], ["la abeja", "🐝"]];
+const COSAS = ["🍎", "⭐", "🐞", "🎈", "🐟", "🌸", "🍌", "🚗", "🐥", "⚽"];
+const FORMAS = {
+  "el círculo": c => `<circle cx="50" cy="50" r="42" fill="${c}"/>`,
+  "el cuadrado": c => `<rect x="10" y="10" width="80" height="80" rx="6" fill="${c}"/>`,
+  "el triángulo": c => `<polygon points="50,8 94,90 6,90" fill="${c}"/>`,
+  "la estrella": c => `<polygon points="50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38" fill="${c}"/>`,
+  "el corazón": c => `<path d="M50 90 C10 62 4 36 22 20 C36 8 50 18 50 30 C50 18 64 8 78 20 C96 36 90 62 50 90Z" fill="${c}"/>`,
+  "el rectángulo": c => `<rect x="4" y="25" width="92" height="50" rx="6" fill="${c}"/>`,
+  "el rombo": c => `<polygon points="50,5 92,50 50,95 8,50" fill="${c}"/>`
+};
+const svgForma = (f, c) => `<svg viewBox="0 0 100 100">${FORMAS[f](c)}</svg>`;
+const PAL_VOCAL = [["ABEJA", "🐝"], ["AVIÓN", "✈️"], ["ÁRBOL", "🌳"], ["ARAÑA", "🕷️"], ["ELEFANTE", "🐘"], ["ESTRELLA", "⭐"], ["ESCOBA", "🧹"], ["IGLESIA", "⛪"], ["ISLA", "🏝️"], ["IGUANA", "🦎"], ["IMÁN", "🧲"], ["OSO", "🐻"], ["OJO", "👁️"], ["OVEJA", "🐑"], ["OLLA", "🍲"], ["UVAS", "🍇"], ["UNICORNIO", "🦄"], ["UNO", "1️⃣"], ["UÑA", "💅"]];
+const PAL_LETRA = [["GATO", "🐱"], ["PERRO", "🐶"], ["SOL", "☀️"], ["LUNA", "🌙"], ["CASA", "🏠"], ["TREN", "🚂"], ["MANZANA", "🍎"], ["RATÓN", "🐭"], ["DADO", "🎲"], ["NUBE", "☁️"], ["BARCO", "⛵"], ["FRESA", "🍓"], ["VACA", "🐄"], ["ZAPATO", "👞"], ["HELADO", "🍦"], ["JIRAFA", "🦒"], ["KIWI", "🥝"], ["QUESO", "🧀"], ["LEÓN", "🦁"], ["PATO", "🦆"], ["GLOBO", "🎈"], ["TORTUGA", "🐢"], ["MONO", "🐒"], ["CERDO", "🐷"]];
+const PAL_SILABA = [["CA-SA", "🏠"], ["ME-SA", "🍽️"], ["GA-TO", "🐱"], ["PA-TO", "🦆"], ["LU-NA", "🌙"], ["SO-PA", "🍲"], ["PE-RRO", "🐶"], ["VA-CA", "🐄"], ["MO-NO", "🐒"], ["PI-ÑA", "🍍"], ["RA-TÓN", "🐭"], ["TOR-TU-GA", "🐢"], ["CA-BA-LLO", "🐴"], ["PE-LO-TA", "⚽"], ["MA-RI-PO-SA", "🦋"], ["ZA-PA-TO", "👞"], ["CO-NE-JO", "🐰"], ["PA-LO-MA", "🕊️"], ["CA-MI-SA", "👕"], ["GLO-BO", "🎈"], ["TO-MA-TE", "🍅"], ["CO-HE-TE", "🚀"], ["BA-NA-NO", "🍌"], ["HE-LA-DO", "🍦"]];
+const SILABAS_EXTRA = ["MA", "PA", "TA", "LA", "SA", "NO", "RO", "TE", "BO", "LI", "MI", "DO", "CHO", "LLA", "GE"];
+const ORTO = [["casa", "kasa", "🏠"], ["vaca", "baca", "🐄"], ["zapato", "sapato", "👞"], ["hoja", "oja", "🍃"], ["jirafa", "girafa", "🦒"], ["llave", "yave", "🔑"], ["cebolla", "sebolla", "🧅"], ["huevo", "uevo", "🥚"], ["bicicleta", "vicicleta", "🚲"], ["caballo", "cavallo", "🐴"], ["helado", "elado", "🍦"], ["lápiz", "lápis", "✏️"], ["zanahoria", "sanaoria", "🥕"], ["queso", "keso", "🧀"], ["vela", "bela", "🕯️"], ["hormiga", "ormiga", "🐜"], ["general", "jeneral", "🎖️"], ["cerezas", "serezas", "🍒"], ["avión", "abión", "✈️"], ["globo", "glovo", "🎈"], ["juguete", "jugete", "🧸"], ["guitarra", "gitarra", "🎸"], ["burbuja", "burvuja", "🫧"], ["hielo", "yelo", "🧊"]];
+const puntos = (e, n) => Array(n).fill(e).join("");
+
+// Cada juego arma una pregunta: voz (lo que dice), txt (lo que se lee), vis (dibujo), ops [{v, h}], ok (valor correcto), cols
+const JUEGOS = [
+  { id: "colores", e: "🎨", t: "Colores", d: "Toca el color que te digo", min: 2, max: 5, free: true, gen: ed => {
+    const ops = opciones(pick(COLORES), COLORES, ed < 4 ? 3 : 4), ok = pick(ops);
+    return { voz: `Toca el color ${ok.n}`, txt: `Toca el color <b>${ok.n.toUpperCase()}</b>`, vis: "🖍️", ok: ok.n, cols: ops.length === 3 ? 3 : 2, ops: ops.map(c => ({ v: c.n, h: `<span class="dot" style="background:${c.c}"></span>` })) };
+  } },
+  { id: "animales", e: "🐶", t: "Animales", d: "Encuentra el animal", min: 2, max: 5, gen: ed => {
+    const ops = opciones(pick(ANIMALES), ANIMALES, ed < 4 ? 3 : 4), ok = pick(ops);
+    return { voz: `¿Dónde está ${ok[0]}?`, txt: `¿Dónde está <b>${ok[0]}</b>?`, vis: "🔎", ok: ok[1], cols: ops.length === 3 ? 3 : 2, ops: ops.map(a => ({ v: a[1], h: `<span style="font-size:54px">${a[1]}</span>` })) };
+  } },
+  { id: "contar", e: "🔢", t: "A contar", d: "¿Cuántos hay?", min: 2, max: 6, gen: ed => {
+    const max = ed < 4 ? 5 : 10, n = entre(1, max), c = pick(COSAS);
+    const ops = opciones(n, Array.from({ length: max }, (_, i) => i + 1), ed < 4 ? 3 : 4);
+    return { voz: "¿Cuántos hay? Cuenta y toca el número", txt: "¿Cuántos hay?", vis: puntos(c, n), cnt: true, ok: n, cols: ops.length === 3 ? 3 : 2, ops: ops.map(x => ({ v: x, h: x })) };
+  } },
+  { id: "formas", e: "🔺", t: "Figuras", d: "Círculo, cuadrado, triángulo…", min: 3, max: 6, gen: ed => {
+    const fs = ed < 5 ? ["el círculo", "el cuadrado", "el triángulo", "la estrella", "el corazón"] : Object.keys(FORMAS);
+    const ops = opciones(pick(fs), fs, ed < 4 ? 3 : 4), ok = pick(ops), cols = mezclar(COLORES.slice(0, 7));
+    return { voz: `Toca ${ok}`, txt: `Toca <b>${ok.replace(/^(el|la) /, "").toUpperCase()}</b>`, vis: "📐", ok, cols: ops.length === 3 ? 3 : 2, ops: ops.map((f, i) => ({ v: f, h: svgForma(f, cols[i].c) })) };
+  } },
+  { id: "vocales", e: "🅰️", t: "Las vocales", d: "¿Con qué vocal empieza?", min: 3, max: 7, free: true, gen: ed => {
+    const [w, e] = pick(PAL_VOCAL), v = w[0].normalize("NFD")[0];
+    const ops = ed < 5 ? opciones(v, ["A", "E", "I", "O", "U"], 3) : ["A", "E", "I", "O", "U"];
+    return { voz: `¿Con qué vocal empieza ${w.toLowerCase()}?`, txt: `¿Con qué vocal empieza <b>${w}</b>?`, vis: e, ok: v, cols: ops.length === 5 ? 5 : 3, ops: ops.map(x => ({ v: x, h: x })) };
+  } },
+  { id: "numeros", e: "7️⃣", t: "Los números", d: "Toca el número que te digo", min: 4, max: 7, gen: ed => {
+    const max = ed < 6 ? 10 : 20, n = entre(0, max), ops = opciones(n, Array.from({ length: max + 1 }, (_, i) => i), 4);
+    return { voz: `Toca el número ${NOMBRES_NUM[n]}`, txt: `Toca el número <b>${NOMBRES_NUM[n].toUpperCase()}</b>`, vis: "🔢", ok: n, cols: 2, ops: ops.map(x => ({ v: x, h: x })) };
+  } },
+  { id: "letras", e: "🔤", t: "El abecedario", d: "¿Con qué letra empieza?", min: 5, max: 8, gen: () => {
+    const [w, e] = pick(PAL_LETRA), l = w[0], ops = opciones(l, "BCDFGHJKLMNPQRSTVZ".split(""), 3);
+    return { voz: `¿Con qué letra empieza ${w.toLowerCase()}?`, txt: `¿Con qué letra empieza <b>${w}</b>?`, vis: e, ok: l, cols: 3, ops: ops.map(x => ({ v: x, h: x })) };
+  } },
+  { id: "mayor", e: "⚖️", t: "¿Cuál es más?", d: "El número más grande o pequeño", min: 5, max: 9, gen: ed => {
+    const max = ed < 7 ? 20 : 100, ns = new Set(); while (ns.size < 3) ns.add(entre(1, max));
+    const arr = [...ns], grande = Math.random() < .6, ok = grande ? Math.max(...arr) : Math.min(...arr);
+    return { voz: `¿Cuál es el número más ${grande ? "grande" : "pequeño"}?`, txt: `¿Cuál es el número más <b>${grande ? "GRANDE" : "PEQUEÑO"}</b>?`, vis: grande ? "🐘" : "🐭", ok, cols: 3, ops: arr.map(x => ({ v: x, h: x })) };
+  } },
+  { id: "silabas", e: "🧩", t: "Sílabas", d: "Completa la palabra", min: 6, max: 9, gen: () => {
+    const [w, e] = pick(PAL_SILABA), sil = w.split("-"), i = rnd(sil.length), ok = sil[i];
+    const otras = PAL_SILABA.flatMap(p => p[0].split("-")).concat(SILABAS_EXTRA);
+    const ops = opciones(ok, [...new Set(otras)], 3), palabra = sil.join("").toLowerCase();
+    return { voz: `Completa la palabra ${palabra}`, txt: "Completa la palabra", vis: `<span style="width:100%">${e}</span><span class="word">${sil.map((x, j) => j === i ? "<u>?</u>" : x).join("")}</span>`, ok, cols: 3, ops: ops.map(x => ({ v: x, h: x })), txtOps: true };
+  } },
+  { id: "sumas", e: "➕", t: "Sumas", d: "Suma y gana", min: 6, max: 9, free: true, gen: ed => {
+    let a, b;
+    if (ed < 7) { a = entre(1, 5); b = entre(1, 5); } else if (ed < 9) { a = entre(2, 15); b = entre(1, 20 - a); } else { a = entre(10, 60); b = entre(5, 39); }
+    const c = pick(COSAS), vis = ed < 7 ? `<span style="font-size:40px">${puntos(c, a)}</span><span class="op">+</span><span style="font-size:40px">${puntos(c, b)}</span>` : `<span class="op">${a} + ${b} = ?</span>`;
+    return { voz: `¿Cuánto es ${a} más ${b}?`, txt: ed < 7 ? `¿Cuánto es <b>${a} + ${b}</b>?` : "¿Cuánto da?", vis, cnt: ed < 7, ok: a + b, cols: 2, ops: cercanos(a + b, 4).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "restas", e: "➖", t: "Restas", d: "Quita y descubre", min: 6, max: 12, gen: ed => {
+    let a, b;
+    if (ed < 8) { a = entre(3, 10); b = entre(1, a); } else if (ed < 10) { a = entre(10, 30); b = entre(1, a); } else { a = entre(30, 150); b = entre(10, a); }
+    return { voz: `¿Cuánto es ${a} menos ${b}?`, txt: "¿Cuánto da?", vis: `<span class="op">${a} − ${b} = ?</span>`, ok: a - b, cols: 2, ops: cercanos(a - b, 4).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "tablas", e: "✖️", t: "Tablas", d: "Tablas de multiplicar", min: 8, max: 12, free: true, gen: ed => {
+    const a = entre(2, ed < 9 ? 5 : 10), b = entre(1, 10);
+    return { voz: `¿Cuánto es ${a} por ${b}?`, txt: "¿Cuánto da?", vis: `<span class="op">${a} × ${b} = ?</span>`, ok: a * b, cols: 2, ops: cercanos(a * b, 4, [a, -a]).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "divisiones", e: "➗", t: "Divisiones", d: "Reparte en partes iguales", min: 9, max: 12, gen: () => {
+    const b = entre(2, 10), q = entre(1, 10);
+    return { voz: `¿Cuánto es ${b * q} dividido ${b}?`, txt: "¿Cuánto da?", vis: `<span class="op">${b * q} ÷ ${b} = ?</span>`, ok: q, cols: 2, ops: cercanos(q, 4).filter(x => x > 0).concat([q + 4, q + 5]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "ortografia", e: "✍️", t: "Ortografía", d: "¿Cuál está bien escrita?", min: 9, max: 12, free: true, gen: () => {
+    const [bien, mal, e] = pick(ORTO), ops = mezclar([bien, mal]);
+    return { voz: "¿Cuál palabra está bien escrita?", txt: "¿Cuál está <b>bien escrita</b>?", vis: e, ok: bien, cols: 2, ops: ops.map(x => ({ v: x, h: x })), txtOps: true };
+  } }
+];
+const juegosEdad = e => JUEGOS.filter(g => e >= g.min && e <= g.max);
+const libreJuego = g => esPro() || g.free;
+
+// Voz de los juegos (los más pequeños aún no leen)
+function hablarJ(t) {
+  if (!VOZ.ok || !S.ajustes.vozJuegos) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-CO"; u.rate = .95; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {}
+}
+const sonError = () => tono([330, 247], "sawtooth", .14);
+
+function renderJuegos(k) {
+  const e = edadDe(k);
+  if (!e) {
+    $("#tabJue").innerHTML = `<div class="empty">🎮 Para ver tus juegos, papá o mamá debe poner <b>tu edad</b>.<br><button class="btn gold" style="margin-top:12px" id="jEdad" type="button">🔒 Poner la edad</button></div>`;
+    $("#jEdad").onclick = async () => { if (await verificarPin("Poner la edad")) editarHijo(k.id); };
+    return;
+  }
+  const lista = juegosEdad(e).sort((a, b) => libreJuego(b) - libreJuego(a)), mej = k.mejorJuego || {};
+  $("#tabJue").innerHTML = `<div class="sect">🎮 Juegos para ${edadTxt(e)} <small>aprende jugando</small></div>
+    <div class="jgrid" id="jgrid">${lista.map(g => `<button class="jcard ${libreJuego(g) ? "" : "lock"}" type="button" data-g="${g.id}"><div class="je">${g.e}</div><b>${g.t}</b><small>${g.d}</small>${mej[g.id] !== undefined ? `<span class="jb">🏆 Mejor: ${mej[g.id]}/10</span>` : ""}</button>`).join("")}</div>
+    ${!esPro() && lista.some(g => !g.free) ? `<p class="hint" style="margin:12px 4px 0;font-size:12.5px;color:var(--mid);font-weight:800;text-align:center">🔒 Los demás juegos se desbloquean con <b>PRO</b>.</p>` : ""}`;
+  $("#tabJue").querySelectorAll("[data-g]").forEach(b => b.onclick = () => abrirJuego(b.dataset.g));
+}
+
+let JG = null;
+function abrirJuego(id) {
+  const g = JUEGOS.find(x => x.id === id), k = kid(); if (!g || !k) return;
+  if (!libreJuego(g)) { pedirPro(`El juego <b>${g.e} ${g.t}</b> y todos los demás juegos de aprendizaje se desbloquean con PRO.`); return; }
+  JG = { g, k, ed: edadDe(k), i: 0, ok: 0, n: 10, q: null, bloq: false };
+  $("#gTitle").textContent = `${g.e} ${g.t}`;
+  $("#game").classList.add("on"); document.body.style.overflow = "hidden"; sonClick();
+  pregunta();
+}
+function cerrarJuego() {
+  JG = null; $("#game").classList.remove("on"); document.body.style.overflow = "";
+  try { speechSynthesis.cancel(); } catch (e) {}
+  render();
+}
+$("#gClose").onclick = cerrarJuego;
+function pregunta() {
+  let q = JG.g.gen(JG.ed);
+  if (JG.q && JG.q.voz === q.voz) q = JG.g.gen(JG.ed); // evita repetir la misma seguida
+  JG.q = q; JG.bloq = false;
+  $("#gProg").style.width = (JG.i / JG.n * 100) + "%"; $("#gCount").textContent = `${JG.i + 1}/${JG.n}`;
+  $("#gBody").innerHTML = `<div class="gq"><div class="gvis ${q.cnt ? "cnt" : ""}">${q.vis}</div><p class="gtxt">${q.txt}</p>${VOZ.ok && S.ajustes.vozJuegos ? `<button class="gsay" type="button" id="gSay">🔊 Escuchar otra vez</button>` : ""}</div>
+    <div class="gops ${q.cols === 3 ? "c3" : q.cols === 5 ? "c5" : ""}">${q.ops.map(o => `<button class="gop ${q.txtOps ? "txt" : ""}" type="button" data-v="${esc(o.v)}">${o.h}</button>`).join("")}</div>`;
+  const say = $("#gSay"); if (say) say.onclick = () => hablarJ(q.voz);
+  $("#gBody").querySelectorAll("[data-v]").forEach(b => b.onclick = () => responder(b));
+  hablarJ(q.voz);
+}
+function responder(b) {
+  if (!JG || JG.bloq) return; JG.bloq = true;
+  const bien = b.dataset.v === String(JG.q.ok);
+  if (bien) { JG.ok++; b.classList.add("ok"); sonExito(); vibrar(20); hablarJ(pick(["¡Muy bien!", "¡Excelente!", "¡Correcto!", "¡Genial!", "¡Súper!"])); }
+  else {
+    b.classList.add("no"); sonError(); vibrar([40, 30, 40]);
+    const c = [...$("#gBody").querySelectorAll("[data-v]")].find(x => x.dataset.v === String(JG.q.ok)); if (c) c.classList.add("ok");
+    hablarJ("¡Casi! Esta era la respuesta");
+  }
+  setTimeout(() => { if (!JG) return; JG.i++; if (JG.i >= JG.n) finJuego(); else pregunta(); }, bien ? 1000 : 1900);
+}
+function finJuego() {
+  const { g, k, ok, n } = JG;
+  k.juegos = (k.juegos || 0) + 1;
+  k.mejorJuego = k.mejorJuego || {};
+  const record = k.mejorJuego[g.id] === undefined || ok > k.mejorJuego[g.id];
+  k.mejorJuego[g.id] = Math.max(ok, k.mejorJuego[g.id] || 0);
+  if (ok === n) k.perfJuego = (k.perfJuego || 0) + 1;
+  guardar();
+  $("#gProg").style.width = "100%"; $("#gCount").textContent = `${n}/${n}`;
+  const tro = ok >= 9 ? 3 : ok >= 6 ? 2 : ok >= 3 ? 1 : 0;
+  const tit = ok === n ? "¡Perfecto!" : ok >= 7 ? "¡Muy bien!" : ok >= 4 ? "¡Buen trabajo!" : "¡Sigue practicando!";
+  $("#gBody").innerHTML = `<div class="gend"><div class="big">${ok === n ? "🏆" : ok >= 7 ? "🎉" : ok >= 4 ? "👏" : "💪"}</div><h3>${tit}</h3>
+    <p class="sc">${esc(k.nombre)}, acertaste <b style="color:var(--gold)">${ok} de ${n}</b>${record && k.juegos > 1 ? " · ¡Nuevo récord!" : ""}</p>
+    <div class="tro">${"🏆".repeat(tro)}${'<span style="opacity:.25">🏆</span>'.repeat(3 - tro)}</div>
+    <button class="btn grn wide" type="button" id="gOtra">🔁 Jugar otra vez</button>
+    <button class="btn ghost wide" style="margin-top:10px" type="button" id="gSalir">🎮 Otros juegos</button></div>`;
+  $("#gOtra").onclick = () => abrirJuego(g.id);
+  $("#gSalir").onclick = cerrarJuego;
+  if (ok >= 7) { sonNivel(); confeti(ok === n ? 220 : 120); } else sonExito();
+  hablarJ(`${tit} ${k.nombre}, acertaste ${ok} de ${n}`);
+  revisarLogros(k);
+}
+
 // ================= GUÍA (se activa sola la primera vez) =================
 const VOZ = { ok: "speechSynthesis" in window };
 function hablar(t) {
@@ -1320,6 +1607,7 @@ const GUIAS = {
     { t: "¡Todo listo! 🎉", big: "🚀", p: `Este es el tablero de <b>${esc((kid() || {}).nombre || "tu hijo")}</b>. Te muestro cada parte.` },
     { el: "#hero", t: "Su perfil y nivel", p: "Aquí ve su <b>avatar</b>, su <b>nivel</b> y cuántas <b>estrellas</b> tiene. Cada 100 estrellas ganadas sube de nivel." },
     { el: "#tabMis", t: "🎯 Misiones de hoy", p: "Sus misiones por <b>mañana, tarde y noche</b>. Cuando cumpla una, toca <b>¡Lo hice!</b> y gana sus estrellas con confeti y sonido.", before: () => $("#tabs [data-t=mis]").click() },
+    { el: "#tabs [data-t=jue]", t: "🎮 Juegos para aprender", p: "Juegos <b>según su edad</b>: colores, animales, vocales, números, sílabas, sumas, tablas y más. Leen las preguntas <b>en voz alta</b> para los que aún no saben leer. No dan estrellas: son para aprender jugando y ganar logros." },
     { el: "#tabs [data-t=rew]", t: "🎁 Premios y meta", p: "Aquí ve los premios que tú creaste y <b>cuánto le falta</b>. Puede elegir uno como <b>🚩 su meta</b> de ahorro y verla en su tarjeta. Cuando le alcance, toca <b>Canjear</b>." },
     { el: "#heroChips", t: "🔥 Racha y logros", p: "Cada día que cumple al menos una misión suma a su <b>racha</b>. Los días sin misiones programadas no la rompen." },
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
@@ -1331,7 +1619,8 @@ const GUIAS = {
     { t: "Modo papás 👨‍👩‍👧", big: "🔓", p: "Aquí controlas todo. Te muestro lo principal." },
     { el: "#ppPend", t: "🔔 Por revisar", p: "Aquí apruebas las misiones que marcaron tus hijos y marcas los premios que ya les entregaste." },
     { el: "#ppRep", t: "📊 Reporte de la semana", p: "Mira cuántas misiones cumplió cada hijo en los últimos 7 días, las estrellas ganadas y gastadas y su racha. Envíalo por <b>WhatsApp</b> a la familia." },
-    { el: "#ppMis", t: "🎯 Misiones", p: "Crea, edita o borra misiones. Elige <b>qué días</b> aplica cada una (por ejemplo, la tarea solo de lunes a viernes). Usa <b>💡 Sugeridas</b> para agregarlas en un toque." },
+    { el: "#ppKids", t: "👧 Hijos y edad", p: "Aquí agregas a tus hijos y pones su <b>edad</b>. Con la edad la app elige sus <b>juegos</b> y las <b>misiones sugeridas</b> que sí puede hacer." },
+    { el: "#ppMis", t: "🎯 Misiones", p: "Crea, edita o borra misiones. Elige <b>qué días</b> aplica cada una (por ejemplo, la tarea solo de lunes a viernes). Usa <b>💡 Sugeridas</b>: te mostramos las que sirven para la edad de tus hijos." },
     { el: "#ppRew", t: "🎁 Premios", p: "Define los premios reales y cuántas estrellas cuestan." },
     { el: "#ppAjustes", t: "⚙️ Ajustes", p: "Activa <b>Aprobar misiones</b> si quieres revisar antes de sumar estrellas. También cambias el PIN y haces copias de seguridad." },
     { el: "#ppClose", t: "🔓 Salir", p: "Al terminar, toca <b>Salir</b> para que tus hijos no puedan cambiar nada." },
@@ -1390,6 +1679,7 @@ function ayudaProximo() {
       <div><span>🎯</span>Tú creas las misiones del día y eliges qué días aplica cada una</div>
       <div><span>⭐</span>Tus hijos marcan "¡Lo hice!", ganan estrellas, suben de nivel y hacen rachas 🔥</div>
       <div><span>🎁</span>Cambian sus estrellas por premios que tú eliges y pueden ponerse una meta 🚩</div>
+      <div><span>🎮</span>Juegos de aprendizaje según su edad: colores, vocales, números, sílabas, sumas, tablas y más</div>
       <div><span>📊</span>Recibes un reporte semanal de cada hijo</div>
     </div>
     <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de $${fmt(CFG.PRECIO_PRO)}. Funciona sin internet y se instala en el celular.</p>
