@@ -76,8 +76,8 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 @keyframes bump{30%{transform:scale(1.25)}}
 
 /* ===== Pestañas ===== */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 12px;padding:5px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
-.tabs button{border:0;background:none;color:var(--low);font-weight:900;font-size:12.5px;padding:8px 2px;border-radius:14px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3px;margin:16px 0 12px;padding:5px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--low);font-weight:900;font-size:11.5px;padding:8px 1px;border-radius:14px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
 .tabs button span{font-size:20px}
 .tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(139,92,246,.35)}
 
@@ -176,6 +176,36 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .rbars .col i.full{background:linear-gradient(180deg,#34d399,#10b981)}
 .rnote{margin:10px 0 0;font-size:12.5px;font-weight:800;color:var(--mid)}
 
+/* ===== Videos ===== */
+.vsearch{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);margin-bottom:10px}
+.vsearch input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:700;padding:13px 0;outline:none;font-family:inherit}
+.vchips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.vchips::-webkit-scrollbar{display:none}
+.vchips button{flex:none;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--mid);font-weight:900;font-size:13px;white-space:nowrap}
+.vchips button.on{border-color:var(--pink);color:#fff;background:rgba(244,114,182,.22)}
+.vhint{margin:2px 4px 0;font-size:12.5px;font-weight:800;color:var(--low)}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vrow::-webkit-scrollbar{display:none}
+@media(min-width:600px){.vrow{grid-auto-columns:44%}}
+.vgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.vgrid{grid-template-columns:1fr 1fr}}
+.vcard{scroll-snap-align:start;border-radius:18px;background:var(--card);border:1px solid var(--line2);overflow:hidden;cursor:pointer;padding-bottom:10px}
+.vcard:active{transform:scale(.98)}
+.vimg{position:relative;aspect-ratio:16/9;background:#000}
+.vimg img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(239,68,68,.92);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.vfav{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:17px;display:grid;place-items:center}
+.vcard b{display:block;font-size:14.5px;line-height:1.25;margin:9px 11px 0}
+.vcard small{display:block;font-size:12px;font-weight:800;color:var(--low);margin:3px 11px 0}
+.vnote{margin:16px 4px 0;font-size:11.5px;font-weight:700;color:var(--low);text-align:center}
+.vplayer{position:fixed;inset:0;z-index:55;background:#06051a;display:none;overflow-y:auto}
+.vplayer.on{display:block}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;width:100%;max-width:900px;margin:0 auto}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vinfo{max-width:900px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+.vinfo h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:20px;margin:0}
+.vinfo p{margin:4px 0 12px;color:var(--low);font-weight:800;font-size:13px}
+
 /* ===== Edad ===== */
 .edades{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .edades button{padding:10px 0;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--mid);font-weight:900;font-size:15px}
@@ -220,6 +250,14 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .gop.no{border-color:#f87171;background:rgba(248,113,113,.22);animation:shake .4s}
 .gop .dot{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.35)}
 .gop svg{width:64px;height:64px}
+.gops.mem{gap:8px}
+.gop.carta{min-height:78px;font-size:38px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);border-color:rgba(255,255,255,.3)}
+.gop.carta span{visibility:hidden}
+.gop.carta::before{content:"⭐";position:absolute;font-size:26px;opacity:.7}
+.gop.carta{position:relative}
+.gop.carta.abierta,.gop.carta.ok{background:var(--card)}
+.gop.carta.abierta span,.gop.carta.ok span{visibility:visible}
+.gop.carta.abierta::before,.gop.carta.ok::before{content:none}
 .gend{text-align:center}
 .gend .big{font-size:84px;line-height:1}
 .gend h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:28px;margin:10px 0 4px}
@@ -433,12 +471,14 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="tabs" id="tabs">
     <button type="button" data-t="mis" class="on"><span>🎯</span>Misiones</button>
     <button type="button" data-t="jue"><span>🎮</span>Juegos</button>
+    <button type="button" data-t="vid"><span>📺</span>Videos</button>
     <button type="button" data-t="rew"><span>🎁</span>Premios</button>
     <button type="button" data-t="log"><span>🏅</span>Logros</button>
   </div>
   <div id="tabMis"></div>
   <div id="tabRew" class="hidden"></div>
   <div id="tabJue" class="hidden"></div>
+  <div id="tabVid" class="hidden"></div>
   <div id="tabLog" class="hidden"></div>
   <div class="planbar" id="planBar">
     <div><b id="planBarT">Plan Gratis</b><span id="planBarS">1 hijo · 3 misiones · 2 premios</span></div>
@@ -452,7 +492,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
   <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
   <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
-  <p class="dlf-desc"><b>DL KIDS</b> convierte las tareas de tus hijos en <b>misiones</b>: ganan <b>estrellas</b>, suben de <b>nivel</b> y las cambian por <b>premios</b> que tú eliges. Con <b>juegos de aprendizaje según la edad</b> (vocales, números, sílabas, sumas, tablas y más), <b>rachas</b> de días seguidos, <b>logros</b> para desbloquear, <b>meta de ahorro</b>, misiones por día de la semana, <b>reporte semanal</b> para papás, modo papás protegido con PIN, varios hijos y efectos de celebración que los motivan cada día.</p>
+  <p class="dlf-desc"><b>DL KIDS</b> convierte las tareas de tus hijos en <b>misiones</b>: ganan <b>estrellas</b>, suben de <b>nivel</b> y las cambian por <b>premios</b> que tú eliges. Con <b>juegos de aprendizaje según la edad</b> (vocales, números, sílabas, sumas, tablas, inglés, la hora y más), <b>videos infantiles</b> por categorías (canciones, cuentos, vocales, abecedario y más), <b>rachas</b> de días seguidos, <b>logros</b> para desbloquear, <b>meta de ahorro</b>, misiones por día de la semana, <b>reporte semanal</b> para papás, modo papás protegido con PIN, varios hijos y efectos de celebración que los motivan cada día.</p>
   <div class="dlf-btns">
     <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20KIDS.%20Necesito%20ayuda%20con%20DL%20KIDS" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
     <button type="button" id="fPlans">👑 Planes y precios</button>
@@ -462,8 +502,17 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.2 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.3 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
+
+<!-- Reproductor de videos -->
+<section class="vplayer" id="vplayer">
+  <div class="ghead"><button class="hpill" id="vClose" type="button" aria-label="Cerrar video">✕</button><div class="gt">📺 Videos</div></div>
+  <div class="vframe" id="vFrame"></div>
+  <div class="vinfo"><h3 id="vTitle"></h3><p id="vCh"></p>
+    <a class="btn ghost wide" id="vYT" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener">▶️ ¿No carga? Ábrelo en YouTube</a>
+    <div id="vMas"></div></div>
+</section>
 
 <!-- Juego de aprendizaje -->
 <section class="game" id="game">
@@ -600,7 +649,7 @@ function nuevoEstado() {
     canjes: [],                        // premios canjeados {id,kid,title,icon,cost,ts,entregado}
     hist: [],                          // {ts,kid,txt,d}
     dias: {},                          // dias[kidId]["AAAA-MM-DD"] = {h: hechas, t: total, p: perfecto}
-    ajustes: { aprobar: false, sonido: true, voz: true, vozJuegos: true },
+    ajustes: { aprobar: false, sonido: true, voz: true, vozJuegos: true, videos: true },
     pro: null                          // {codigo, ts, check}
   };
 }
@@ -895,7 +944,9 @@ function render() {
       <div class="hchips" id="heroChips"><span class="chip ${ra ? "" : "off"}">🔥 ${ra ? `${ra} ${ra === 1 ? "día" : "días"} seguidos` : "Empieza tu racha"}</span><span class="chip off" style="color:#fde68a">🏅 ${nLog}/${LOGROS.length}</span></div></div></div>
     <div class="bank" id="bank"><div><span>Mis estrellas</span><br><b id="bankN">⭐ ${fmt(k.stars)}</b></div><div class="today">Hoy ganaste<br>+${fmt(hoyGanadas)} ⭐</div></div>
     ${meta ? `<div class="metaBox" id="metaBox"><div class="mh">🚩<span>Mi meta: ${esc(meta.icon + " " + meta.title)}</span>${fmt(Math.min(k.stars || 0, meta.cost))}/${fmt(meta.cost)} ⭐</div><div class="bar"><i style="width:${mp}%"></i></div><small>${mf > 0 ? `Te faltan <b>${fmt(mf)} ⭐</b>. ¡Sigue ahorrando!` : "🎉 ¡Ya la lograste! Ve a 🎁 Premios para canjearla."}</small></div>` : ""}`;
-  renderMisiones(k); renderPremios(k); renderLogros(k); renderJuegos(k);
+  renderMisiones(k); renderPremios(k); renderLogros(k); renderJuegos(k); if (!$("#vq") || document.activeElement !== $("#vq")) renderVideos(k);
+  $("#tabs [data-t=vid]").classList.toggle("hidden", !S.ajustes.videos);
+  if (!S.ajustes.videos && tab === "vid") $("#tabs [data-t=mis]").click();
   // Plan
   const pro = esPro();
   $("#planBarT").textContent = pro ? "👑 DL KIDS PRO" : "Plan Gratis";
@@ -1006,7 +1057,7 @@ $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if (!b) return;
   tab = b.dataset.t; sonClick();
   $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-  [["mis", "#tabMis"], ["jue", "#tabJue"], ["rew", "#tabRew"], ["log", "#tabLog"]].forEach(([t, id]) => $(id).classList.toggle("hidden", tab !== t));
+  [["mis", "#tabMis"], ["jue", "#tabJue"], ["vid", "#tabVid"], ["rew", "#tabRew"], ["log", "#tabLog"]].forEach(([t, id]) => $(id).classList.toggle("hidden", tab !== t));
 });
 
 // ================= PRIMER USO =================
@@ -1093,6 +1144,7 @@ function renderPP() {
     <label class="sw"><span>Aprobar misiones<small>El niño marca "¡Lo hice!" y tú la apruebas antes de sumar estrellas</small></span><span class="tg"><input type="checkbox" id="swApr" ${S.ajustes.aprobar ? "checked" : ""}><i></i></span></label>
     <label class="sw"><span>Sonidos de celebración</span><span class="tg"><input type="checkbox" id="swSon" ${S.ajustes.sonido ? "checked" : ""}><i></i></span></label>
     <label class="sw"><span>Voz en la guía</span><span class="tg"><input type="checkbox" id="swVoz" ${S.ajustes.voz ? "checked" : ""}><i></i></span></label>
+    <label class="sw"><span>Videos para niños<small>Muestra la pestaña 📺 Videos con canciones, cuentos y más de YouTube</small></span><span class="tg"><input type="checkbox" id="swVid" ${S.ajustes.videos ? "checked" : ""}><i></i></span></label>
     <label class="sw"><span>Voz en los juegos<small>Lee las preguntas en voz alta para los que aún no saben leer</small></span><span class="tg"><input type="checkbox" id="swVozJ" ${S.ajustes.vozJuegos ? "checked" : ""}><i></i></span></label>
     <div class="grid2" style="margin-top:12px">
       <button class="btn ghost" id="nuevoDia">🌅 Nuevo día</button>
@@ -1130,6 +1182,7 @@ function renderPP() {
   $("#swSon").onchange = e => { S.ajustes.sonido = e.target.checked; guardar(); if (e.target.checked) sonExito(); };
   $("#swVoz").onchange = e => { S.ajustes.voz = e.target.checked; guardar(); };
   $("#swVozJ").onchange = e => { S.ajustes.vozJuegos = e.target.checked; guardar(); };
+  $("#swVid").onchange = e => { S.ajustes.videos = e.target.checked; guardar(); toast(e.target.checked ? "📺 Videos activados" : "Videos ocultos para los niños"); };
   $("#nuevoDia").onclick = async () => { if (await preguntar("🌅 Nuevo día", "Las misiones vuelven a quedar sin marcar. Las estrellas acumuladas <b>no se borran</b>.", "Reiniciar misiones")) { S.marcas = {}; S.dia = hoy(); guardar(); renderPP(); toast("🌅 Misiones reiniciadas"); } };
   $("#cambiarPin").onclick = async () => { if (await crearPin()) toast("🔐 PIN cambiado"); };
   $("#respaldo").onclick = descargarRespaldo;
@@ -1503,8 +1556,61 @@ const JUEGOS = [
   { id: "ortografia", e: "✍️", t: "Ortografía", d: "¿Cuál está bien escrita?", min: 9, max: 12, free: true, gen: () => {
     const [bien, mal, e] = pick(ORTO), ops = mezclar([bien, mal]);
     return { voz: "¿Cuál palabra está bien escrita?", txt: "¿Cuál está <b>bien escrita</b>?", vis: e, ok: bien, cols: 2, ops: ops.map(x => ({ v: x, h: x })), txtOps: true };
+  } }  ,
+  { id: "cuerpo", e: "👃", t: "Mi cuerpo", d: "Toca la parte del cuerpo", min: 2, max: 5, gen: ed => {
+    const P = [["el ojo", "👁️"], ["la oreja", "👂"], ["la nariz", "👃"], ["la boca", "👄"], ["la mano", "✋"], ["el pie", "🦶"], ["el diente", "🦷"], ["el brazo", "💪"], ["la pierna", "🦵"], ["la lengua", "👅"]];
+    const ops = opciones(pick(P), P, ed < 4 ? 3 : 4), ok = pick(ops);
+    return { voz: `Toca ${ok[0]}`, txt: `Toca <b>${ok[0].replace(/^(el|la) /, "").toUpperCase()}</b>`, vis: "🧒", ok: ok[1], cols: ops.length === 3 ? 3 : 2, ops: ops.map(a => ({ v: a[1], h: `<span style="font-size:54px">${a[1]}</span>` })) };
+  } },
+  { id: "tamanos", e: "🐘", t: "Grande y pequeño", d: "¿Cuál es el más grande?", min: 2, max: 4, gen: () => {
+    const e = pick(["🐶", "🍎", "⭐", "🚗", "🐱", "🎈", "🐻", "🌸"]), grande = Math.random() < .5, t = mezclar([["s", 30], ["m", 50], ["l", 76]]);
+    return { voz: `Toca el más ${grande ? "grande" : "pequeño"}`, txt: `Toca el más <b>${grande ? "GRANDE" : "PEQUEÑO"}</b>`, vis: grande ? "🐘" : "🐭", ok: grande ? "l" : "s", cols: 3, ops: t.map(([v, px]) => ({ v, h: `<span style="font-size:${px}px;line-height:1">${e}</span>` })) };
+  } },
+  { id: "secuencias", e: "🔁", t: "¿Qué sigue?", d: "Completa la serie", min: 4, max: 8, gen: ed => {
+    const set = mezclar(["🍎", "🍌", "🍇", "⭐", "🌙", "☀️", "🔴", "🔵", "🟢", "🐶", "🐱", "🐰"]), [a, b, c] = set;
+    const patrones = ed < 6 ? [[a, b], [a, a, b]] : [[a, b], [a, a, b], [a, b, c], [a, b, b], [a, b, c, c]];
+    const p = pick(patrones), serie = Array.from({ length: p.length * 2 + 1 }, (_, i) => p[i % p.length]), ok = serie.pop();
+    const ops = opciones(ok, [a, b, c, set[3]], 3);
+    return { voz: "¿Qué sigue en la serie?", txt: "¿Qué sigue?", vis: `<span style="font-size:38px;letter-spacing:2px">${serie.join("")}<span style="color:var(--gold)">❓</span></span>`, ok, cols: 3, ops: ops.map(x => ({ v: x, h: `<span style="font-size:48px">${x}</span>` })) };
+  } },
+  { id: "memoria", e: "🃏", t: "Memoria", d: "Encuentra las parejas", min: 3, max: 12, memoria: true },
+  { id: "ingles", e: "🇺🇸", t: "Inglés", d: "¿Cómo se dice en inglés?", min: 5, max: 12, gen: ed => {
+    const W = [["perro", "dog", "🐶"], ["gato", "cat", "🐱"], ["casa", "house", "🏠"], ["sol", "sun", "☀️"], ["manzana", "apple", "🍎"], ["libro", "book", "📖"], ["carro", "car", "🚗"], ["pez", "fish", "🐟"], ["pájaro", "bird", "🐦"], ["agua", "water", "💧"], ["leche", "milk", "🥛"], ["árbol", "tree", "🌳"], ["luna", "moon", "🌙"], ["estrella", "star", "⭐"], ["flor", "flower", "🌸"], ["pelota", "ball", "⚽"], ["rojo", "red", "🔴"], ["azul", "blue", "🔵"], ["verde", "green", "🟢"], ["amarillo", "yellow", "🟡"], ["uno", "one", "1️⃣"], ["dos", "two", "2️⃣"], ["tres", "three", "3️⃣"], ["mamá", "mom", "👩"], ["papá", "dad", "👨"], ["escuela", "school", "🏫"], ["mano", "hand", "✋"], ["comida", "food", "🍽️"], ["lluvia", "rain", "🌧️"], ["caballo", "horse", "🐴"]];
+    const ops = opciones(pick(W), W, ed < 7 ? 3 : 4), ok = pick(ops);
+    return { voz: `¿Cómo se dice ${ok[0]} en inglés?`, txt: `¿Cómo se dice <b>${ok[0].toUpperCase()}</b> en inglés?`, vis: ok[2], ok: ok[1], en: ok[1], cols: ops.length === 3 ? 3 : 2, ops: ops.map(w => ({ v: w[1], h: w[1] })), txtOps: true };
+  } },
+  { id: "hora", e: "🕒", t: "La hora", d: "¿Qué hora marca el reloj?", min: 7, max: 12, gen: ed => {
+    const h = entre(1, 12), mins = ed < 9 ? [0, 30] : [0, 15, 30, 45], m = pick(mins), f = (hh, mm) => `${hh}:${String(mm).padStart(2, "0")}`;
+    const ok = f(h, m), cand = new Set([ok]);
+    while (cand.size < 4) cand.add(Math.random() < .5 ? f(h, pick(mins.concat([0, 30]))) : f(pick([h % 12 + 1, (h + 10) % 12 + 1, entre(1, 12)]), pick(mins)));
+    const ah = ((h % 12) + m / 60) * 30, am = m * 6;
+    const num = Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * 30 * Math.PI / 180; return `<text x="${50 + 36 * Math.sin(a)}" y="${54 + 36 * -Math.cos(a)}" font-size="10" font-weight="800" text-anchor="middle" fill="#1b1650">${i + 1}</text>`; }).join("");
+    const svg = `<svg viewBox="0 0 100 100" style="width:170px;height:170px"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#8b5cf6" stroke-width="4"/>${num}<line x1="50" y1="50" x2="50" y2="26" stroke="#1b1650" stroke-width="5" stroke-linecap="round" transform="rotate(${ah} 50 50)"/><line x1="50" y1="50" x2="50" y2="14" stroke="#ec4899" stroke-width="3" stroke-linecap="round" transform="rotate(${am} 50 50)"/><circle cx="50" cy="50" r="4" fill="#1b1650"/></svg>`;
+    return { voz: "¿Qué hora marca el reloj?", txt: "¿Qué hora marca el reloj?", vis: svg, ok, cols: 2, ops: mezclar([...cand]).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "dinero", e: "💵", t: "El dinero", d: "Compra y cuenta el cambio", min: 7, max: 12, gen: ed => {
+    const paso = ed < 9 ? 500 : 100, tengo = ed < 9 ? pick([2000, 5000, 10000]) : pick([5000, 10000, 20000, 50000]);
+    const [cosa, e] = pick([["un helado", "🍦"], ["un jugo", "🧃"], ["una galleta", "🍪"], ["un lápiz", "✏️"], ["un cuaderno", "📒"], ["una empanada", "🥟"], ["un chocolate", "🍫"], ["un juguete", "🧸"]]);
+    const precio = entre(1, Math.floor((tengo - paso) / paso)) * paso, ok = tengo - precio, $$ = n => "$" + fmt(n);
+    return { voz: `Tienes ${fmt(tengo)} pesos. Compras ${cosa} de ${fmt(precio)} pesos. ¿Cuánto te sobra?`, txt: `Tienes <b>${$$(tengo)}</b>. Compras ${cosa} de <b>${$$(precio)}</b>. ¿Cuánto te sobra?`, vis: `${e}💰`, ok, cols: 2, ops: cercanos(ok / paso, 4, [5, -5]).map(x => x * paso).map(x => ({ v: x, h: `<span style="font-size:26px">${$$(x)}</span>` })) };
+  } },
+  { id: "fracciones", e: "🍕", t: "Fracciones", d: "¿Qué parte está pintada?", min: 9, max: 12, gen: () => {
+    const n = pick([2, 3, 4, 5, 6, 8]), k = entre(1, n - 1), ok = `${k}/${n}`;
+    let path = "";
+    for (let i = 0; i < n; i++) {
+      const a1 = i / n * 2 * Math.PI - Math.PI / 2, a2 = (i + 1) / n * 2 * Math.PI - Math.PI / 2;
+      path += `<path d="M50 50 L${50 + 45 * Math.cos(a1)} ${50 + 45 * Math.sin(a1)} A45 45 0 0 1 ${50 + 45 * Math.cos(a2)} ${50 + 45 * Math.sin(a2)} Z" fill="${i < k ? "#fbbf24" : "#2a2766"}" stroke="#fff" stroke-width="2"/>`;
+    }
+    const cand = new Set([ok]); while (cand.size < 4) { const nn = pick([n, n, 2, 3, 4, 6, 8]), kk = entre(1, nn - 1); cand.add(`${kk}/${nn}`); if (cand.size < 4 && n - k !== k) cand.add(`${n - k}/${n}`); }
+    return { voz: "¿Qué fracción de la pizza está pintada de amarillo?", txt: "¿Qué parte está pintada de <b>amarillo</b>?", vis: `<svg viewBox="0 0 100 100" style="width:160px;height:160px">${path}</svg>`, ok, cols: 2, ops: mezclar([ok].concat(mezclar([...cand].filter(x => x !== ok)).slice(0, 3))).map(x => ({ v: x, h: x })) };
+  } },
+  { id: "colombia", e: "🇨🇴", t: "Mi Colombia", d: "Capitales de los departamentos", min: 9, max: 12, gen: () => {
+    const D = [["Antioquia", "Medellín"], ["Atlántico", "Barranquilla"], ["Bolívar", "Cartagena"], ["Boyacá", "Tunja"], ["Caldas", "Manizales"], ["Caquetá", "Florencia"], ["Cauca", "Popayán"], ["Cesar", "Valledupar"], ["Córdoba", "Montería"], ["Cundinamarca", "Bogotá"], ["Chocó", "Quibdó"], ["Huila", "Neiva"], ["La Guajira", "Riohacha"], ["Magdalena", "Santa Marta"], ["Meta", "Villavicencio"], ["Nariño", "Pasto"], ["Norte de Santander", "Cúcuta"], ["Quindío", "Armenia"], ["Risaralda", "Pereira"], ["Santander", "Bucaramanga"], ["Sucre", "Sincelejo"], ["Tolima", "Ibagué"], ["Valle del Cauca", "Cali"], ["Arauca", "Arauca"], ["Casanare", "Yopal"], ["Putumayo", "Mocoa"], ["San Andrés", "San Andrés"], ["Amazonas", "Leticia"], ["Guainía", "Inírida"], ["Guaviare", "San José del Guaviare"], ["Vaupés", "Mitú"], ["Vichada", "Puerto Carreño"]];
+    const [dep, cap] = pick(D), ops = opciones(cap, D.map(x => x[1]), 3);
+    return { voz: `¿Cuál es la capital de ${dep}?`, txt: `¿Cuál es la capital de <b>${dep}</b>?`, vis: "🗺️", ok: cap, cols: 3, ops: ops.map(x => ({ v: x, h: x })), txtOps: true };
   } }
 ];
+
 const juegosEdad = e => JUEGOS.filter(g => e >= g.min && e <= g.max);
 const libreJuego = g => esPro() || g.free;
 
@@ -1514,6 +1620,35 @@ function hablarJ(t) {
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-CO"; u.rate = .95; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {}
 }
 const sonError = () => tono([330, 247], "sawtooth", .14);
+// Pronuncia la palabra en inglés al acertar
+function hablarEn(w) {
+  if (!VOZ.ok || !S.ajustes.vozJuegos) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`${w}`); u.lang = "en-US"; u.rate = .85; speechSynthesis.speak(u); } catch (e) {}
+}
+// Juego de memoria: voltear cartas y encontrar parejas. Puntaje sobre 10 según los intentos.
+function memoria() {
+  const ed = JG.ed, pares = ed < 5 ? 3 : ed < 7 ? 4 : ed < 9 ? 6 : 8;
+  const caras = mezclar(["🐶", "🐱", "🦁", "🐸", "🐵", "🦄", "🐼", "🐧", "🍎", "🍓", "🚀", "⚽", "🌈", "🎈", "🐢", "🦋"]).slice(0, pares);
+  const cartas = mezclar(caras.concat(caras));
+  const M = { abiertas: [], hechas: 0, intentos: 0 };
+  const cols = pares <= 3 ? 3 : 4;
+  $("#gProg").style.width = "0%"; $("#gCount").textContent = `0/${pares}`;
+  $("#gBody").innerHTML = `<div class="gq"><p class="gtxt">Encuentra las <b>parejas</b></p></div>
+    <div class="gops mem" style="grid-template-columns:repeat(${cols},1fr)">${cartas.map((c, i) => `<button class="gop carta" type="button" data-i="${i}"><span>${c}</span></button>`).join("")}</div>`;
+  hablarJ("Encuentra las parejas. Toca dos cartas iguales");
+  $("#gBody").querySelectorAll(".carta").forEach(b => b.onclick = () => {
+    if (!JG || M.abiertas.length >= 2 || b.classList.contains("abierta")) return;
+    b.classList.add("abierta"); sonClick(); M.abiertas.push(b);
+    if (M.abiertas.length < 2) return;
+    M.intentos++;
+    const [x, y] = M.abiertas;
+    if (cartas[x.dataset.i] === cartas[y.dataset.i]) {
+      M.hechas++; M.abiertas = []; x.classList.add("ok"); y.classList.add("ok"); sonExito(); vibrar(20);
+      $("#gProg").style.width = (M.hechas / pares * 100) + "%"; $("#gCount").textContent = `${M.hechas}/${pares}`;
+      if (M.hechas === pares) { JG.ok = Math.max(1, Math.min(10, 10 - Math.max(0, M.intentos - pares - Math.floor(pares / 2)))); setTimeout(() => { if (JG) finJuego(); }, 900); }
+    } else setTimeout(() => { x.classList.remove("abierta"); y.classList.remove("abierta"); M.abiertas = []; }, 850);
+  });
+}
 
 function renderJuegos(k) {
   const e = edadDe(k);
@@ -1536,7 +1671,7 @@ function abrirJuego(id) {
   JG = { g, k, ed: edadDe(k), i: 0, ok: 0, n: 10, q: null, bloq: false };
   $("#gTitle").textContent = `${g.e} ${g.t}`;
   $("#game").classList.add("on"); document.body.style.overflow = "hidden"; sonClick();
-  pregunta();
+  if (g.memoria) memoria(); else pregunta();
 }
 function cerrarJuego() {
   JG = null; $("#game").classList.remove("on"); document.body.style.overflow = "";
@@ -1558,7 +1693,7 @@ function pregunta() {
 function responder(b) {
   if (!JG || JG.bloq) return; JG.bloq = true;
   const bien = b.dataset.v === String(JG.q.ok);
-  if (bien) { JG.ok++; b.classList.add("ok"); sonExito(); vibrar(20); hablarJ(pick(["¡Muy bien!", "¡Excelente!", "¡Correcto!", "¡Genial!", "¡Súper!"])); }
+  if (bien) { JG.ok++; b.classList.add("ok"); sonExito(); vibrar(20); if (JG.q.en) hablarEn(JG.q.en); else hablarJ(pick(["¡Muy bien!", "¡Excelente!", "¡Correcto!", "¡Genial!", "¡Súper!"])); }
   else {
     b.classList.add("no"); sonError(); vibrar([40, 30, 40]);
     const c = [...$("#gBody").querySelectorAll("[data-v]")].find(x => x.dataset.v === String(JG.q.ok)); if (c) c.classList.add("ok");
@@ -1589,6 +1724,142 @@ function finJuego() {
   revisarLogros(k);
 }
 
+// ================= VIDEOS (YouTube, por categorías; estilo El Arte en Tus Manos) =================
+// Videos de los canales infantiles más vistos. ed: [desde, hasta] años (si no tiene, sirve para todos).
+const VCATS = [
+  { id: "canciones", e: "🎵", t: "Canciones infantiles" },
+  { id: "bailar", e: "💃", t: "A bailar y moverse" },
+  { id: "cuentos", e: "📖", t: "Cuentos infantiles" },
+  { id: "vocales", e: "🅰️", t: "Vocales" },
+  { id: "abc", e: "🔤", t: "Abecedario" },
+  { id: "numeros", e: "🔢", t: "Números y tablas" },
+  { id: "colores", e: "🎨", t: "Colores y figuras" },
+  { id: "animales", e: "🐾", t: "Animales" },
+  { id: "habitos", e: "🪥", t: "Hábitos y rutinas" },
+  { id: "ciencia", e: "🔬", t: "Ciencia y curiosidades" },
+  { id: "dormir", e: "😴", t: "Para dormir" },
+  { id: "ingles", e: "🇺🇸", t: "Inglés" }
+];
+const VIDEOS = [
+  { cat: "canciones", t: "La Vaca Lola", ch: "Toy Cantando", yt: "0dkHZYeIGIk", ed: [2, 7] },
+  { cat: "canciones", t: "La Vaca Lola: sus mejores canciones", ch: "Toy Cantando", yt: "z3Ff7ABA_5Y", ed: [2, 7] },
+  { cat: "canciones", t: "Soy una taza", ch: "El Reino Infantil", yt: "PXNiQA5uut8", ed: [2, 8] },
+  { cat: "canciones", t: "El monstruo de la laguna", ch: "Canticuénticos", yt: "UQW1C8j0FZo", ed: [3, 9] },
+  { cat: "canciones", t: "Los pollitos dicen", ch: "LooLoo Kids", yt: "x9jUoT8T7fE", ed: [2, 6] },
+  { cat: "canciones", t: "Witsy Witsy Araña", ch: "ChiquitinesTV", yt: "_S2D1jFTB70", ed: [2, 6] },
+  { cat: "canciones", t: "Los videos más vistos de Tiburón Bebé", ch: "Pinkfong en español", yt: "TYvpZunxlSU", ed: [2, 7] },
+  { cat: "canciones", t: "Cumpleaños feliz con La Vaca Lola", ch: "Toy Cantando", yt: "Hv7oV-0-Ono" },
+  { cat: "bailar", t: "El baile del sapito", ch: "El Reino Infantil", yt: "lU8JwfzdNyc", ed: [2, 9] },
+  { cat: "bailar", t: "Chuchuwá", ch: "CantaJuego", yt: "8_RWPLfo8Xg", ed: [2, 9] },
+  { cat: "bailar", t: "Cabeza, hombros, rodillas y pies", ch: "El Reino Infantil", yt: "U84Q4-i0Dcs", ed: [2, 7] },
+  { cat: "bailar", t: "A mover el cuerpo con La Vaca Lola", ch: "Toy Cantando", yt: "9_eyK67VUfs", ed: [2, 7] },
+  { cat: "bailar", t: "A mover la cola con La Vaca Lola", ch: "Toy Cantando", yt: "BEfuC9mcp4M", ed: [2, 7] },
+  { cat: "bailar", t: "Bartolito Remix", ch: "La Granja de Zenón", yt: "tH5nLQvF0UY", ed: [2, 8] },
+  { cat: "bailar", t: "El baile del sapito", ch: "Plim Plim", yt: "oDTX-yP52rg", ed: [2, 7] },
+  { cat: "cuentos", t: "Ricitos de Oro y los tres ositos", ch: "Cuentos y Canciones Infantiles", yt: "Ejh0gqh0Rec" },
+  { cat: "cuentos", t: "La liebre y la tortuga", ch: "Cuentos y Canciones Infantiles", yt: "KDfI0dnUfjM" },
+  { cat: "cuentos", t: "Hansel y Gretel", ch: "Cuentos y Canciones Infantiles", yt: "5_axoE163Fw", ed: [4, 12] },
+  { cat: "cuentos", t: "El patito feo", ch: "Cuentos de Hadas Españoles", yt: "2bpbhsrlD3E" },
+  { cat: "cuentos", t: "Caperucita Roja", ch: "Cuentos de Hadas Españoles", yt: "F_TB150AoYs" },
+  { cat: "cuentos", t: "Pulgarcita", ch: "Cuentos de Hadas Españoles", yt: "vY5yB3JCrhg" },
+  { cat: "cuentos", t: "La Bella Durmiente", ch: "Cuentos de Hadas Españoles", yt: "eK5c3w2H8A0" },
+  { cat: "cuentos", t: "Los tres cerditos, Caperucita Roja y la Ratita", ch: "Videocuentos", yt: "DeuRQ8l6nBo" },
+  { cat: "cuentos", t: "Los tres cerditos y el lobo y las siete cabritillas", ch: "Cuentos para dormir", yt: "UiOptLDlvCc" },
+  { cat: "vocales", t: "La ronda de las vocales", ch: "Toy Cantando", yt: "SYY357gVkSg", ed: [2, 7] },
+  { cat: "vocales", t: "La risa de las vocales", ch: "Toy Cantando", yt: "OHUktPPdTaM", ed: [2, 7] },
+  { cat: "vocales", t: "La canción de las vocales", ch: "Lunacreciente", yt: "J3m5WNefmwQ", ed: [2, 7] },
+  { cat: "vocales", t: "Las vocales en el tren de la alegría", ch: "Bichikids", yt: "FwoulzCrwDM", ed: [2, 7] },
+  { cat: "abc", t: "La canción del abecedario de la A a la Z", ch: "Smile and Learn", yt: "KsT289W3ZNc", ed: [3, 8] },
+  { cat: "abc", t: "Aprendiendo el abecedario", ch: "Canción infantil", yt: "5DEXltZz6tU", ed: [3, 8] },
+  { cat: "abc", t: "Este es el ABC", ch: "Canciones infantiles", yt: "w8MD_Uto4NQ", ed: [3, 8] },
+  { cat: "abc", t: "Abecedario en español para niños", ch: "Canciones infantiles", yt: "hoc2vJZjgyQ", ed: [3, 8] },
+  { cat: "numeros", t: "Canción de los números del 1 al 10", ch: "Canciones infantiles", yt: "B5baBAGAgVw", ed: [2, 7] },
+  { cat: "numeros", t: "Los números del 1 al 10 con el Mono Sílabo", ch: "Lunacreciente", yt: "uGgw4yciJMc", ed: [2, 7] },
+  { cat: "numeros", t: "Cantando los números", ch: "Canciones infantiles", yt: "ROT1VYo5lWM", ed: [2, 7] },
+  { cat: "numeros", t: "La tabla del 2 y del 3", ch: "Doremila", yt: "0bK_4C8GcNI", ed: [7, 12] },
+  { cat: "numeros", t: "Tablas de multiplicar con La Vaca Lola", ch: "Toy Cantando", yt: "snYmQfHXHQs", ed: [7, 12] },
+  { cat: "numeros", t: "Tablas de multiplicar cantadas del 2 al 12", ch: "Canciones infantiles", yt: "ecSMePh4Mzw", ed: [7, 12] },
+  { cat: "colores", t: "La canción de los colores", ch: "Smile and Learn", yt: "p8UJLmNMp_w", ed: [2, 7] },
+  { cat: "colores", t: "La canción de los colores", ch: "HeyKids Español", yt: "t99UH7X3DDY", ed: [2, 6] },
+  { cat: "colores", t: "Los números y los colores", ch: "Canciones infantiles", yt: "GW4wPprlReM", ed: [2, 6] },
+  { cat: "colores", t: "Las figuras geométricas", ch: "Barney el Camión", yt: "5rT9-HmeNyI", ed: [2, 7] },
+  { cat: "colores", t: "Las formas geométricas", ch: "Mundo Bita", yt: "NooFRrvZ5vw", ed: [3, 8] },
+  { cat: "colores", t: "Canción de las formas", ch: "Toobys", yt: "bqKDWm7wO3Y", ed: [2, 6] },
+  { cat: "animales", t: "Los sonidos de los animales", ch: "LooLoo Kids Español", yt: "n1ydTCzLSzE", ed: [2, 6] },
+  { cat: "animales", t: "El sonido de los animales", ch: "ChiquitinesTV", yt: "I2RypJ_PkWU", ed: [2, 6] },
+  { cat: "animales", t: "Bartolito", ch: "La Granja de Zenón", yt: "GCGb2A33F5I", ed: [2, 8] },
+  { cat: "animales", t: "60 minutos de La Granja de Zenón", ch: "La Granja de Zenón", yt: "RnrjlRygTLw", ed: [2, 8] },
+  { cat: "animales", t: "Bartolito y sus amigos", ch: "La Granja de Zenón", yt: "s9fNxSW2kNk", ed: [2, 8] },
+  { cat: "habitos", t: "La canción del baño", ch: "Plim Plim", yt: "GHO-wSTtzhU", ed: [2, 7] },
+  { cat: "habitos", t: "Yo me lavo así (lavarse las manos)", ch: "Plim Plim", yt: "CzI8oxqjRIs", ed: [2, 7] },
+  { cat: "habitos", t: "A brillar como el sol", ch: "Plim Plim", yt: "1d8QFWpJbdI", ed: [2, 7] },
+  { cat: "habitos", t: "Vamos a cepillarnos los dientes", ch: "PequeCanciones", yt: "IPjmtuNlJl4", ed: [2, 7] },
+  { cat: "habitos", t: "Vamos a guardar (recoger los juguetes)", ch: "Nene León", yt: "F5El4lwN42c", ed: [2, 6] },
+  { cat: "habitos", t: "A guardar", ch: "Oso Traposo", yt: "tg3ikae2HtM", ed: [2, 6] },
+  { cat: "ciencia", t: "Dinosaurios: curiosidades", ch: "Happy Learning", yt: "rjrEkqlher8", ed: [6, 12] },
+  { cat: "ciencia", t: "Cosas que no sabías del sistema solar", ch: "Happy Learning", yt: "IQmg39Yh-hM", ed: [6, 12] },
+  { cat: "ciencia", t: "Curiosidades del sistema solar", ch: "Happy Learning", yt: "H7_KpWMB2FQ", ed: [7, 12] },
+  { cat: "ciencia", t: "El ciclo del agua", ch: "Happy Learning", yt: "x-Em4JGD8pQ", ed: [6, 12] },
+  { cat: "ciencia", t: "El sistema circulatorio", ch: "Happy Learning", yt: "6jPROzGH-aY", ed: [8, 12] },
+  { cat: "dormir", t: "Estrellita, ¿dónde estás?", ch: "Little Baby Bum", yt: "763b4sNYbnI", ed: [2, 6] },
+  { cat: "dormir", t: "Canción de cuna para ir a dormir", ch: "Little Baby Bum", yt: "WRXxQzdiAjc", ed: [2, 6] },
+  { cat: "dormir", t: "Canciones para dormir", ch: "Little Baby Bum", yt: "K5l-HdmDV-I", ed: [2, 6] },
+  { cat: "dormir", t: "Canción de cuna de Brahms", ch: "Kiiyii", yt: "ZC5jAqKWz_4", ed: [2, 5] },
+  { cat: "ingles", t: "Baby Shark Dance", ch: "Pinkfong", yt: "XqZsoesa55w", ed: [2, 8] },
+  { cat: "ingles", t: "ABC Dance", ch: "Pinkfong", yt: "KcuZzaqhB9Q", ed: [3, 9] },
+  { cat: "ingles", t: "Johny Johny Yes Papa + Wheels on the Bus", ch: "LooLoo Kids", yt: "Yru-yi9YT_M", ed: [2, 7] },
+  { cat: "ingles", t: "Los colores en inglés y español", ch: "Canciones infantiles", yt: "-lguuEOlSow", ed: [3, 9] }
+];
+let vCat = "todos", vBuscar = "";
+const vMini = v => `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
+function vCard(v, k) {
+  const fav = (k.favVid || []).includes(v.yt);
+  return `<div class="vcard" data-yt="${v.yt}" role="button" tabindex="0"><div class="vimg"><img src="${vMini(v)}" alt="" loading="lazy"><span class="vplay">▶</span><button class="vfav ${fav ? "on" : ""}" type="button" data-fav="${v.yt}" aria-label="Favorito">${fav ? "❤️" : "🤍"}</button></div><b>${esc(v.t)}</b><small>${esc(v.ch)}</small></div>`;
+}
+function renderVideos(k) {
+  const box = $("#tabVid"); if (!box) return;
+  const e = edadDe(k), q = vBuscar.trim().toLowerCase();
+  const lista = VIDEOS.filter(v => sirveEdad(v, e)).filter(v => !q || (v.t + " " + v.ch + " " + (VCATS.find(c => c.id === v.cat) || {}).t).toLowerCase().includes(q));
+  const favs = VIDEOS.filter(v => (k.favVid || []).includes(v.yt));
+  const cats = VCATS.filter(c => lista.some(v => v.cat === c.id));
+  let h = `<div class="vsearch"><span>🔍</span><input id="vq" type="search" placeholder="Buscar canciones, cuentos, vocales…" value="${esc(vBuscar)}"></div>
+    <div class="vchips" id="vchips"><button type="button" class="${vCat === "todos" ? "on" : ""}" data-c="todos">⭐ Todos</button>${favs.length ? `<button type="button" class="${vCat === "favs" ? "on" : ""}" data-c="favs">❤️ Favoritos</button>` : ""}${cats.map(c => `<button type="button" class="${vCat === c.id ? "on" : ""}" data-c="${c.id}">${c.e} ${c.t}</button>`).join("")}</div>`;
+  if (e) h += `<p class="vhint">Videos elegidos para ${edadTxt(e)} 👶</p>`;
+  const fila = (titulo, vs, todo) => vs.length ? `<div class="vsec"><div class="sect">${titulo} <small>${vs.length} videos</small></div><div class="${todo ? "vgrid" : "vrow"}">${vs.map(v => vCard(v, k)).join("")}</div></div>` : "";
+  if (vCat === "favs") h += fila("❤️ Mis favoritos", favs, true) || `<div class="empty">Toca 🤍 en un video para guardarlo aquí.</div>`;
+  else if (vCat !== "todos") { const c = VCATS.find(x => x.id === vCat); h += c ? fila(`${c.e} ${c.t}`, lista.filter(v => v.cat === c.id), true) : ""; }
+  else {
+    if (favs.length && !q) h += fila("❤️ Mis favoritos", favs);
+    h += cats.map(c => fila(`${c.e} ${c.t}`, lista.filter(v => v.cat === c.id))).join("") || `<div class="empty">No encontramos videos con “${esc(vBuscar)}”.</div>`;
+  }
+  h += `<p class="vnote">Los videos son de YouTube y de sus canales. Si un video no carga, ábrelo en YouTube.</p>`;
+  box.innerHTML = h;
+  const inp = $("#vq");
+  inp.oninput = () => { vBuscar = inp.value; const pos = inp.selectionStart; renderVideos(k); const n = $("#vq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} };
+  box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { vCat = b.dataset.c; sonClick(); renderVideos(k); });
+  box.querySelectorAll("[data-fav]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    const id = b.dataset.fav; k.favVid = k.favVid || [];
+    k.favVid = k.favVid.includes(id) ? k.favVid.filter(x => x !== id) : [id].concat(k.favVid);
+    guardar(); sonClick(); toast(k.favVid.includes(id) ? "❤️ Guardado en favoritos" : "Quitado de favoritos"); renderVideos(k);
+  });
+  box.querySelectorAll("[data-yt]").forEach(c => c.onclick = () => verVideo(c.dataset.yt));
+}
+function verVideo(yt) {
+  const v = VIDEOS.find(x => x.yt === yt); if (!v) return;
+  const k = kid(); if (k) { k.vistos = (k.vistos || 0) + 1; guardar(); }
+  $("#vTitle").textContent = v.t; $("#vCh").textContent = v.ch;
+  $("#vFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $("#vYT").href = `https://www.youtube.com/watch?v=${v.yt}`;
+  const mas = VIDEOS.filter(x => x.cat === v.cat && x.yt !== v.yt && sirveEdad(x, edadDe(k))).slice(0, 6);
+  $("#vMas").innerHTML = mas.length ? `<div class="sect" style="margin-top:18px">Más de esta categoría</div><div class="vrow">${mas.map(x => vCard(x, k)).join("")}</div>` : "";
+  $("#vMas").querySelectorAll("[data-yt]").forEach(c => c.onclick = () => verVideo(c.dataset.yt));
+  $("#vMas").querySelectorAll("[data-fav]").forEach(b => b.onclick = ev => { ev.stopPropagation(); });
+  $("#vplayer").classList.add("on"); document.body.style.overflow = "hidden"; $("#vplayer").scrollTop = 0;
+}
+function cerrarVideo() { $("#vFrame").innerHTML = ""; $("#vplayer").classList.remove("on"); document.body.style.overflow = ""; if (kid()) renderVideos(kid()); }
+$("#vClose").onclick = cerrarVideo;
+
 // ================= GUÍA (se activa sola la primera vez) =================
 const VOZ = { ok: "speechSynthesis" in window };
 function hablar(t) {
@@ -1607,7 +1878,8 @@ const GUIAS = {
     { t: "¡Todo listo! 🎉", big: "🚀", p: `Este es el tablero de <b>${esc((kid() || {}).nombre || "tu hijo")}</b>. Te muestro cada parte.` },
     { el: "#hero", t: "Su perfil y nivel", p: "Aquí ve su <b>avatar</b>, su <b>nivel</b> y cuántas <b>estrellas</b> tiene. Cada 100 estrellas ganadas sube de nivel." },
     { el: "#tabMis", t: "🎯 Misiones de hoy", p: "Sus misiones por <b>mañana, tarde y noche</b>. Cuando cumpla una, toca <b>¡Lo hice!</b> y gana sus estrellas con confeti y sonido.", before: () => $("#tabs [data-t=mis]").click() },
-    { el: "#tabs [data-t=jue]", t: "🎮 Juegos para aprender", p: "Juegos <b>según su edad</b>: colores, animales, vocales, números, sílabas, sumas, tablas y más. Leen las preguntas <b>en voz alta</b> para los que aún no saben leer. No dan estrellas: son para aprender jugando y ganar logros." },
+    { el: "#tabs [data-t=jue]", t: "🎮 Juegos para aprender", p: "Juegos <b>según su edad</b>: colores, animales, vocales, números, sílabas, sumas, tablas y más. Ahora con memoria, ¿qué sigue?, inglés, la hora, el dinero, fracciones y capitales de Colombia. Leen las preguntas <b>en voz alta</b> para los que aún no saben leer. No dan estrellas: son para aprender jugando y ganar logros." },
+    { el: "#tabs [data-t=vid]", t: "📺 Videos", p: "Canciones infantiles, cuentos, vocales, abecedario, números, colores, animales, hábitos, ciencia, canciones para dormir e inglés. Son videos de los canales infantiles <b>más vistos de YouTube</b>, elegidos según su edad. Puede guardar sus favoritos con ❤️." },
     { el: "#tabs [data-t=rew]", t: "🎁 Premios y meta", p: "Aquí ve los premios que tú creaste y <b>cuánto le falta</b>. Puede elegir uno como <b>🚩 su meta</b> de ahorro y verla en su tarjeta. Cuando le alcance, toca <b>Canjear</b>." },
     { el: "#heroChips", t: "🔥 Racha y logros", p: "Cada día que cumple al menos una misión suma a su <b>racha</b>. Los días sin misiones programadas no la rompen." },
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
@@ -1679,7 +1951,8 @@ function ayudaProximo() {
       <div><span>🎯</span>Tú creas las misiones del día y eliges qué días aplica cada una</div>
       <div><span>⭐</span>Tus hijos marcan "¡Lo hice!", ganan estrellas, suben de nivel y hacen rachas 🔥</div>
       <div><span>🎁</span>Cambian sus estrellas por premios que tú eliges y pueden ponerse una meta 🚩</div>
-      <div><span>🎮</span>Juegos de aprendizaje según su edad: colores, vocales, números, sílabas, sumas, tablas y más</div>
+      <div><span>🎮</span>Juegos de aprendizaje según su edad: colores, vocales, números, sílabas, sumas, tablas, inglés y más</div>
+      <div><span>📺</span>Videos infantiles: canciones, cuentos, vocales, abecedario, números, hábitos y canciones para dormir</div>
       <div><span>📊</span>Recibes un reporte semanal de cada hijo</div>
     </div>
     <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de $${fmt(CFG.PRECIO_PRO)}. Funciona sin internet y se instala en el celular.</p>
