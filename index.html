@@ -282,7 +282,7 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .soon h1{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:30px;line-height:1.15;margin:14px 0 8px}
 .soon h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .soon .lead{color:var(--mid);font-size:15.5px;line-height:1.55;margin:0 0 18px}
-body.is-soon #guiaBtn,body.is-soon #papasBtn,body.is-soon #welcome,body.is-soon #app,body.is-soon #fPlans{display:none!important}
+body.is-soon #papasBtn,body.is-soon #welcome,body.is-soon #app,body.is-soon #fPlans{display:none!important}
 
 /* ===== Guía ===== */
 .tour{position:fixed;inset:0;z-index:100;display:none}
@@ -1381,7 +1381,21 @@ function showStep() {
 }
 addEventListener("resize", () => { if (TOUR) showStep(); });
 function guiaActual() { return pp.on ? "papas" : (S.setup && S.kids.length ? "app" : "inicio"); }
-$("#guiaBtn").onclick = () => { if (!tourOn()) startTour(guiaActual()); };
+$("#guiaBtn").onclick = () => { if (PROXIMO) { ayudaProximo(); return; } if (!tourOn()) startTour(guiaActual()); };
+// Ayuda en la pantalla de "Próximo lanzamiento"
+function ayudaProximo() {
+  openSheet(`<h3>❓ Ayuda · DL KIDS</h3><p class="hint"><b>DL KIDS</b> llega a mediados de diciembre. Así funcionará:</p>
+    <div class="wsteps" style="margin-bottom:14px">
+      <div><span>🔐</span>Papá o mamá crea un PIN de 4 números y el perfil de cada hijo</div>
+      <div><span>🎯</span>Tú creas las misiones del día y eliges qué días aplica cada una</div>
+      <div><span>⭐</span>Tus hijos marcan "¡Lo hice!", ganan estrellas, suben de nivel y hacen rachas 🔥</div>
+      <div><span>🎁</span>Cambian sus estrellas por premios que tú eliges y pueden ponerse una meta 🚩</div>
+      <div><span>📊</span>Recibes un reporte semanal de cada hijo</div>
+    </div>
+    <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de $${fmt(CFG.PRECIO_PRO)}. Funciona sin internet y se instala en el celular.</p>
+    <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Tengo una pregunta sobre DL KIDS")}">💬 Preguntar por WhatsApp</a>
+    <button class="btn ghost wide" data-x>Cerrar</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+}
 $("#ppGuia").onclick = () => { if (!tourOn()) startTour("papas"); };
 
 // ================= INSTALAR APP =================
@@ -1392,7 +1406,7 @@ $("#fInstall").onclick = instalar;
 if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 // ================= INICIO =================
-if (PROXIMO) { document.body.classList.add("is-soon"); $("#soon").classList.remove("hidden"); }
+if (PROXIMO) { document.body.classList.add("is-soon"); $("#soon").classList.remove("hidden"); $("#guiaBtn").textContent = "❓ Ayuda"; $("#guiaBtn").setAttribute("aria-label", "Ayuda de DL KIDS"); }
 cargar();
 $("#year").textContent = new Date().getFullYear();
 render();
