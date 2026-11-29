@@ -519,7 +519,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.4.3 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4.4 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
@@ -563,7 +563,8 @@ const CFG = {
   SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
   SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
   WHATSAPP: "573218641539",
-  PRECIO_PRO: 20000,
+  PRECIO_PRO: 20000,          // Colombia (pesos)
+  PRECIO_USD: 6,               // Resto de Latinoamérica (dólares)
   GRATIS: { hijos: 1, misiones: 3, premios: 2, avatares: 2 },
   // Mientras sea false, el público ve "Próximo lanzamiento". Para probar la app entra con ?vista=dl (queda guardado en ese celular).
   LANZADO: false
@@ -653,6 +654,10 @@ const keyDe = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, 
 const hoy = () => keyDe(new Date());
 const haceDias = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
 const fmt = n => Number(n || 0).toLocaleString("es-CO");
+// ¿Está en Colombia? (por la zona horaria o el idioma del celular). Fuera de Colombia se muestra primero el precio en dólares.
+const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
+const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const precioAmbos = () => `$${fmt(CFG.PRECIO_PRO)} COP en Colombia · US$${CFG.PRECIO_USD} en Latinoamérica`;
 const fecha = ts => new Date(ts).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
 function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
@@ -1181,7 +1186,7 @@ function renderPP() {
     <p class="hint" style="margin:10px 0 0;font-size:12.5px">Las misiones se reinician solas cada día; las estrellas nunca se borran. Usa la copia de seguridad para pasar todo a otro celular.</p>
   </div>
   <div class="box" id="ppPlan"><h4>👑 Mi plan <span class="badge ${pro ? "pro" : "free"}">${pro ? "PRO" : "GRATIS"}</span></h4>
-    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados, todos los avatares y todos los juegos. Pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`}</p>
+    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados, todos los avatares y todos los juegos. Pago único de <b>${precioAmbos()}</b>.`}</p>
     <div class="grid2"><button class="btn gold" id="ppPlanes">${pro ? "Ver mi plan" : "👑 Ver planes"}</button><a class="btn wa" style="text-align:center;text-decoration:none" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Necesito ayuda con DL KIDS")}" target="_blank" rel="noopener">💬 Soporte</a></div>
     <button class="btn ghost wide hidden" style="margin-top:8px" id="ppInstall">📲 Descargar app en este celular</button>
   </div>
@@ -1420,11 +1425,11 @@ function abrirPlanes() {
   openSheet(`<h3>👑 Planes de DL KIDS</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
     <div class="plans">
       <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👧 1 hijo</li><li>🎯 Hasta 3 misiones</li><li>🎁 Hasta 2 premios</li><li>🦖 2 avatares</li><li>🎮 Juegos básicos</li><li>📱 Datos en este celular</li></ul></div>
-      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small></div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#fde68a">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#fde68a">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
     </div>
     ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : `
-    <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} pago único). ¿Cómo pago?`)}">💬 Quiero PRO · Escribir por WhatsApp</a>
-    <p class="hint" style="margin:10px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Escríbenos por WhatsApp, paga por Nequi o transferencia y te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo y listo.</p>
+    ${EN_CO ? `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en Colombia y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Pagar desde Colombia · $${fmt(CFG.PRECIO_PRO)} COP</a><a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;background:linear-gradient(135deg,#ffc439,#f59e0b);color:#111" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy fuera de Colombia y quiero el plan PRO (US$${CFG.PRECIO_USD} pago único). ¿Cómo pago en dólares?`)}">🌎 Pagar desde otro país · US$${CFG.PRECIO_USD}</a>` : `<a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;background:linear-gradient(135deg,#ffc439,#f59e0b);color:#111" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy fuera de Colombia y quiero el plan PRO (US$${CFG.PRECIO_USD} pago único). ¿Cómo pago en dólares?`)}">🌎 Pagar desde otro país · US$${CFG.PRECIO_USD}</a><a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en Colombia y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Pagar desde Colombia · $${fmt(CFG.PRECIO_PRO)} COP</a>`}
+    <p class="hint" style="margin:6px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Toca el botón de tu país y escríbenos por WhatsApp. <b>En Colombia</b> pagas por Nequi o transferencia; <b>desde otro país de Latinoamérica</b> pagas en dólares por PayPal. Te enviamos tu <b>código de activación</b>: escríbelo aquí abajo y listo.</p>
     <label class="fl">Código de activación</label>
     <div class="row"><input class="in" id="codIn" placeholder="KIDS-XXXX-XXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
     <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:#7dd3fc">política de reembolsos</a>.</p>
@@ -2092,7 +2097,7 @@ const GUIAS = {
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
     { el: "#papasBtn", t: "🔒 Modo papás", p: "Solo con tu PIN: <b>apruebas misiones</b>, entregas premios, creas misiones y premios, agregas hijos y das bonos de estrellas." },
     { el: "#guiaBtn", t: "🧭 Vuelve a ver la guía", p: "Toca <b>🧭 Guía</b> aquí arriba cuando quieras repasar cómo funciona la app." },
-    { el: "#planBar", t: "👑 Planes", p: `Con el plan <b>Gratis</b> tienes 1 hijo, 3 misiones y 2 premios. Con <b>PRO</b> todo es ilimitado por un pago único de <b>$${fmt(CFG.PRECIO_PRO)}</b>.`, fin: "Ver planes", finAct: () => abrirPlanes() }
+    { el: "#planBar", t: "👑 Planes", p: `Con el plan <b>Gratis</b> tienes 1 hijo, 3 misiones y 2 premios. Con <b>PRO</b> todo es ilimitado por un pago único de <b>${precioTxt()}</b> (${EN_CO ? `US$${CFG.PRECIO_USD} en el resto de Latinoamérica` : `$${fmt(CFG.PRECIO_PRO)} COP en Colombia`}).`, fin: "Ver planes", finAct: () => abrirPlanes() }
   ],
   papas: () => [
     { t: "Modo papás 👨‍👩‍👧", big: "🔓", p: "Aquí controlas todo. Te muestro lo principal." },
@@ -2163,7 +2168,7 @@ function ayudaProximo() {
       <div><span>📺</span>Videos infantiles: canciones, cuentos, vocales, abecedario, números, hábitos y canciones para dormir</div>
       <div><span>📊</span>Recibes un reporte semanal de cada hijo</div>
     </div>
-    <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de $${fmt(CFG.PRECIO_PRO)}. Funciona sin internet y se instala en el celular.</p>
+    <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de ${precioAmbos()}. Funciona sin internet y se instala en el celular.</p>
     <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Tengo una pregunta sobre DL KIDS")}">💬 Preguntar por WhatsApp</a>
     <button class="btn ghost wide" data-x>Cerrar</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
 }

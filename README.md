@@ -10,7 +10,7 @@ App de **DL COMPANY -TECHNOLOGY-** que convierte las tareas y deberes de los ni�
 - **Rachas y logros:** días seguidos cumpliendo misiones 🔥 y 15 medallas para desbloquear (pestaña 🏅 Logros).
 - **Meta de ahorro:** el niño elige un premio como meta 🚩 y ve en su tarjeta cuánto le falta.
 - **Modo papás (PIN de 4 números):** aprobar misiones, entregar premios, crear misiones y premios (con sugeridas) y elegir qué días de la semana aplica cada misión, varios hijos, bonos de estrellas, **reporte semanal** (con envío por WhatsApp), nuevo día, copia de seguridad.
-- **Planes:** Gratis (1 hijo, 3 misiones, 2 premios, 2 avatares) y PRO (pago único de $20.000 COP, todo ilimitado, hasta 3 celulares por código).
+- **Planes:** Gratis (1 hijo, 3 misiones, 2 premios, 2 avatares) y PRO (pago único de $20.000 COP en Colombia o US$6 en el resto de Latinoamérica, todo ilimitado, hasta 3 celulares por código).
 - **Guía** que se activa sola y botón 🧭 Guía siempre visible en el encabezado.
 - Funciona sin internet e instalable (PWA). Los datos viven en el celular.
 
