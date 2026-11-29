@@ -519,7 +519,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.4.4 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4.5 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
@@ -565,6 +565,8 @@ const CFG = {
   WHATSAPP: "573218641539",
   PRECIO_PRO: 20000,          // Colombia (pesos)
   PRECIO_USD: 6,               // Resto de Latinoamérica (dólares)
+  // Enlace de pago de Dodo Payments (producto "DL KIDS PRO", pago único de US$6). Si está vacío, el botón abre WhatsApp.
+  DODO_LINK: "",
   GRATIS: { hijos: 1, misiones: 3, premios: 2, avatares: 2 },
   // Mientras sea false, el público ve "Próximo lanzamiento". Para probar la app entra con ?vista=dl (queda guardado en ese celular).
   LANZADO: false
@@ -657,6 +659,14 @@ const fmt = n => Number(n || 0).toLocaleString("es-CO");
 // ¿Está en Colombia? (por la zona horaria o el idioma del celular). Fuera de Colombia se muestra primero el precio en dólares.
 const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
 const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const PAISES = [
+  ["", [["🇨🇴", "Colombia"], ["🇺🇸", "Estados Unidos"]]],
+  ["Centroamérica", [["🇬🇹", "Guatemala"], ["🇧🇿", "Belice"], ["🇸🇻", "El Salvador"], ["🇭🇳", "Honduras"], ["🇳🇮", "Nicaragua"], ["🇨🇷", "Costa Rica"], ["🇵🇦", "Panamá"]]],
+  ["Norteamérica y Caribe", [["🇲🇽", "México"], ["🇩🇴", "República Dominicana"], ["🇵🇷", "Puerto Rico"]]],
+  ["Suramérica", [["🇻🇪", "Venezuela"], ["🇪🇨", "Ecuador"], ["🇵🇪", "Perú"], ["🇧🇴", "Bolivia"], ["🇨🇱", "Chile"], ["🇦🇷", "Argentina"], ["🇵🇾", "Paraguay"], ["🇺🇾", "Uruguay"]]],
+  ["Otro", [["🌎", "Otro país"]]]
+];
+function paisGuardado() { try { return localStorage.getItem("dlkids_pais") || (EN_CO ? "Colombia" : "Otro país"); } catch (e) { return EN_CO ? "Colombia" : "Otro país"; } }
 const precioAmbos = () => `$${fmt(CFG.PRECIO_PRO)} COP en Colombia · US$${CFG.PRECIO_USD} en Latinoamérica`;
 const fecha = ts => new Date(ts).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -1428,13 +1438,16 @@ function abrirPlanes() {
       <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#fde68a">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#fde68a">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
     </div>
     ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : `
-    ${EN_CO ? `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en Colombia y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Pagar desde Colombia · $${fmt(CFG.PRECIO_PRO)} COP</a><a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;background:linear-gradient(135deg,#ffc439,#f59e0b);color:#111" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy fuera de Colombia y quiero el plan PRO (US$${CFG.PRECIO_USD} pago único). ¿Cómo pago en dólares?`)}">🌎 Pagar desde otro país · US$${CFG.PRECIO_USD}</a>` : `<a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;background:linear-gradient(135deg,#ffc439,#f59e0b);color:#111" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy fuera de Colombia y quiero el plan PRO (US$${CFG.PRECIO_USD} pago único). ¿Cómo pago en dólares?`)}">🌎 Pagar desde otro país · US$${CFG.PRECIO_USD}</a><a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en Colombia y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Pagar desde Colombia · $${fmt(CFG.PRECIO_PRO)} COP</a>`}
-    <p class="hint" style="margin:6px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Toca el botón de tu país y escríbenos por WhatsApp. <b>En Colombia</b> pagas por Nequi o transferencia; <b>desde otro país de Latinoamérica</b> pagas en dólares por PayPal. Te enviamos tu <b>código de activación</b>: escríbelo aquí abajo y listo.</p>
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
     <label class="fl">Código de activación</label>
     <div class="row"><input class="in" id="codIn" placeholder="KIDS-XXXX-XXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
     <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:#7dd3fc">política de reembolsos</a>.</p>
     <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
       sh.querySelector("[data-x]").onclick = closeSheet;
+      const sel = sh.querySelector("#paisPago");
+      if (sel) { sel.onchange = () => { try { localStorage.setItem("dlkids_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
       const b = sh.querySelector("#codBtn");
       if (b) b.onclick = async () => {
         b.disabled = true; b.textContent = "…";
@@ -1442,6 +1455,38 @@ function abrirPlanes() {
         if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; }
       };
     });
+}
+// Botones de pago según el país: Colombia en pesos (Nequi/transferencia) y el resto con tarjeta en dólares (Dodo Payments)
+function pintarPago(pais) {
+  const box = $("#pagoBox"); if (!box) return;
+  if (pais === "Colombia") {
+    box.innerHTML = `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Escríbenos por WhatsApp, paga por <b>Nequi o transferencia</b> y te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo y listo.</p>`;
+  } else {
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito en la página segura de pago. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
+    $("#payDodo").onclick = () => pagarDodo(pais);
+  }
+}
+async function pagarDodo(pais) {
+  if (!pp.on && S.setup && S.pin && !(await verificarPin("Pagar DL KIDS PRO"))) return;
+  if (CFG.DODO_LINK) {
+    const u = CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_KIDS&metadata_pais=" + encodeURIComponent(pais) +
+      "&metadata_celular=" + encodeURIComponent(S.device || "") + "&redirect_url=" + encodeURIComponent(location.origin + location.pathname + "?pago=ok");
+    window.open(u, "_blank", "noopener");
+  } else {
+    window.open(waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+  }
+}
+// Al volver de la página de pago (?pago=ok)
+function revisarRegresoPago() {
+  let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
+  if (!ok || PROXIMO) return;
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  setTimeout(() => openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+    <p class="hint" style="text-align:center">Te enviaremos tu <b>código de activación</b> de DL KIDS PRO. Si quieres recibirlo más rápido, escríbenos por WhatsApp.</p>
+    <a class="btn wa wide" data-libre="1" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}). ¿Me envían mi código de activación?`)}">💬 Pedir mi código por WhatsApp</a>
+    <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; }), 1200);
 }
 $("#plansBtn").onclick = abrirPlanes;
 $("#fPlans").onclick = abrirPlanes;
@@ -2192,6 +2237,7 @@ setTimeout(() => {
   if (!PROXIMO && !S.setup && !visto && !tourOn()) startTour("inicio");
 }, 900);
 setTimeout(revisarPro, 2500);
+revisarRegresoPago();
 // ================= MODO SEGURO: que los niños no se salgan de la app =================
 // 1) Cualquier enlace que lleve fuera de la app (WhatsApp, redes, otras páginas) pide el PIN de papás.
 document.addEventListener("click", async e => {
