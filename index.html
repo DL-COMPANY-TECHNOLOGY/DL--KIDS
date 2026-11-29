@@ -926,7 +926,8 @@ async function rpc(fn, args) {
 }
 async function canjearCodigo(codigo) {
   codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
-  if (!/^KIDS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codigo)) { await avisar("⚠️ Código no válido", "El código tiene este formato: <b>KIDS-XXXX-XXXX</b>. Revísalo e intenta de nuevo."); return false; }
+  if (/^[A-Z0-9]{11}$/.test(codigo)) codigo = codigo.slice(0, 5) + "-" + codigo.slice(5);
+  if (!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo) && !/^KIDS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codigo)) { await avisar("⚠️ Código no válido", "El código tiene este formato: <b>XXXXX-XXXXXX</b>. Revísalo e intenta de nuevo."); return false; }
   if (!navigator.onLine) { await avisar("📶 Sin internet", "Para activar PRO necesitas conexión a internet una sola vez."); return false; }
   try {
     const r = await rpc("kids_canjear", { p_codigo: codigo, p_dispositivo: S.device });
@@ -1441,8 +1442,8 @@ function abrirPlanes() {
     <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
     <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
     <div id="pagoBox" style="margin-top:10px"></div>
-    <label class="fl">Código de activación</label>
-    <div class="row"><input class="in" id="codIn" placeholder="KIDS-XXXX-XXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <label class="fl">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="row"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
     <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:#7dd3fc">política de reembolsos</a>.</p>
     <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
       sh.querySelector("[data-x]").onclick = closeSheet;
@@ -1461,7 +1462,7 @@ function pintarPago(pais) {
   const box = $("#pagoBox"); if (!box) return;
   if (pais === "Colombia") {
     box.innerHTML = `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Escríbenos por WhatsApp, paga por <b>Nequi o transferencia</b> y te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo y listo.</p>`;
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
   } else {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito en la página segura de pago. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
@@ -1498,11 +1499,36 @@ $("#dlfLogo").addEventListener("click", () => {
   if (++logoTaps >= 5) { logoTaps = 0; panelDL(); }
 });
 let adminClave = "";
+// Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
+function msgCodigo(c) {
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL KIDS* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app, toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+// ================= CONTADOR DE VISITAS (mismo esquema en todas las apps de DL COMPANY) =================
+function visita(ev, porDia) {
+  try {
+    if (localStorage.getItem("dl_notrack") === "1") return;
+    const d = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), k = "dlv_" + ev + (porDia ? "_" + d : ""), St = porDia ? localStorage : sessionStorage;
+    if (St.getItem(k)) return; St.setItem(k, "1");
+    rpc("anotar_visita", { p_app: "kids", p_evento: ev }).catch(() => {});
+  } catch (e) {}
+}
+async function visitasHTML(clave) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ p_app: "kids", p_dias: 14, p_clave: clave }) });
+  if (!r.ok) return `<div class="pend">Clave de administrador incorrecta o sin conexión.</div>`;
+  const data = await r.json(), by = {}, K = ["visitas", "anuncio", "activos"], tot = { visitas: 0, anuncio: 0, activos: 0, pro: 0 };
+  (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
+  const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  const tile = (n, t, sub) => `<div class="box" style="text-align:center;padding:8px 4px;margin:0"><b style="display:block;font-size:19px">${n}</b><span style="display:block;font-size:11.5px;font-weight:800">${t}</span><small style="opacity:.7;font-size:10.5px">${sub}</small></div>`;
+  return `<p class="hint">📈 Visitas de los últimos 14 días. Tus propias visitas como administrador no se cuentan.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Abrieron la app", tot.anuncio + " desde anuncios")}${tile(tot.anuncio, "Desde anuncios", tot.visitas ? Math.round(tot.anuncio * 100 / tot.visitas) + "% de las visitas" : "—")}${tile(tot.activos, "Usuarios activos", "suma de días")}</div>
+    ${dias.length ? `<div class="box" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="opacity:.7;font-size:10.5px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid rgba(255,255,255,.1)"><td style="text-align:left;padding:5px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas. Empiezan a contarse desde hoy.</p>`}`;
+}
 function panelDL() {
   openSheet(`<h3>🛠️ Panel DL COMPANY</h3><p class="hint">Genera y administra los códigos PRO de DL KIDS.</p>
     <label class="fl">Clave de administrador</label><input class="in" id="ak" type="password" autocomplete="off" value="${esc(adminClave)}">
     <div class="row" style="margin-top:8px"><input class="in" id="an" type="number" min="1" max="50" value="1" style="max-width:90px"><input class="in" id="anota" maxlength="80" placeholder="Nota: cliente / teléfono"></div>
     <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
+    <button class="btn ghost wide" id="aVis" style="margin-top:8px">📈 Ver visitas</button>
     <div id="aOut" style="margin-top:12px"></div>
     <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
       const out = sh.querySelector("#aOut");
@@ -1514,9 +1540,14 @@ function panelDL() {
           const r = await rpc("kids_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim() });
           if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
           const txt = r.codigos.join("\n");
-          out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(`🎉 ¡Gracias por comprar DL KIDS PRO!\n\nTu código de activación es: *${c}*\n\nAbre DL KIDS → 👑 Ver planes → escribe el código y toca Activar.`)}">Enviar</a></div></div>`).join("")}</div>`;
+          out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(msgCodigo(c))}">Enviar</a></div></div>`).join("")}</div>`;
           try { await navigator.clipboard.writeText(txt); toast("📋 Código(s) copiado(s)"); } catch (e) {}
         } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+      sh.querySelector("#aVis").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Cargando…</p>";
+        try { out.innerHTML = await visitasHTML(clave()); try { localStorage.setItem("dl_notrack", "1"); } catch (e) {} }
+        catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
       };
       sh.querySelector("#aList").onclick = async () => {
         out.innerHTML = "<p class='hint'>Cargando…</p>";
@@ -2238,6 +2269,7 @@ setTimeout(() => {
 }, 900);
 setTimeout(revisarPro, 2500);
 revisarRegresoPago();
+visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
 // ================= MODO SEGURO: que los niños no se salgan de la app =================
 // 1) Cualquier enlace que lleve fuera de la app (WhatsApp, redes, otras páginas) pide el PIN de papás.
 document.addEventListener("click", async e => {
