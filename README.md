@@ -3,7 +3,9 @@
 App de **DL COMPANY -TECHNOLOGY-** que convierte las tareas y deberes de los niños en un juego: misiones, estrellas, niveles y premios, sin peleas ni gritos.
 
 - **Modo niño:** perfil con avatar y nivel, banco de estrellas, misiones de mañana/tarde/noche con sonido y confeti, tienda de premios.
-- **Modo papás (PIN de 4 números):** aprobar misiones, entregar premios, crear misiones y premios (con sugeridas), varios hijos, bonos de estrellas, nuevo día, copia de seguridad.
+- **Rachas y logros:** días seguidos cumpliendo misiones 🔥 y 12 medallas para desbloquear (pestaña 🏅 Logros).
+- **Meta de ahorro:** el niño elige un premio como meta 🚩 y ve en su tarjeta cuánto le falta.
+- **Modo papás (PIN de 4 números):** aprobar misiones, entregar premios, crear misiones y premios (con sugeridas) y elegir qué días de la semana aplica cada misión, varios hijos, bonos de estrellas, **reporte semanal** (con envío por WhatsApp), nuevo día, copia de seguridad.
 - **Planes:** Gratis (1 hijo, 3 misiones, 2 premios, 2 avatares) y PRO (pago único de $15.000 COP, todo ilimitado, hasta 3 celulares por código).
 - **Guía** que se activa sola y botón 🧭 Guía siempre visible en el encabezado.
 - Funciona sin internet e instalable (PWA). Los datos viven en el celular.
