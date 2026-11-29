@@ -200,8 +200,25 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .vnote{margin:16px 4px 0;font-size:11.5px;font-weight:700;color:var(--low);text-align:center}
 .vplayer{position:fixed;inset:0;z-index:55;background:#06051a;display:none;overflow-y:auto}
 .vplayer.on{display:block}
-.vframe{position:relative;aspect-ratio:16/9;background:#000;width:100%;max-width:900px;margin:0 auto}
-.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox{width:100%;max-width:900px;margin:0 auto;background:#000}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;width:100%}
+.vframein,.vframein iframe,.vframein>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vshield{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.vshield.msg{background:rgba(6,5,26,.82)}
+.vshield.off{display:none}
+.vshield p{margin:0;font-weight:900;font-size:15px}
+.vshield .vbig{width:72px;height:72px;border-radius:50%;background:rgba(239,68,68,.92);display:grid;place-items:center;font-size:30px}
+.vend{display:flex;gap:10px;margin-top:6px}
+.vcover{position:absolute;z-index:3;background:transparent}
+.vcover.top{left:0;right:0;top:0;height:24%}
+.vcover.logo{right:0;bottom:0;width:110px;height:56px}
+.vctrl{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0f0d2e}
+.vctrl button{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.07);color:#fff;font-size:16px}
+.vctrl input{flex:1;min-width:0;accent-color:#f472b6}
+.vctrl span{flex:none;font-size:11.5px;font-weight:800;color:var(--mid);min-width:74px;text-align:right}
+.vbox:fullscreen{max-width:none;display:flex;flex-direction:column;justify-content:center}
+.vbox:fullscreen .vframe{flex:1;aspect-ratio:auto}
+.vsafe{font-size:12px!important;color:#a7f3d0!important}
 .vinfo{max-width:900px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
 .vinfo h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:20px;margin:0}
 .vinfo p{margin:4px 0 12px;color:var(--low);font-weight:800;font-size:13px}
@@ -502,15 +519,18 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.3 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
 <section class="vplayer" id="vplayer">
   <div class="ghead"><button class="hpill" id="vClose" type="button" aria-label="Cerrar video">✕</button><div class="gt">📺 Videos</div></div>
-  <div class="vframe" id="vFrame"></div>
+  <div class="vbox" id="vBox">
+    <div class="vframe"><div class="vframein" id="vFrame"></div><div class="vshield" id="vShield"></div></div>
+    <div class="vctrl"><button type="button" id="vBack" aria-label="Atrás 10 segundos">⏪</button><button type="button" id="vPlay" aria-label="Reproducir o pausar">⏸</button><button type="button" id="vFwd" aria-label="Adelante 10 segundos">⏩</button><input type="range" id="vSeek" min="0" max="1" value="0" aria-label="Avance del video"><span id="vTime">0:00 / 0:00</span><button type="button" id="vFull" aria-label="Pantalla completa">⛶</button></div>
+  </div>
   <div class="vinfo"><h3 id="vTitle"></h3><p id="vCh"></p>
-    <a class="btn ghost wide" id="vYT" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener">▶️ ¿No carga? Ábrelo en YouTube</a>
+    <p class="vsafe">🔒 Modo seguro: no se puede salir a YouTube desde aquí.</p>
     <div id="vMas"></div></div>
 </section>
 
@@ -1152,6 +1172,12 @@ function renderPP() {
       <button class="btn ghost" id="respaldo">💾 Copia de seguridad</button>
       <button class="btn ghost" id="restaurar">📂 Restaurar copia</button>
     </div>
+    <div class="pend" style="margin:12px 0 0;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.4);color:#a7f3d0;font-weight:700;line-height:1.5">
+      <b>🔒 Modo seguro activo:</b> los videos no dejan salir a YouTube ni tocar anuncios, los enlaces externos piden tu PIN y el botón "atrás" no cierra la app.<br>
+      <b>Para bloquear el celular solo en DL KIDS:</b><br>
+      📱 <b>Android:</b> Ajustes → Seguridad → <i>Fijar aplicaciones</i> (o "Fijar pantalla"). Abre DL KIDS, toca el botón de apps recientes y elige <i>Fijar</i>.<br>
+      🍎 <b>iPhone:</b> Ajustes → Accesibilidad → <i>Acceso guiado</i>. Abre DL KIDS y presiona 3 veces el botón lateral.
+    </div>
     <p class="hint" style="margin:10px 0 0;font-size:12.5px">Las misiones se reinician solas cada día; las estrellas nunca se borran. Usa la copia de seguridad para pasar todo a otro celular.</p>
   </div>
   <div class="box" id="ppPlan"><h4>👑 Mi plan <span class="badge ${pro ? "pro" : "free"}">${pro ? "PRO" : "GRATIS"}</span></h4>
@@ -1732,11 +1758,14 @@ const VCATS = [
   { id: "cuentos", e: "📖", t: "Cuentos infantiles" },
   { id: "vocales", e: "🅰️", t: "Vocales" },
   { id: "abc", e: "🔤", t: "Abecedario" },
-  { id: "numeros", e: "🔢", t: "Números y tablas" },
+  { id: "numeros", e: "🔢", t: "Números y matemáticas" },
   { id: "colores", e: "🎨", t: "Colores y figuras" },
   { id: "animales", e: "🐾", t: "Animales" },
   { id: "habitos", e: "🪥", t: "Hábitos y rutinas" },
+  { id: "emociones", e: "💛", t: "Emociones y valores" },
   { id: "ciencia", e: "🔬", t: "Ciencia y curiosidades" },
+  { id: "colombia", e: "🇨🇴", t: "Mi Colombia" },
+  { id: "dibujo", e: "🖍️", t: "Aprende a dibujar" },
   { id: "dormir", e: "😴", t: "Para dormir" },
   { id: "ingles", e: "🇺🇸", t: "Inglés" }
 ];
@@ -1808,7 +1837,46 @@ const VIDEOS = [
   { cat: "ingles", t: "Baby Shark Dance", ch: "Pinkfong", yt: "XqZsoesa55w", ed: [2, 8] },
   { cat: "ingles", t: "ABC Dance", ch: "Pinkfong", yt: "KcuZzaqhB9Q", ed: [3, 9] },
   { cat: "ingles", t: "Johny Johny Yes Papa + Wheels on the Bus", ch: "LooLoo Kids", yt: "Yru-yi9YT_M", ed: [2, 7] },
-  { cat: "ingles", t: "Los colores en inglés y español", ch: "Canciones infantiles", yt: "-lguuEOlSow", ed: [3, 9] }
+  { cat: "ingles", t: "Los colores en inglés y español", ch: "Canciones infantiles", yt: "-lguuEOlSow", ed: [3, 9] },
+  { cat: "ingles", t: "Days of the Week", ch: "Super Simple Songs", yt: "7RtvvSyHd_8", ed: [4, 10] },
+  { cat: "ingles", t: "Days of the Week con títeres", ch: "Super Simple Songs", yt: "vcMmiR7jWQc", ed: [3, 9] },
+  { cat: "canciones", t: "La gallina Turuleca", ch: "Toy Cantando", yt: "jV2GUIIW2UE", ed: [2, 7] },
+  { cat: "canciones", t: "La gallina Turuleca y más canciones", ch: "LooLoo Kids", yt: "myrS585n9xo", ed: [2, 6] },
+  { cat: "canciones", t: "La gallina Turuleca y más canciones", ch: "El Reino Infantil", yt: "tJdcrPkOWfA", ed: [2, 7] },
+  { cat: "canciones", t: "Camino por la selva", ch: "Luli Pampín", yt: "Y_Qr50S0-B8", ed: [2, 8] },
+  { cat: "canciones", t: "La lechuza", ch: "Luli Pampín", yt: "FNUiHrFNZIM", ed: [2, 7] },
+  { cat: "canciones", t: "Imagínate", ch: "Mundo Bita", yt: "CjBmUbKtBCs", ed: [2, 8] },
+  { cat: "canciones", t: "Juega y aprende con Mundo Bita", ch: "Mundo Bita", yt: "WYafjk6pp0c", ed: [2, 8] },
+  { cat: "bailar", t: "Canciones para bailar", ch: "Mundo Bita", yt: "LdFHa2JXzZ8", ed: [2, 8] },
+  { cat: "animales", t: "20 minutos de canciones de animales", ch: "Luli Pampín", yt: "qyqHlLQwtA0", ed: [2, 7] },
+  { cat: "animales", t: "Animales vertebrados", ch: "Happy Learning", yt: "ToK3WbIyxiw", ed: [7, 12] },
+  { cat: "animales", t: "Animales invertebrados", ch: "Happy Learning", yt: "G-2MzpGMstI", ed: [7, 12] },
+  { cat: "cuentos", t: "Blancanieves y los siete enanitos", ch: "Cuentos y Canciones Infantiles", yt: "Q5BHVLag-8Y" },
+  { cat: "cuentos", t: "El gato con botas", ch: "Cuentos y Canciones Infantiles", yt: "Wjqu2dgxI5c" },
+  { cat: "cuentos", t: "El león y el ratón", ch: "Cuentos y Canciones Infantiles", yt: "yMSEjiGpuTo" },
+  { cat: "cuentos", t: "Cenicienta y Blancanieves", ch: "Kondosan", yt: "KSUkDWV1WgY" },
+  { cat: "cuentos", t: "Rapunzel, Cenicienta y Blancanieves", ch: "Cuentos de Hadas Españoles", yt: "utqhdJAodgo" },
+  { cat: "cuentos", t: "El patito feo, la tortuga y la liebre y la hormiga", ch: "Cuentos de Hadas Españoles", yt: "VIBnlpAYW-w" },
+  { cat: "emociones", t: "Canción de las emociones", ch: "Canciones infantiles", yt: "AIA22njoobU", ed: [3, 9] },
+  { cat: "emociones", t: "¿Cómo te sientes hoy?", ch: "Lalafun", yt: "D7Z-oGfn6Ko", ed: [2, 7] },
+  { cat: "emociones", t: "La canción de las emociones", ch: "Canciones infantiles", yt: "XKnRkZgp3Rs", ed: [3, 9] },
+  { cat: "emociones", t: "Canción de las emociones con Bebé Juan", ch: "El Reino Infantil", yt: "2qK12PEXLTc", ed: [2, 7] },
+  { cat: "emociones", t: "Siento una emoción", ch: "Canciones infantiles", yt: "ujO2b87kCLI", ed: [4, 10] },
+  { cat: "ciencia", t: "El sistema solar", ch: "Happy Learning", yt: "ZykXgSqet6A", ed: [6, 12] },
+  { cat: "ciencia", t: "El sol y los planetas", ch: "Happy Learning", yt: "Gh_YZ3F--A4", ed: [6, 12] },
+  { cat: "ciencia", t: "Repaso de ciencias: cuerpo, plantas, célula y sistema solar", ch: "Smile and Learn", yt: "p4fEAIpuqHU", ed: [8, 12] },
+  { cat: "numeros", t: "Aprender a dividir", ch: "Smile and Learn", yt: "8QL-Rws-VXM", ed: [8, 12] },
+  { cat: "numeros", t: "Sumas y restas de fracciones", ch: "Smile and Learn", yt: "RkRI22TED88", ed: [9, 12] },
+  { cat: "numeros", t: "Operaciones con fracciones", ch: "Smile and Learn", yt: "JNBkPD96WbU", ed: [10, 12] },
+  { cat: "colombia", t: "Regiones de Colombia para niños", ch: "Video educativo", yt: "kMD9c4jbfF4", ed: [6, 12] },
+  { cat: "colombia", t: "Las regiones de Colombia", ch: "Video educativo", yt: "0vj_6Uap_kc", ed: [6, 12] },
+  { cat: "colombia", t: "Regiones naturales y sus departamentos", ch: "Jopabaa", yt: "1gKWG1lyWvk", ed: [8, 12] },
+  { cat: "colombia", t: "Regiones de Colombia: clima, cultura y platos típicos", ch: "Pilosos", yt: "kfarEJXGdYQ", ed: [8, 12] },
+  { cat: "colombia", t: "Parques Nacionales Naturales para niños", ch: "Parques Nacionales", yt: "ec7IH0BXBOQ", ed: [6, 12] },
+  { cat: "dibujo", t: "Cómo dibujar 10 dibujos fáciles", ch: "Dibujos fáciles", yt: "JcEAI3ekPOQ", ed: [4, 12] },
+  { cat: "dibujo", t: "Pintar dibujos paso a paso", ch: "Dibujo para niños", yt: "e7e7h1LvWLc", ed: [4, 12] },
+  { cat: "habitos", t: "Lávate los dientes (para antes de dormir)", ch: "El Árbol del Español", yt: "Rxq_3l06i_I", ed: [2, 7] },
+  { cat: "dormir", t: "Cuentos para dormir", ch: "Little Baby Bum", yt: "CX92SiJ0KJM", ed: [2, 6] }
 ];
 let vCat = "todos", vBuscar = "";
 const vMini = v => `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
@@ -1818,6 +1886,7 @@ function vCard(v, k) {
 }
 function renderVideos(k) {
   const box = $("#tabVid"); if (!box) return;
+  if (S.ajustes.videos && !PROXIMO) cargarApiYT();
   const e = edadDe(k), q = vBuscar.trim().toLowerCase();
   const lista = VIDEOS.filter(v => sirveEdad(v, e)).filter(v => !q || (v.t + " " + v.ch + " " + (VCATS.find(c => c.id === v.cat) || {}).t).toLowerCase().includes(q));
   const favs = VIDEOS.filter(v => (k.favVid || []).includes(v.yt));
@@ -1845,19 +1914,111 @@ function renderVideos(k) {
   });
   box.querySelectorAll("[data-yt]").forEach(c => c.onclick = () => verVideo(c.dataset.yt));
 }
+// ===== Reproductor protegido: el niño no puede tocar enlaces, anuncios ni "más videos" de YouTube =====
+// Una capa transparente tapa todo el video y la app pone sus propios controles (API de YouTube).
+const YTP = { api: false, cargando: false, player: null, v: null, tick: 0, terminado: false };
+function cargarApiYT() {
+  if (YTP.api || YTP.cargando) return;
+  YTP.cargando = true;
+  window.onYouTubeIframeAPIReady = () => { YTP.api = true; };
+  const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true;
+  sc.onerror = () => { YTP.cargando = false; };
+  document.head.appendChild(sc);
+}
+const tiempo = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function siguienteVideo(v) {
+  const k = kid(), e = edadDe(k), mismos = VIDEOS.filter(x => x.cat === v.cat && sirveEdad(x, e));
+  const i = mismos.findIndex(x => x.yt === v.yt);
+  return mismos[(i + 1) % mismos.length] || null;
+}
+function escudo(html) { const sh = $("#vShield"); sh.innerHTML = html || ""; sh.classList.toggle("msg", !!html); }
 function verVideo(yt) {
   const v = VIDEOS.find(x => x.yt === yt); if (!v) return;
   const k = kid(); if (k) { k.vistos = (k.vistos || 0) + 1; guardar(); }
+  YTP.v = v; YTP.terminado = false;
   $("#vTitle").textContent = v.t; $("#vCh").textContent = v.ch;
-  $("#vFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  $("#vYT").href = `https://www.youtube.com/watch?v=${v.yt}`;
-  const mas = VIDEOS.filter(x => x.cat === v.cat && x.yt !== v.yt && sirveEdad(x, edadDe(k))).slice(0, 6);
+  const mas = VIDEOS.filter(x => x.cat === v.cat && x.yt !== v.yt && sirveEdad(x, edadDe(k))).slice(0, 8);
   $("#vMas").innerHTML = mas.length ? `<div class="sect" style="margin-top:18px">Más de esta categoría</div><div class="vrow">${mas.map(x => vCard(x, k)).join("")}</div>` : "";
   $("#vMas").querySelectorAll("[data-yt]").forEach(c => c.onclick = () => verVideo(c.dataset.yt));
   $("#vMas").querySelectorAll("[data-fav]").forEach(b => b.onclick = ev => { ev.stopPropagation(); });
   $("#vplayer").classList.add("on"); document.body.style.overflow = "hidden"; $("#vplayer").scrollTop = 0;
+  pararVideo();
+  escudo(`<div class="vbig">⏳</div><p>Cargando video…</p>`);
+  const crear = intento => {
+    if (YTP.v !== v) return;
+    if (!(window.YT && YT.Player)) { cargarApiYT(); if (intento < 40) setTimeout(() => crear(intento + 1), 150); else videoSinApi(v); return; }
+    $("#vFrame").innerHTML = `<div id="vYT"></div>`;
+    YTP.player = new YT.Player("vYT", {
+      host: "https://www.youtube-nocookie.com", videoId: v.yt,
+      playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, origin: location.origin },
+      events: {
+        onReady: e => { try { e.target.playVideo(); } catch (er) {} setTimeout(() => { if (YTP.player && YTP.v === v && YTP.player.getPlayerState && YTP.player.getPlayerState() !== 1) escudo(`<div class="vbig">▶</div><p>Toca para ver</p>`); }, 1800); },
+        onStateChange: e => {
+          if (e.data === 1) { escudo(""); YTP.terminado = false; $("#vPlay").textContent = "⏸"; }
+          else if (e.data === 2) { $("#vPlay").textContent = "▶"; if (!YTP.terminado) escudo(`<div class="vbig">▶</div><p>En pausa · toca para seguir</p>`); }
+          else if (e.data === 0) finVideo(v);
+        },
+        onError: () => {
+          const sig = siguienteVideo(v);
+          escudo(`<div class="vbig">😕</div><p>Este video no se puede ver aquí.</p>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Ver otro video</button>` : ""}`);
+          const nb = $("#vShield [data-next]"); if (nb) nb.onclick = ev => { ev.stopPropagation(); verVideo(nb.dataset.next); };
+        }
+      }
+    });
+    clearInterval(YTP.tick);
+    YTP.tick = setInterval(actualizarBarra, 500);
+  };
+  crear(0);
 }
-function cerrarVideo() { $("#vFrame").innerHTML = ""; $("#vplayer").classList.remove("on"); document.body.style.overflow = ""; if (kid()) renderVideos(kid()); }
+// Si la API de YouTube no carga: video normal pero con las zonas de enlaces tapadas
+function videoSinApi(v) {
+  $("#vFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=0&iv_load_policy=3" title="${esc(v.t)}" allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe><div class="vcover top"></div><div class="vcover logo"></div>`;
+  escudo(""); $("#vShield").classList.add("off");
+}
+function finVideo(v) {
+  YTP.terminado = true; $("#vPlay").textContent = "▶";
+  const sig = siguienteVideo(v);
+  escudo(`<div class="vbig">🎉</div><p>¡Terminó!</p><div class="vend"><button class="btn ghost" type="button" data-again>🔁 Otra vez</button>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Siguiente</button>` : ""}</div>`);
+  const a = $("#vShield [data-again]"); if (a) a.onclick = ev => { ev.stopPropagation(); try { YTP.player.seekTo(0, true); YTP.player.playVideo(); } catch (er) {} };
+  const n = $("#vShield [data-next]"); if (n) n.onclick = ev => { ev.stopPropagation(); verVideo(n.dataset.next); };
+}
+function actualizarBarra() {
+  const p = YTP.player; if (!p || !p.getDuration) return;
+  try {
+    const d = p.getDuration() || 0, t = p.getCurrentTime() || 0;
+    const r = $("#vSeek"); if (r && !r.dataset.drag) { r.max = Math.max(1, Math.floor(d)); r.value = Math.floor(t); }
+    $("#vTime").textContent = `${tiempo(t)} / ${tiempo(d)}`;
+    // Se detiene un poco antes del final para que YouTube no muestre su pantalla de "más videos"
+    if (d > 5 && t >= d - 0.6 && !YTP.terminado) { p.pauseVideo(); finVideo(YTP.v); }
+  } catch (er) {}
+}
+function pararVideo() {
+  clearInterval(YTP.tick);
+  try { if (YTP.player && YTP.player.destroy) YTP.player.destroy(); } catch (er) {}
+  YTP.player = null; $("#vFrame").innerHTML = ""; $("#vShield").classList.remove("off");
+  $("#vSeek").value = 0; $("#vTime").textContent = "0:00 / 0:00"; $("#vPlay").textContent = "⏸";
+}
+function playPausa() {
+  const p = YTP.player; if (!p || !p.getPlayerState) return;
+  if (YTP.terminado) return;
+  try { if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo(); } catch (er) {}
+}
+$("#vShield").onclick = () => { if (!$("#vShield").classList.contains("msg") || /▶|⏳/.test($("#vShield").textContent)) playPausa(); };
+$("#vPlay").onclick = playPausa;
+$("#vBack").onclick = () => { try { YTP.player.seekTo(Math.max(0, YTP.player.getCurrentTime() - 10), true); } catch (er) {} };
+$("#vFwd").onclick = () => { try { YTP.player.seekTo(YTP.player.getCurrentTime() + 10, true); } catch (er) {} };
+$("#vSeek").oninput = e => { e.target.dataset.drag = "1"; };
+$("#vSeek").onchange = e => { delete e.target.dataset.drag; try { YTP.player.seekTo(+e.target.value, true); } catch (er) {} };
+$("#vFull").onclick = () => {
+  const box = $("#vBox");
+  try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (box.requestFullscreen || box.webkitRequestFullscreen).call(box); } catch (er) {}
+  try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {}); } catch (er) {}
+};
+function cerrarVideo() {
+  YTP.v = null; pararVideo();
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (er) {}
+  $("#vplayer").classList.remove("on"); document.body.style.overflow = ""; if (kid()) renderVideos(kid());
+}
 $("#vClose").onclick = cerrarVideo;
 
 // ================= GUÍA (se activa sola la primera vez) =================
@@ -1879,7 +2040,7 @@ const GUIAS = {
     { el: "#hero", t: "Su perfil y nivel", p: "Aquí ve su <b>avatar</b>, su <b>nivel</b> y cuántas <b>estrellas</b> tiene. Cada 100 estrellas ganadas sube de nivel." },
     { el: "#tabMis", t: "🎯 Misiones de hoy", p: "Sus misiones por <b>mañana, tarde y noche</b>. Cuando cumpla una, toca <b>¡Lo hice!</b> y gana sus estrellas con confeti y sonido.", before: () => $("#tabs [data-t=mis]").click() },
     { el: "#tabs [data-t=jue]", t: "🎮 Juegos para aprender", p: "Juegos <b>según su edad</b>: colores, animales, vocales, números, sílabas, sumas, tablas y más. Ahora con memoria, ¿qué sigue?, inglés, la hora, el dinero, fracciones y capitales de Colombia. Leen las preguntas <b>en voz alta</b> para los que aún no saben leer. No dan estrellas: son para aprender jugando y ganar logros." },
-    { el: "#tabs [data-t=vid]", t: "📺 Videos", p: "Canciones infantiles, cuentos, vocales, abecedario, números, colores, animales, hábitos, ciencia, canciones para dormir e inglés. Son videos de los canales infantiles <b>más vistos de YouTube</b>, elegidos según su edad. Puede guardar sus favoritos con ❤️." },
+    { el: "#tabs [data-t=vid]", t: "📺 Videos", p: "Canciones infantiles, cuentos, vocales, abecedario, números, colores, animales, hábitos, ciencia, canciones para dormir e inglés. Son videos de los canales infantiles <b>más vistos de YouTube</b>, elegidos según su edad. Puede guardar sus favoritos con ❤️. En <b>modo seguro</b>: no puede salir a YouTube ni tocar anuncios." },
     { el: "#tabs [data-t=rew]", t: "🎁 Premios y meta", p: "Aquí ve los premios que tú creaste y <b>cuánto le falta</b>. Puede elegir uno como <b>🚩 su meta</b> de ahorro y verla en su tarjeta. Cuando le alcance, toca <b>Canjear</b>." },
     { el: "#heroChips", t: "🔥 Racha y logros", p: "Cada día que cumple al menos una misión suma a su <b>racha</b>. Los días sin misiones programadas no la rompen." },
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
@@ -1895,6 +2056,7 @@ const GUIAS = {
     { el: "#ppMis", t: "🎯 Misiones", p: "Crea, edita o borra misiones. Elige <b>qué días</b> aplica cada una (por ejemplo, la tarea solo de lunes a viernes). Usa <b>💡 Sugeridas</b>: te mostramos las que sirven para la edad de tus hijos." },
     { el: "#ppRew", t: "🎁 Premios", p: "Define los premios reales y cuántas estrellas cuestan." },
     { el: "#ppAjustes", t: "⚙️ Ajustes", p: "Activa <b>Aprobar misiones</b> si quieres revisar antes de sumar estrellas. También cambias el PIN y haces copias de seguridad." },
+    { el: "#ppAjustes", t: "🔒 Modo seguro", p: "Los niños <b>no pueden salir de la app</b>: los videos tienen controles propios sin enlaces a YouTube ni anuncios tocables, y todo enlace externo pide tu PIN. En Ajustes te explicamos cómo fijar la pantalla del celular para que solo usen DL KIDS." },
     { el: "#ppClose", t: "🔓 Salir", p: "Al terminar, toca <b>Salir</b> para que tus hijos no puedan cambiar nada." },
     { el: "#ppPlan", t: "👑 Tu plan", p: "Aquí ves tu plan y activas <b>PRO</b> con tu código.", fin: "Entendido" }
   ]
@@ -1979,6 +2141,28 @@ setTimeout(() => {
   if (!PROXIMO && !S.setup && !visto && !tourOn()) startTour("inicio");
 }, 900);
 setTimeout(revisarPro, 2500);
+// ================= MODO SEGURO: que los niños no se salgan de la app =================
+// 1) Cualquier enlace que lleve fuera de la app (WhatsApp, redes, otras páginas) pide el PIN de papás.
+document.addEventListener("click", async e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a || PROXIMO) return;
+  let url; try { url = new URL(a.href, location.href); } catch (er) { return; }
+  const externo = url.origin !== location.origin || a.target === "_blank";
+  if (!externo || pp.on || !S.setup || !S.pin || a.dataset.libre) return;
+  e.preventDefault(); e.stopPropagation();
+  if (await verificarPin("Salir de DL KIDS")) window.open(url.href, "_blank", "noopener");
+}, true);
+// 2) El botón "atrás" del celular cierra lo que esté abierto en vez de salir de la app.
+function guardaAtras() { try { history.pushState({ dlkids: 1 }, ""); } catch (er) {} }
+addEventListener("popstate", () => {
+  if (TOUR) endTour();
+  else if ($("#vplayer").classList.contains("on")) cerrarVideo();
+  else if (JG) cerrarJuego();
+  else if ($("#scrim").classList.contains("on")) closeSheet();
+  else if (pp.on) cerrarPP();
+  else if (S.setup && !PROXIMO) toast("🔒 Estás en DL KIDS. Pídele a papá o mamá si quieres salir.");
+  guardaAtras();
+});
+if (!PROXIMO) guardaAtras();
 // Enlace "¿Olvidaste el PIN?" en el teclado del PIN
 document.addEventListener("click", e => { if (e.target.closest("[data-olvide]")) { closeSheet(); setTimeout(olvidePin, 200); } });
 </script>
