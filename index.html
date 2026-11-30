@@ -205,6 +205,8 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 30px}
 .vframein,.vframein iframe,.vframein>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vshield{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
 .vshield.msg{background:rgba(6,5,26,.82)}
+/* Hueco en la esquina de abajo a la derecha: ahí YouTube pone "Saltar" en los anuncios. Solo eso queda tocable. */
+.vshield.saltar{clip-path:polygon(0 0,100% 0,100% 78%,80% 78%,80% 97%,100% 97%,100% 100%,0 100%)}
 .vshield.off{display:none}
 .vshield p{margin:0;font-weight:900;font-size:15px}
 .vshield .vbig{width:72px;height:72px;border-radius:50%;background:rgba(239,68,68,.92);display:grid;place-items:center;font-size:30px}
@@ -519,7 +521,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL KIDS v1.4.5 · Misiones y Premios © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL KIDS v1.4.6 · Misiones y Premios © <span id="year">2026</span></p>
 </footer>
 
 <!-- Reproductor de videos -->
@@ -2057,7 +2059,8 @@ function siguienteVideo(v) {
   const i = mismos.findIndex(x => x.yt === v.yt);
   return mismos[(i + 1) % mismos.length] || null;
 }
-function escudo(html) { const sh = $("#vShield"); sh.innerHTML = html || ""; sh.classList.toggle("msg", !!html); }
+// completo = true tapa todo el video (pantallas de "Terminó" y de error); si no, deja libre el botón "Saltar" de los anuncios
+function escudo(html, completo) { const sh = $("#vShield"); sh.innerHTML = html || ""; sh.classList.toggle("msg", !!html); sh.classList.toggle("saltar", !completo); }
 function verVideo(yt) {
   const v = VIDEOS.find(x => x.yt === yt); if (!v) return;
   const k = kid(); if (k) { k.vistos = (k.vistos || 0) + 1; guardar(); }
@@ -2078,7 +2081,7 @@ function verVideo(yt) {
       host: "https://www.youtube-nocookie.com", videoId: v.yt,
       playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, disablekb: 1, iv_load_policy: 3, cc_load_policy: 0, origin: location.origin },
       events: {
-        onReady: e => { try { e.target.playVideo(); } catch (er) {} setTimeout(() => { if (YTP.player && YTP.v === v && YTP.player.getPlayerState && YTP.player.getPlayerState() !== 1) escudo(`<div class="vbig">▶</div><p>Toca para ver</p>`); }, 1800); },
+        onReady: e => { try { e.target.playVideo(); } catch (er) {} setTimeout(() => { if (YTP.player && YTP.v === v && YTP.player.getPlayerState && YTP.player.getPlayerState() !== 1) escudo(`<div class="vbig">▶</div><p>Toca para ver</p><small style="font-weight:800;opacity:.8">Si sale un anuncio, toca <b>Saltar</b> abajo a la derecha</small>`); }, 1800); },
         onStateChange: e => {
           if (e.data === 1) { escudo(""); YTP.terminado = false; $("#vPlay").textContent = "⏸"; }
           else if (e.data === 2) { $("#vPlay").textContent = "▶"; if (!YTP.terminado) escudo(`<div class="vbig">▶</div><p>En pausa · toca para seguir</p>`); }
@@ -2087,7 +2090,7 @@ function verVideo(yt) {
         onError: () => {
           marcarMalo(v.yt);
           const sig = siguienteVideo(v);
-          escudo(`<div class="vbig">😕</div><p>Este video no se puede ver aquí.</p>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Ver otro video</button>` : ""}`);
+          escudo(`<div class="vbig">😕</div><p>Este video no se puede ver aquí.</p>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Ver otro video</button>` : ""}`, true);
           const nb = $("#vShield [data-next]"); if (nb) nb.onclick = ev => { ev.stopPropagation(); verVideo(nb.dataset.next); };
         }
       }
@@ -2105,7 +2108,7 @@ function videoSinApi(v) {
 function finVideo(v) {
   YTP.terminado = true; $("#vPlay").textContent = "▶";
   const sig = siguienteVideo(v);
-  escudo(`<div class="vbig">🎉</div><p>¡Terminó!</p><div class="vend"><button class="btn ghost" type="button" data-again>🔁 Otra vez</button>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Siguiente</button>` : ""}</div>`);
+  escudo(`<div class="vbig">🎉</div><p>¡Terminó!</p><div class="vend"><button class="btn ghost" type="button" data-again>🔁 Otra vez</button>${sig && sig.yt !== v.yt ? `<button class="btn grn" type="button" data-next="${sig.yt}">▶ Siguiente</button>` : ""}</div>`, true);
   const a = $("#vShield [data-again]"); if (a) a.onclick = ev => { ev.stopPropagation(); try { YTP.player.seekTo(0, true); YTP.player.playVideo(); } catch (er) {} };
   const n = $("#vShield [data-next]"); if (n) n.onclick = ev => { ev.stopPropagation(); verVideo(n.dataset.next); };
 }
