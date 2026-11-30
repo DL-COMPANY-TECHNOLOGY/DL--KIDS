@@ -2191,6 +2191,28 @@ const GUIAS = {
     { el: "#ppPlan", t: "👑 Tu plan", p: "Aquí ves tu plan y activas <b>PRO</b> con tu código.", fin: "Entendido" }
   ]
 };
+// La guía avanza sola: lee cada paso en voz alta y pasa al siguiente al terminar.
+// Sin voz (apagada o sin permiso del celular) avanza al ritmo de lectura.
+const GV = { tok: 0, t: null, bloq: false };
+function guiaCallar() { GV.tok++; clearTimeout(GV.t); try { if (VOZ.ok) speechSynthesis.cancel(); } catch (e) {} }
+function guiaVoz(s, i, last) {
+  guiaCallar(); const tok = GV.tok;
+  const texto = (s.t + ". " + s.p).replace(/<[^>]+>/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
+  const sig = (ms) => { if (last) return; clearTimeout(GV.t); GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i) { TOUR.i++; showStep(); } }, ms); };
+  const porLectura = () => sig(Math.max(4000, texto.split(" ").length * 280 + 1500));
+  if (!VOZ.ok || !S.ajustes.voz) { porLectura(); return; }
+  let empezo = false;
+  try {
+    const u = new SpeechSynthesisUtterance(texto); u.lang = "es-CO"; u.rate = 1.02;
+    u.onstart = () => { empezo = true; sig(texto.split(" ").length * 520 + 6000); };
+    u.onend = () => { if (tok === GV.tok && empezo) sig(900); };
+    u.onerror = (e) => { if (tok !== GV.tok || empezo) return; if (e && e.error === "not-allowed") GV.bloq = true; porLectura(); };
+    speechSynthesis.speak(u);
+  } catch (e) { porLectura(); return; }
+  setTimeout(() => { if (tok === GV.tok && !empezo) { GV.bloq = true; porLectura(); } }, 1800);
+}
+// El celular solo deja hablar después de un toque: al primer toque se lee el paso actual
+document.addEventListener("pointerdown", () => { if (!GV.bloq || !TOUR) return; GV.bloq = false; const i = TOUR.i; setTimeout(() => { if (TOUR && TOUR.i === i) guiaVoz(TOUR.steps[i], i, i === TOUR.steps.length - 1); }, 60); }, true);
 let TOUR = null;
 const tourOn = () => !!TOUR;
 function startTour(kind) {
@@ -2205,7 +2227,7 @@ function endTour() {
   if (!TOUR) return;
   try { localStorage.setItem("dlkids_tour_" + TOUR.kind, "1"); } catch (e) {}
   TOUR = null; $("#tour").classList.remove("on");
-  try { speechSynthesis.cancel(); } catch (e) {}
+  guiaCallar();
 }
 function showStep() {
   const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
@@ -2227,10 +2249,10 @@ function showStep() {
   tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
   const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
   const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
-  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { S.ajustes.voz = !S.ajustes.voz; guardar(); tv.textContent = S.ajustes.voz ? "🔊" : "🔇"; if (S.ajustes.voz) hablar(s.t + ". " + s.p); else try { speechSynthesis.cancel(); } catch (e) {} };
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { S.ajustes.voz = !S.ajustes.voz; guardar(); tv.textContent = S.ajustes.voz ? "🔊" : "🔇"; guiaVoz(s, i, last); };
   if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(pintar, 380); }
   pintar();
-  hablar(s.t + ". " + s.p);
+  guiaVoz(s, i, last);
 }
 addEventListener("resize", () => { if (TOUR) showStep(); });
 function guiaActual() { return pp.on ? "papas" : (S.setup && S.kids.length ? "app" : "inicio"); }
