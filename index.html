@@ -1474,7 +1474,7 @@ function pintarPago(pais) {
 async function pagarDodo(pais) {
   if (!pp.on && S.setup && S.pin && !(await verificarPin("Pagar DL KIDS PRO"))) return;
   if (CFG.DODO_LINK) {
-    const u = CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_KIDS&metadata_pais=" + encodeURIComponent(pais) +
+    const u = CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_KIDS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) +
       "&metadata_celular=" + encodeURIComponent(S.device || "") + "&redirect_url=" + encodeURIComponent(location.origin + location.pathname + "?pago=ok");
     window.open(u, "_blank", "noopener");
   } else {
@@ -1482,14 +1482,57 @@ async function pagarDodo(pais) {
   }
 }
 // Al volver de la página de pago (?pago=ok)
+// ===== Pago con tarjeta (Dodo): activación automática =====
+// Antes de pagar se crea una referencia secreta en este celular; Dodo la devuelve a la
+// función de pagos, que crea el código PRO. La app lo pregunta y se activa sola.
+const PAGO_REF_KEY = "dl_pagoref_kids";
+function borrarPagoRef() { try { localStorage.removeItem(PAGO_REF_KEY); } catch (e) {} }
+function pagoRef(nuevo) {
+  let r = null; try { r = JSON.parse(localStorage.getItem(PAGO_REF_KEY) || "null"); } catch (e) {}
+  if (nuevo && (!r || !r.ref || Date.now() - r.ts > 30 * 864e5)) {
+    const a = new Uint8Array(18); crypto.getRandomValues(a);
+    r = { ref: Array.from(a, b => b.toString(16).padStart(2, "0")).join(""), ts: Date.now() };
+    try { localStorage.setItem(PAGO_REF_KEY, JSON.stringify(r)); } catch (e) {}
+  }
+  return r || { ref: "" };
+}
+let buscandoPago = false;
+async function buscarPagoTarjeta(intentos) {
+  const r = pagoRef(false);
+  if (!r.ref || buscandoPago || !navigator.onLine) return false;
+  if (S.pro || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
+  buscandoPago = true;
+  try {
+    for (let i = 0; i < (intentos || 1); i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 5000));
+      let j = null; try { j = await rpc("pago_tarjeta_codigo", { p_app: "kids", p_ref: r.ref }); } catch (e) {}
+      if (j && j.ok && j.codigo) {
+        closeSheet();
+        const ok = await canjearCodigo(j.codigo);
+        if (ok) { borrarPagoRef(); setTimeout(() => toast("💳 Pago recibido · Tu código: " + j.codigo), 2800); }
+        return ok;
+      }
+    }
+  } finally { buscandoPago = false; }
+  return false;
+}
+// Al volver de la página de pago (?pago=ok) o al regresar a la app
 function revisarRegresoPago() {
   let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
-  if (!ok || PROXIMO) return;
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscarPagoTarjeta(3); });
+  if (!ok || PROXIMO) { setTimeout(() => buscarPagoTarjeta(1), 2500); return; }
   try { history.replaceState(null, "", location.pathname); } catch (e) {}
-  setTimeout(() => openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
-    <p class="hint" style="text-align:center">Te enviaremos tu <b>código de activación</b> de DL KIDS PRO. Si quieres recibirlo más rápido, escríbenos por WhatsApp.</p>
-    <a class="btn wa wide" data-libre="1" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}). ¿Me envían mi código de activación?`)}">💬 Pedir mi código por WhatsApp</a>
-    <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; }), 1200);
+  setTimeout(async () => {
+    openSheet(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Estamos confirmando tu pago para activar <b>DL KIDS PRO</b> en este celular. Tarda unos segundos…</p>`, null);
+    if (await buscarPagoTarjeta(14)) return;
+    if (S.pro) { closeSheet(); return; }
+    closeSheet();
+    openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Tu pago aún se está confirmando. <b>DL KIDS PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
+      <a class="btn wa wide" data-libre="1" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}) y no se activó solo. ¿Me ayudan?`)}">💬 Escribir por WhatsApp</a>
+      <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+  }, 1200);
 }
 $("#plansBtn").onclick = abrirPlanes;
 $("#fPlans").onclick = abrirPlanes;
