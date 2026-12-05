@@ -2395,12 +2395,43 @@ addEventListener("popstate", () => {
   else if (S.setup && !PROXIMO) toast("🔒 Estás en DL KIDS. Pídele a papá o mamá si quieres salir.");
   guardaAtras();
 });
+// ================= ARIA: arranque guiado para papá y mamá (solo en el modo papás) =================
+window.DL_ARRANQUE = function () {
+  if (PROXIMO || !S || !S.setup || !pp.on || TOUR) return null;
+  const kids = S.kids || [], cumplidas = kids.reduce((a, k) => a + (k.misTotal || 0), 0);
+  const pasos = [
+    { id: "hijo", t: "Agrega a tu hijo con su edad", hecho: kids.length > 0, irTexto: "Agregar a mi hijo", ir: () => editarHijo(),
+      ayuda: "Pon su *nombre*, su *edad* y elige su avatar. Con la edad la app le sugiere misiones y juegos que le sirven de verdad." },
+    { id: "misiones", t: "Elige las misiones del día", hecho: (S.misiones || []).length >= 3, irTexto: "Agregar una misión", ir: () => editarMision(),
+      ayuda: "Tender la cama, cepillarse, hacer tareas, recoger juguetes… Elige para *mañana, tarde y noche* y los días que tú quieras. Empieza con 3 o 4 fáciles para que gane confianza." },
+    { id: "premios", t: "Define los premios que puede ganar", hecho: (S.premios || []).length >= 2, irTexto: "Agregar un premio", ir: () => editarPremio(),
+      ayuda: "TV, helado, un paseo, escoger la película… Pon cuántas *estrellas* cuesta cada uno. Que haya premios pequeños (rápidos de ganar) y uno grande para ahorrar." },
+    { id: "cumplir", t: "Que tu hijo cumpla su primera misión", hecho: cumplidas > 0, irTexto: "Salir al modo niño", ir: () => cerrarPP(),
+      ayuda: "Sal del modo papás y entrégale el celular: él toca la misión cuando la cumple y gana estrellas con sonido y confeti 🎉. Celébrale también tú." },
+    { id: "canje", t: "Que cambie sus estrellas por un premio", hecho: (S.canjes || []).length > 0, irTexto: "Salir al modo niño", ir: () => cerrarPP(),
+      ayuda: "Cuando junte las estrellas, él mismo canjea el premio en *Premios* y a ti te queda registrado para entregárselo. Cumplir lo prometido es lo que mantiene el hábito." }
+  ];
+  let resumen = null;
+  if (kids.length) {
+    const l = [];
+    kids.forEach(k => {
+      const d = diaInfo(k, new Date()), r = racha(k);
+      l.push((k.avatar || "🧒") + " *" + (k.nombre || "Tu hijo") + "*: " + d.h + " de " + d.t + " misiones hoy · ⭐ " + (k.stars || 0) + (r > 1 ? " · 🔥 " + r + " días seguidos" : ""));
+    });
+    let pend = 0; Object.values(S.marcas || {}).forEach(m => Object.values(m || {}).forEach(v => { if (v === "p") pend++; }));
+    if (pend) l.push("✋ *" + pend + "* misión(es) esperando que las apruebes.");
+    const sinEntregar = (S.canjes || []).filter(c => !c.entregado).length;
+    if (sinEntregar) l.push("🎁 *" + sinEntregar + "* premio(s) por entregar.");
+    resumen = { texto: l.join("\n"), acciones: [{ t: "📊 Ver el reporte", ir: () => reporte(kids[0]) }] };
+  }
+  return { titulo: "Hábitos sin peleas en 5 pasos", que: "DL KIDS", pasos, resumen };
+};
 if (!PROXIMO) guardaAtras();
 // Enlace "¿Olvidaste el PIN?" en el teclado del PIN
 document.addEventListener("click", e => { if (e.target.closest("[data-olvide]")) { closeSheet(); setTimeout(olvidePin, 200); } });
 </script>
 <!-- ARIA · asistente de soporte de DL COMPANY (atiende los botones de WhatsApp de la app) -->
 <script>window.DL_CHAT_APP='kids';</script>
-<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=2" async></script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=3" async></script>
 </body>
 </html>
