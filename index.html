@@ -787,7 +787,11 @@ function colaFestejos(lista) {
   FEST.t = setTimeout(sig, 1900);
 }
 function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); } }
-function esPro() { return !!(S.pro && S.pro.codigo); }
+// PRO tiene fecha de vencimiento (oferta: 12 meses; mensual: 1 mes) con 3 días de gracia
+const GRACIA = 3 * 864e5;
+const proVence = () => S.pro && S.pro.vence ? new Date(S.pro.vence).getTime() : 0;
+function esPro() { return !!(S.pro && S.pro.codigo) && (!proVence() || proVence() + GRACIA > Date.now()); }
+const proVencido = () => !!(S.pro && S.pro.codigo) && !esPro();
 function limite(tipo) { return esPro() ? Infinity : CFG.GRATIS[tipo]; }
 function kid() { return S.kids.find(k => k.id === S.activo) || S.kids[0] || null; }
 function nivel(k) { const e = k.ganadas || 0; return { n: Math.floor(e / 100) + 1, p: e % 100 }; }
@@ -940,23 +944,30 @@ async function canjearCodigo(codigo) {
   try {
     const r = await rpc("kids_canjear", { p_codigo: codigo, p_dispositivo: S.device });
     if (r && r.ok) {
-      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardar();
+      const venceMs = r.vence ? new Date(r.vence).getTime() : 0;
+      S.pro = { codigo, ts: Date.now(), check: Date.now(), vence: r.vence || null, anual: !!venceMs && venceMs - Date.now() > 200 * 864e5 }; guardar();
       confeti(180); sonNivel(); celebrar("¡Ya tienes DL KIDS PRO!", "👑");
       render(); if (pp.on) renderPP();
       return true;
     }
+    if (r && r.vencido) { S.pro = { codigo, ts: Date.now(), check: Date.now(), vence: r.vence, anual: !!(S.pro && S.pro.anual) }; guardar(); render(); }
     await avisar("❌ No se pudo activar", esc((r && r.msg) || "Código no válido."));
   } catch (e) { await avisar("⚠️ Sin conexión", "No pudimos validar el código. Revisa tu internet e intenta de nuevo."); }
   return false;
 }
-// Revisa cada 3 días que el código siga activo (si DL COMPANY lo anuló, vuelve a Gratis)
-async function revisarPro() {
-  if (!esPro() || !navigator.onLine) return;
-  if (Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+// Revisa el código y su fecha de vencimiento (cada día, o seguido cuando está por vencer)
+async function revisarPro(ya) {
+  if (!S.pro || !S.pro.codigo || !navigator.onLine) return;
+  const cerca = proVence() && proVence() - Date.now() < 6 * 864e5;
+  if (!ya && !cerca && Date.now() - (S.pro.check || 0) < 864e5) return;
   try {
-    const ok = await rpc("kids_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
-    if (ok === true) { S.pro.check = Date.now(); guardar(); }
-    else if (ok === false) { S.pro = null; guardar(); render(); toast("Tu código PRO ya no está activo en este celular"); }
+    const r = await rpc("kids_estado", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      const antes = esPro();
+      S.pro.check = Date.now(); S.pro.vence = r.vence || null; guardar();
+      if (!antes && esPro()) toast("👑 ¡PRO renovado! Activo hasta el " + fechaVence());
+      render(); if (pp.on) renderPP();
+    } else if (r && r.ok === false) { S.pro = null; guardar(); render(); toast("Tu código PRO ya no está activo en este celular"); }
   } catch (e) {}
 }
 
@@ -1205,7 +1216,7 @@ function renderPP() {
     <p class="hint" style="margin:10px 0 0;font-size:12.5px">Las misiones se reinician solas cada día; las estrellas nunca se borran. Usa la copia de seguridad para pasar todo a otro celular.</p>
   </div>
   <div class="box" id="ppPlan"><h4>👑 Mi plan <span class="badge ${pro ? "pro" : "free"}">${pro ? "PRO" : "GRATIS"}</span></h4>
-    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados, todos los avatares y todos los juegos. Pago único de <b>${precioAmbos()}</b>.`}</p>
+    <p class="hint" style="margin:0 0 10px">${pro ? `Tienes <b>DL KIDS PRO</b> activo en este celular con el código <b>${esc(S.pro.codigo)}</b>${proVence() ? ` hasta el <b>${fechaVence()}</b>` : ""}. ¡Gracias por apoyar a DL COMPANY!` : `Con <b>PRO</b> tienes hijos, misiones y premios ilimitados, todos los avatares y todos los juegos. Desde <b>${precioTxt()} al mes</b>, o el año completo al precio de un mes con la oferta de 24 horas.`}</p>
     <div class="grid2"><button class="btn gold" id="ppPlanes">${pro ? "Ver mi plan" : "👑 Ver planes"}</button><a class="btn wa" style="text-align:center;text-decoration:none" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Necesito ayuda con DL KIDS")}" target="_blank" rel="noopener">💬 Soporte</a></div>
     <button class="btn ghost wide dl-only" style="margin-top:8px" id="ppInstall">📲 Descargar app en este celular</button>
   </div>
@@ -1435,18 +1446,61 @@ async function olvidePin() {
 
 // ================= PLANES =================
 function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+// ===== OFERTA DE 24 HORAS: paga 1 mes y te damos el año =====
+// Empieza la primera vez que llegan a un límite del plan Gratis o abren los planes.
+// Durante 24 horas: PRO por 12 meses al precio de 1 mes. Después del año sigue a mitad de precio.
+// Sin la oferta: PRO mensual al precio normal.
+const OFERTA = { MS: 24 * 3600e3, KEY: "dl_oferta_kids", RENUEVA: 10000, RENUEVA_USD: 3 };
+const ofertaInicio = () => { try { return +localStorage.getItem(OFERTA.KEY) || 0; } catch (e) { return 0; } };
+function iniciarOferta() { if (esPro() || ofertaInicio()) return; try { localStorage.setItem(OFERTA.KEY, String(Date.now())); } catch (e) {} }
+const ofertaFin = () => ofertaInicio() ? ofertaInicio() + OFERTA.MS : 0;
+const enOferta = () => !esPro() && !proVencido() && ofertaFin() > Date.now();
+function restaOferta() { const ms = Math.max(0, ofertaFin() - Date.now()), h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 6e4), x = Math.floor(ms % 6e4 / 1e3); return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; }
+const horaFinOferta = () => new Date(ofertaFin()).toLocaleString("es-CO", { weekday: "long", hour: "numeric", minute: "2-digit" });
+const fechaVence = () => proVence() ? new Date(proVence()).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }) : "";
+const precioRenueva = () => S.pro && S.pro.anual ? (EN_CO ? `$${fmt(OFERTA.RENUEVA)} COP al mes` : `US$${OFERTA.RENUEVA_USD} al mes`) : (EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP al mes` : `US$${CFG.PRECIO_USD} al mes`);
+let relojOferta = 0;
+function correrRelojOferta() {
+  clearInterval(relojOferta);
+  relojOferta = setInterval(() => {
+    const el = $("#ofReloj");
+    if (!el) { clearInterval(relojOferta); return; }
+    if (!enOferta()) { clearInterval(relojOferta); closeSheet(); setTimeout(abrirPlanes, 250); return; }
+    el.textContent = restaOferta();
+  }, 1000);
+}
+function ofertaHTML() {
+  if (!enOferta()) return "";
+  return `<div style="margin:0 0 12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-align:center;box-shadow:0 8px 24px rgba(239,68,68,.3)">
+    <div style="font-size:12px;font-weight:900;letter-spacing:1.5px">🎁 OFERTA SOLO POR HOY</div>
+    <div style="font-size:19px;font-weight:900;margin:4px 0">Paga 1 mes y te damos el AÑO completo</div>
+    <div style="font-size:13px;opacity:.95">PRO por 12 meses a ${EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`}. Después sigues a mitad de precio: ${EN_CO ? `$${fmt(OFERTA.RENUEVA)}` : `US$${OFERTA.RENUEVA_USD}`} al mes.</div>
+    <div style="margin-top:8px;font-size:12px;font-weight:800">Se acaba en</div>
+    <div id="ofReloj" style="font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px">${restaOferta()}</div>
+  </div>`;
+}
+// Aviso de renovación: faltan 5 días o menos, o el plan ya venció
+function renovarHTML() {
+  if (!S.pro || !S.pro.codigo || !proVence()) return "";
+  const dias = Math.ceil((proVence() - Date.now()) / 864e5), venc = proVencido();
+  if (!venc && dias > 5) return "";
+  return `<div class="pend" style="margin-top:8px">${venc ? `⚠️ Tu plan PRO venció el <b>${fechaVence()}</b>. Renuévalo y sigues con el mismo código y todos tus datos.` : `⏳ Tu PRO vence ${dias <= 0 ? "hoy" : dias === 1 ? "mañana" : "en " + dias + " días"} (${fechaVence()}).`}</div>
+    <button class="btn gold wide" id="renBtn" style="margin-top:6px">🔄 Renovar mi PRO · ${precioRenueva()}</button>`;
+}
 function pedirPro(msg) {
+  iniciarOferta();
   openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
     sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
 }
 function abrirPlanes() {
+  iniciarOferta();
   const pro = esPro();
-  openSheet(`<h3>👑 Planes de DL KIDS</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
+  openSheet(`<h3>👑 Planes de DL KIDS</h3>${ofertaHTML()}<p class="hint">Empieza gratis. ${enOferta() ? "Aprovecha la oferta de hoy y pásate" : "Pásate"} a PRO: tareas sin peleas y todos los juegos.</p>
     <div class="plans">
       <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👧 1 hijo</li><li>🎯 Hasta 3 misiones</li><li>🎁 Hasta 2 premios</li><li>🦖 2 avatares</li><li>🎮 Juegos básicos</li><li>📱 Datos en este celular</li></ul></div>
-      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#fde68a">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#fde68a">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>${enOferta() ? "🎁 por 1 año" : "al mes"} · COP</small><small style="color:#fde68a">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>${enOferta() ? "🎁 por 1 año" : "al mes"} · dólares</small><small style="color:#fde68a">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>👨‍👩‍👧‍👦 Hijos ilimitados</li><li>🎯 Misiones ilimitadas</li><li>🎁 Premios ilimitados</li><li>🦄 Todos los avatares</li><li>🎮 Todos los juegos</li><li>📲 Hasta 3 celulares</li></ul></div>
     </div>
-    ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : `
+    ${pro ? `<div class="pend" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#a7f3d0">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b>${proVence() ? `<br>📅 Activo hasta el <b>${fechaVence()}</b>. Después renuevas por ${precioRenueva()}.` : ""}</div>${renovarHTML()}` : `${renovarHTML()}
     <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
     <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
     <div id="pagoBox" style="margin-top:10px"></div>
@@ -1455,6 +1509,9 @@ function abrirPlanes() {
     <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:#7dd3fc">política de reembolsos</a>.</p>
     <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
       sh.querySelector("[data-x]").onclick = closeSheet;
+      if (enOferta()) correrRelojOferta();
+      const rb = sh.querySelector("#renBtn");
+      if (rb) rb.onclick = () => { window.open(waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Quiero renovar mi plan PRO (${precioRenueva()}). Mi código es ${S.pro.codigo}.`), "_blank", "noopener"); setTimeout(() => revisarPro(true), 60000); };
       const sel = sh.querySelector("#paisPago");
       if (sel) { sel.onchange = () => { try { localStorage.setItem("dlkids_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
       const b = sh.querySelector("#codBtn");
@@ -1469,22 +1526,22 @@ function abrirPlanes() {
 function pintarPago(pais) {
   const box = $("#pagoBox"); if (!box) return;
   if (pais === "Colombia") {
-    box.innerHTML = `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+    box.innerHTML = `<a class="btn wa wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(enOferta() ? `Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en COLOMBIA y quiero la OFERTA de hoy: PRO por 1 año a $${fmt(CFG.PRECIO_PRO)} COP (válida hasta el ${horaFinOferta()}). ¿Cómo pago?` : `Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en COLOMBIA y quiero el plan PRO mensual ($${fmt(CFG.PRECIO_PRO)} COP al mes). ¿Cómo pago?`)}">🇨🇴 ${enOferta() ? `🎁 Quiero el año de PRO · $${fmt(CFG.PRECIO_PRO)} COP` : `Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP al mes`}</a>
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
   } else {
-    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito en la página segura de pago. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 ${enOferta() ? "🎁 1 año de PRO" : "PRO por 1 mes"} · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD}</b> con tarjeta de crédito o débito en la página segura de pago ${enOferta() ? "y te damos <b>12 meses de PRO</b>" : "por <b>1 mes de PRO</b>"}. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
     $("#payDodo").onclick = () => pagarDodo(pais);
   }
 }
 async function pagarDodo(pais) {
   if (!pp.on && S.setup && S.pin && !(await verificarPin("Pagar DL KIDS PRO"))) return;
   if (CFG.DODO_LINK) {
-    const u = CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_KIDS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) +
+    const u = CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_KIDS&metadata_oferta=" + (enOferta() ? "1" : "0") + "&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) +
       "&metadata_celular=" + encodeURIComponent(S.device || "") + "&redirect_url=" + encodeURIComponent(location.origin + location.pathname + "?pago=ok");
     window.open(u, "_blank", "noopener");
   } else {
-    window.open(waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+    window.open(waLink(`Hola DL Company 👋 Vengo de la app DL KIDS. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD}${enOferta() ? ", oferta de 1 año" : " por 1 mes"}).`), "_blank", "noopener");
   }
 }
 // Al volver de la página de pago (?pago=ok)
@@ -1506,7 +1563,7 @@ let buscandoPago = false;
 async function buscarPagoTarjeta(intentos) {
   const r = pagoRef(false);
   if (!r.ref || buscandoPago || !navigator.onLine) return false;
-  if (S.pro || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
+  if (esPro() || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
   buscandoPago = true;
   try {
     for (let i = 0; i < (intentos || 1); i++) {
@@ -1532,7 +1589,7 @@ function revisarRegresoPago() {
     openSheet(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
       <p class="hint" style="text-align:center">Estamos confirmando tu pago para activar <b>DL KIDS PRO</b> en este celular. Tarda unos segundos…</p>`, null);
     if (await buscarPagoTarjeta(14)) return;
-    if (S.pro) { closeSheet(); return; }
+    if (esPro()) { closeSheet(); return; }
     closeSheet();
     openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
       <p class="hint" style="text-align:center">Tu pago aún se está confirmando. <b>DL KIDS PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
@@ -1551,8 +1608,13 @@ $("#dlfLogo").addEventListener("click", () => {
 });
 let adminClave = "";
 // Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
-function msgCodigo(c) {
-  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL KIDS* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app, toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+function msgRenovado(c, vence) {
+  const f = new Date(vence).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL KIDS* quedó renovado hasta el *${f}* 🎉 Sigues con el mismo código: *${c}*\n\nSi no ves el cambio, abre la app y toca *👑 Ver planes*.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+function msgCodigo(c, meses) {
+  meses = meses || 12;
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL KIDS* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app, toca *👑 Ver planes* y escribe el código en *Activar membresía*. ${meses >= 12 ? `Tu plan PRO queda activo por *12 meses* desde que lo actives 🎁. Después sigues por solo *$${fmt(OFERTA.RENUEVA)} al mes* (mitad de precio).` : `Tu plan PRO queda activo por *${meses} ${meses === 1 ? "mes" : "meses"}* desde que lo actives.`}\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
 }
 // ================= CONTADOR DE VISITAS (mismo esquema en todas las apps de DL COMPANY) =================
 function visita(ev, porDia) {
@@ -1578,6 +1640,7 @@ function panelDL() {
   openSheet(`<h3>🛠️ Panel DL COMPANY</h3><p class="hint">Genera y administra los códigos PRO de DL KIDS.</p>
     <label class="fl">Clave de administrador</label><input class="in" id="ak" type="password" autocomplete="off" value="${esc(adminClave)}">
     <div class="row" style="margin-top:8px"><input class="in" id="an" type="number" min="1" max="50" value="1" style="max-width:90px"><input class="in" id="anota" maxlength="80" placeholder="Nota: cliente / teléfono"></div>
+    <label class="fl">¿Qué pagó?</label><div class="row" id="ameses"><button class="btn gold sm" data-gm="12">🎁 Oferta: 1 año</button><button class="btn ghost sm" data-gm="1">1 mes</button></div>
     <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
     <button class="btn ghost wide" id="aVis" style="margin-top:8px">📈 Ver visitas</button>
     <div id="aOut" style="margin-top:12px"></div>
@@ -1585,13 +1648,15 @@ function panelDL() {
       const out = sh.querySelector("#aOut");
       const clave = () => (adminClave = sh.querySelector("#ak").value.trim());
       sh.querySelector("[data-x]").onclick = closeSheet;
+      let meses = 12;
+      sh.querySelectorAll("[data-gm]").forEach(x => x.onclick = () => { meses = +x.dataset.gm; sh.querySelectorAll("[data-gm]").forEach(y => { y.classList.toggle("gold", y === x); y.classList.toggle("ghost", y !== x); }); });
       sh.querySelector("#aGen").onclick = async () => {
         out.innerHTML = "<p class='hint'>Generando…</p>";
         try {
-          const r = await rpc("kids_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim() });
+          const r = await rpc("kids_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim(), p_meses: meses });
           if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
           const txt = r.codigos.join("\n");
-          out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(msgCodigo(c))}">Enviar</a></div></div>`).join("")}</div>`;
+          out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(msgCodigo(c, r.meses || meses))}">Enviar</a></div></div>`).join("")}</div>`;
           try { await navigator.clipboard.writeText(txt); toast("📋 Código(s) copiado(s)"); } catch (e) {}
         } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
       };
@@ -1605,7 +1670,14 @@ function panelDL() {
         try {
           const r = await rpc("kids_codigos_lista", { p_clave: clave() });
           if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
-          out.innerHTML = r.codigos.length ? `<div class="box">${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px;font-size:14px">${esc(c.codigo)}</b><small>${esc(c.nota || "sin nota")} · ${c.usos}/${c.max_dispositivos} celulares · ${c.activo ? "🟢 activo" : "⛔ anulado"}</small></div><div class="btns"><button class="ib" title="Liberar celulares" data-lib="${esc(c.codigo)}">♻️</button><button class="ib ${c.activo ? "no" : "ok"}" title="${c.activo ? "Anular" : "Reactivar"}" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}">${c.activo ? "⛔" : "✔"}</button></div></div>`).join("")}</div>` : "<p class='hint'>Aún no hay códigos.</p>";
+          out.innerHTML = r.codigos.length ? `<div class="box">${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px;font-size:14px">${esc(c.codigo)}</b><small>${esc(c.nota || "sin nota")} · ${c.usos}/${c.max_dispositivos} celulares · ${!c.activo ? "⛔ anulado" : !c.primer_uso ? `⏳ sin activar · ${c.meses >= 12 ? "🎁 1 año" : c.meses + " mes(es)"}` : c.vence && !c.vigente ? `⚠️ venció ${new Date(c.vence).toLocaleDateString("es-CO")}` : `🟢 al día${c.vence ? " hasta " + new Date(c.vence).toLocaleDateString("es-CO") : ""}`}</small></div><div class="btns">${c.activo ? `<button class="ib" title="Sumar 1 mes (renovar)" data-ren="${esc(c.codigo)}">🔄</button>` : ""}<button class="ib" title="Liberar celulares" data-lib="${esc(c.codigo)}">♻️</button><button class="ib ${c.activo ? "no" : "ok"}" title="${c.activo ? "Anular" : "Reactivar"}" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}">${c.activo ? "⛔" : "✔"}</button></div></div>`).join("")}</div>` : "<p class='hint'>Aún no hay códigos.</p>";
+          out.querySelectorAll("[data-ren]").forEach(b => b.onclick = async () => {
+            const r2 = await rpc("kids_renovar", { p_clave: adminClave, p_codigo: b.dataset.ren, p_meses: 1 });
+            if (!r2.ok) { toast(r2.msg || "No se pudo"); return; }
+            toast(r2.vence ? "🔄 Renovado hasta el " + new Date(r2.vence).toLocaleDateString("es-CO") : "🔄 Ahora trae " + r2.meses + " meses");
+            if (r2.vence) window.open(waLink(msgRenovado(b.dataset.ren, r2.vence)), "_blank", "noopener");
+            sh.querySelector("#aList").click();
+          });
           out.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { const r2 = await rpc("kids_liberar", { p_clave: adminClave, p_codigo: b.dataset.lib }); toast(r2.ok ? "♻️ Celulares liberados" : "No se pudo"); sh.querySelector("#aList").click(); });
           out.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => { const [c, a] = b.dataset.act.split("|"); const r2 = await rpc("kids_desactivar", { p_clave: adminClave, p_codigo: c, p_activo: a === "1" }); toast(r2.ok ? "Listo" : "No se pudo"); sh.querySelector("#aList").click(); });
         } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
@@ -2225,7 +2297,7 @@ const GUIAS = {
     { el: "#tabs [data-t=log]", t: "🏅 Logros", p: "Aquí ve su racha de la semana y las <b>medallas</b> que va desbloqueando: primera misión, día perfecto, 7 días seguidos y más." },
     { el: "#papasBtn", t: "🔒 Modo papás", p: "Solo con tu PIN: <b>apruebas misiones</b>, entregas premios, creas misiones y premios, agregas hijos y das bonos de estrellas." },
     { el: "#guiaBtn", t: "🧭 Vuelve a ver la guía", p: "Toca <b>🧭 Guía</b> aquí arriba cuando quieras repasar cómo funciona la app." },
-    { el: "#planBar", t: "👑 Planes", p: `Con el plan <b>Gratis</b> tienes 1 hijo, 3 misiones y 2 premios. Con <b>PRO</b> todo es ilimitado por un pago único de <b>${precioTxt()}</b> (${EN_CO ? `US$${CFG.PRECIO_USD} en el resto de Latinoamérica` : `$${fmt(CFG.PRECIO_PRO)} COP en Colombia`}).`, fin: "Ver planes", finAct: () => abrirPlanes() }
+    { el: "#planBar", t: "👑 Planes", p: `Con el plan <b>Gratis</b> tienes 1 hijo, 3 misiones y 2 premios. Con <b>PRO</b> todo es ilimitado por <b>${precioTxt()} al mes</b>. 🎁 La primera vez que abres los planes tienes 24 horas para llevarte <b>el año completo al precio de 1 mes</b>.`, fin: "Ver planes", finAct: () => abrirPlanes() }
   ],
   papas: () => [
     { t: "Modo papás 👨‍👩‍👧", big: "🔓", p: "Aquí controlas todo. Te muestro lo principal." },
@@ -2318,7 +2390,7 @@ function ayudaProximo() {
       <div><span>📺</span>Videos infantiles: canciones, cuentos, vocales, abecedario, números, hábitos y canciones para dormir</div>
       <div><span>📊</span>Recibes un reporte semanal de cada hijo</div>
     </div>
-    <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> con un pago único de ${precioAmbos()}. Funciona sin internet y se instala en el celular.</p>
+    <p class="hint" style="font-size:13px">Empieza <b>gratis</b> o pásate a <b>PRO</b> desde ${precioTxt()} al mes. 🎁 La primera vez que abres los planes tienes 24 horas para llevarte el año completo al precio de 1 mes. Funciona sin internet y se instala en el celular.</p>
     <a class="btn wa wide" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="${waLink("Hola DL Company 👋 Vengo de la app DL KIDS. Tengo una pregunta sobre DL KIDS")}">💬 Preguntar por WhatsApp</a>
     <button class="btn ghost wide" data-x>Cerrar</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
 }
