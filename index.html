@@ -1643,6 +1643,7 @@ function panelDL() {
     <label class="fl">¿Qué pagó?</label><div class="row" id="ameses"><button class="btn gold sm" data-gm="12">🎁 Oferta: 1 año</button><button class="btn ghost sm" data-gm="1">1 mes</button></div>
     <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
     <button class="btn ghost wide" id="aVis" style="margin-top:8px">📈 Ver visitas</button>
+    <button class="btn wide" id="aDueno" style="margin-top:8px;background:#1f2937">👑 Activar mi plan ilimitado en este celular</button>
     <div id="aOut" style="margin-top:12px"></div>
     <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
       const out = sh.querySelector("#aOut");
@@ -1658,6 +1659,17 @@ function panelDL() {
           const txt = r.codigos.join("\n");
           out.innerHTML = `<div class="box"><h4>✅ Códigos nuevos</h4>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><div class="btns"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(msgCodigo(c, r.meses || meses))}">Enviar</a></div></div>`).join("")}</div>`;
           try { await navigator.clipboard.writeText(txt); toast("📋 Código(s) copiado(s)"); } catch (e) {}
+        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+      sh.querySelector("#aDueno").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Activando…</p>";
+        try {
+          const r = await rpc("kids_admin_pro", { p_clave: clave(), p_dispositivo: S.device });
+          if (!r || !r.ok) { out.innerHTML = `<div class="pend">${esc((r && r.msg) || "No se pudo")}</div>`; return; }
+          S.pro = { codigo: r.codigo, ts: Date.now(), check: Date.now(), vence: null, anual: false, dueno: true }; guardar();
+          try { localStorage.setItem("dl_notrack", "1"); } catch (e) {}
+          out.innerHTML = `<div class="box">👑 <b>Plan ilimitado de DL COMPANY</b> activo en este celular. No vence y no cuenta como venta.</div>`;
+          render(); toast("👑 Plan ilimitado activo");
         } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
       };
       sh.querySelector("#aVis").onclick = async () => {
